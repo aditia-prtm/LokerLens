@@ -35,6 +35,7 @@ export default function AnalyzePage() {
   const [result, setResult] = useState<MatchResult | null>(null);
   const [explanation, setExplanation] = useState<string | null>(null);
   const [explainLoading, setExplainLoading] = useState(false);
+  const [savingProfile, setSavingProfile] = useState(false);
 
   useEffect(() => {
     const supabase = createClient();
@@ -42,6 +43,12 @@ export default function AnalyzePage() {
     supabase.auth.getUser().then(({ data }) => {
       setUser(data.user ?? null);
     });
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+    return () => subscription.unsubscribe();
   }, []);
 
   async function handleExtractSkills() {
@@ -90,14 +97,44 @@ export default function AnalyzePage() {
       }
 
       const parsed = data as ExtractionResult;
+      const savedMap = new Map<string, SkillLevel>();
+      if (user) {
+        const supabase = createClient();
+        if (supabase) {
+          const { data: savedRows } = await supabase
+            .from("user_skills")
+            .select("skill_name, level")
+            .eq("user_id", user.id);
+          for (const row of savedRows ?? []) {
+            savedMap.set(row.skill_name as string, row.level as SkillLevel);
+          }
+        }
+      }
+
+      let prefilledCount = 0;
       setExtraction(parsed);
       setUserLevels((prev) => {
         const next: Record<string, SkillLevel> = {};
         for (const s of parsed.skills) {
-          next[s.name] = prev[s.name] ?? 0;
+          const existing = prev[s.name] ?? 0;
+          const saved = savedMap.get(s.name) ?? 0;
+          if (existing > 0) {
+            next[s.name] = existing;
+          } else if (saved > 0) {
+            next[s.name] = saved;
+            prefilledCount++;
+          } else {
+            next[s.name] = 0;
+          }
         }
         return next;
       });
+      if (prefilledCount > 0) {
+        showToast({
+          tone: "info",
+          message: `${prefilledCount} skill otomatis diisi dari profil skill tersimpan.`,
+        });
+      }
       setStep(2);
     } catch {
       showToast({
@@ -145,6 +182,42 @@ export default function AnalyzePage() {
     }
   }
 
+  async function handleSaveProfile() {
+    if (!user || !extraction) return;
+    const supabase = createClient();
+    if (!supabase) return;
+
+    const rows = extraction.skills
+      .filter((s) => (userLevels[s.name] ?? 0) > 0)
+      .map((s) => ({
+        user_id: user.id,
+        skill_name: s.name,
+        level: userLevels[s.name],
+        updated_at: new Date().toISOString(),
+      }));
+
+    if (rows.length === 0) return;
+
+    setSavingProfile(true);
+    const { error } = await supabase
+      .from("user_skills")
+      .upsert(rows, { onConflict: "user_id,skill_name" });
+    setSavingProfile(false);
+
+    if (error) {
+      showToast({
+        tone: "error",
+        message: `Gagal menyimpan profil skill (${error.message}).`,
+      });
+      return;
+    }
+
+    showToast({
+      tone: "success",
+      message: `${rows.length} skill disimpan ke profil kamu.`,
+    });
+  }
+
   async function saveAnalysisToSupabase(
     currentExtraction: ExtractionResult,
     match: MatchResult,
@@ -166,7 +239,14 @@ export default function AnalyzePage() {
       .select("id")
       .single();
 
-    if (insertError || !inserted) return;
+    if (insertError || !inserted) {
+      console.error("[Supabase] Gagal menyimpan analyses:", insertError);
+      showToast({
+        tone: "error",
+        message: `Gagal menyimpan riwayat analisis (${insertError?.message ?? "database error"}).`,
+      });
+      return;
+    }
 
     const rows = currentExtraction.skills.map((s) => ({
       analysis_id: inserted.id,
@@ -178,8 +258,23 @@ export default function AnalyzePage() {
     }));
 
     if (rows.length > 0) {
-      await supabase.from("analysis_skills").insert(rows);
+      const { error: skillsError } = await supabase
+        .from("analysis_skills")
+        .insert(rows);
+      if (skillsError) {
+        console.error("[Supabase] Gagal menyimpan analysis_skills:", skillsError);
+        showToast({
+          tone: "error",
+          message: `Riwayat tersimpan, tetapi detail skill gagal disimpan (${skillsError.message}).`,
+        });
+        return;
+      }
     }
+
+    showToast({
+      tone: "success",
+      message: "Hasil analisis tersimpan ke Dashboard.",
+    });
   }
 
   async function handleShowResult() {
@@ -270,8 +365,10 @@ export default function AnalyzePage() {
           skills={extraction.skills}
           userLevels={userLevels}
           isLoggedIn={Boolean(user)}
+          savingProfile={savingProfile}
           onChangeLevel={handleChangeLevel}
           onApplyCvSkills={handleApplyCvSkills}
+          onSaveProfile={handleSaveProfile}
           onBack={() => setStep(1)}
           onSubmit={handleShowResult}
         />

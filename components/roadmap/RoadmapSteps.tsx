@@ -77,7 +77,7 @@ export function RoadmapSteps({ skillName, steps }: RoadmapStepsProps) {
             skill_name: skillName,
             step_id: stepId,
           },
-          { onConflict: "user_id,skill_name,step_id" },
+          { onConflict: "user_id,skill_name,step_id", ignoreDuplicates: true },
         );
 
         if (error) throw error;
