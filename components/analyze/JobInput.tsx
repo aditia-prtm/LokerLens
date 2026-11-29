@@ -1,8 +1,8 @@
 "use client";
 
-import { FileText, Image as ImageIcon, Lock, ShieldCheck, Sparkles } from "lucide-react";
+import { FileText, Image as ImageIcon, Lock, ScanSearch, ShieldCheck } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import {
   Card,
@@ -56,6 +56,12 @@ export function JobInput({
   const [ocrProgress, setOcrProgress] = useState(0);
   const [ocrError, setOcrError] = useState<string | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
 
   const charCount = jobText.trim().length;
 
@@ -278,7 +284,7 @@ export function JobInput({
 
             <div className="flex justify-end">
               <Button type="submit" size="lg" loading={loading}>
-                <Sparkles className="h-4 w-4" />
+                <ScanSearch className="h-4 w-4" aria-hidden="true" />
                 {loading ? "Mengekstrak Skill..." : "Analisis Lowongan"}
               </Button>
             </div>

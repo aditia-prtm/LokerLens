@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Compass, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Compass } from "lucide-react";
 import Link from "next/link";
 
 export function Hero() {
@@ -6,11 +6,7 @@ export function Hero() {
     <section className="relative overflow-hidden border-b border-slate-200 bg-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:py-20">
         <div className="lg:col-span-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
-            <Sparkles className="h-3.5 w-3.5" />
-            Analisis Skill Lowongan Kerja
-          </div>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.12]">
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.12]">
             Lihat skill yang dicari loker, tahu skill mana yang perlu kamu kejar.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
