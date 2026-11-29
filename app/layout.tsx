@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "LokerLens — Analisis Kecocokan Skill & Roadmap Belajar",
+  title: "LokerLens | Analisis Kecocokan Skill & Roadmap Belajar",
   description:
     "Tempel teks lowongan kerja, ukur kecocokan skill kamu, dan dapatkan roadmap belajar terarah untuk menutup gap skill.",
 };

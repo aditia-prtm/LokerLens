@@ -35,23 +35,24 @@ async function AnalysisDetailContent({
     redirect(`/login?next=/dashboard/${id}`);
   }
 
-  const { data: analysis } = await supabase
-    .from("analyses")
-    .select("id, user_id, job_title, job_text, score, explanation, created_at")
-    .eq("id", id)
-    .eq("user_id", user.id)
-    .single();
+  const [{ data: analysis }, { data: skillRows }] = await Promise.all([
+    supabase
+      .from("analyses")
+      .select("id, user_id, job_title, job_text, score, explanation, created_at")
+      .eq("id", id)
+      .eq("user_id", user.id)
+      .single(),
+    supabase
+      .from("analysis_skills")
+      .select(
+        "id, analysis_id, skill_name, category, importance, min_level, user_level",
+      )
+      .eq("analysis_id", id),
+  ]);
 
   if (!analysis) {
     notFound();
   }
-
-  const { data: skillRows } = await supabase
-    .from("analysis_skills")
-    .select(
-      "id, analysis_id, skill_name, category, importance, min_level, user_level",
-    )
-    .eq("analysis_id", id);
 
   const record = analysis as AnalysisRecord;
   const rows = (skillRows ?? []) as AnalysisSkillRecord[];

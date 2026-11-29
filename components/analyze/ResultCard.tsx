@@ -1,4 +1,4 @@
-import { RotateCcw, SlidersHorizontal, Sparkles } from "lucide-react";
+import { MessageSquareText, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -93,7 +93,7 @@ export function ResultCard({
         {/* AI Explanation */}
         <div className="mt-6 rounded-xl border border-indigo-100 bg-indigo-50/50 p-4">
           <div className="flex items-center gap-2 text-xs font-semibold text-indigo-800">
-            <Sparkles className="h-4 w-4 text-indigo-600" />
+            <MessageSquareText className="h-4 w-4 text-indigo-600" aria-hidden="true" />
             Ringkasan Analisis
           </div>
           {explainLoading ? (
