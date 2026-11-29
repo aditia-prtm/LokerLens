@@ -24,6 +24,7 @@ export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
+  const [displayName, setDisplayName] = useState<string | null>(null);
   const [authReady, setAuthReady] = useState(() => !isSupabaseConfigured());
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -54,16 +55,33 @@ export function Navbar() {
     const supabase = createClient();
     if (!supabase) return;
 
+    const loadProfileName = async (currentUser: User | null) => {
+      if (!currentUser) {
+        setDisplayName(null);
+        return;
+      }
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("display_name")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+      setDisplayName((profile?.display_name as string | null) ?? null);
+    };
+
     supabase.auth.getUser().then(({ data }) => {
-      setUser(data.user ?? null);
+      const currentUser = data.user ?? null;
+      setUser(currentUser);
       setAuthReady(true);
+      void loadProfileName(currentUser);
     });
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
+      const currentUser = session?.user ?? null;
+      setUser(currentUser);
       setAuthReady(true);
+      void loadProfileName(currentUser);
     });
 
     return () => subscription.unsubscribe();
@@ -141,7 +159,7 @@ export function Navbar() {
               >
                 <UserCircle2 className="h-4 w-4 text-indigo-600" />
                 <span className="max-w-[150px] truncate">
-                  {user.email?.split("@")[0] ?? "Akun"}
+                  {displayName || user.email?.split("@")[0] || "Akun"}
                 </span>
               </button>
               {profileOpen && (

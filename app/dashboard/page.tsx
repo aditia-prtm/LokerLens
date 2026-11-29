@@ -4,11 +4,13 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { HistoryCard } from "@/components/dashboard/HistoryCard";
+import { ProfileCard } from "@/components/dashboard/ProfileCard";
 import { ProgressBar } from "@/components/dashboard/ProgressBar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { LEVEL_LABELS } from "@/lib/core/constants";
 import { getRoadmap } from "@/lib/core/roadmaps";
-import type { AnalysisRecord } from "@/lib/core/types";
+import type { AnalysisRecord, SkillLevel } from "@/lib/core/types";
 import { createClient } from "@/lib/supabase/server";
 
 async function DashboardContent() {
@@ -26,7 +28,12 @@ async function DashboardContent() {
     redirect("/login?next=/dashboard");
   }
 
-  const [{ data: analyses }, { data: progressRows }] = await Promise.all([
+  const [
+    { data: analyses },
+    { data: progressRows },
+    { data: profileRow },
+    { data: userSkillRows },
+  ] = await Promise.all([
     supabase
       .from("analyses")
       .select("id, user_id, job_title, job_text, score, explanation, created_at")
@@ -36,9 +43,23 @@ async function DashboardContent() {
       .from("roadmap_progress")
       .select("skill_name, step_id")
       .eq("user_id", user.id),
+    supabase
+      .from("profiles")
+      .select("display_name")
+      .eq("id", user.id)
+      .maybeSingle(),
+    supabase
+      .from("user_skills")
+      .select("skill_name, level")
+      .eq("user_id", user.id)
+      .order("skill_name", { ascending: true }),
   ]);
 
   const history = (analyses ?? []) as AnalysisRecord[];
+  const savedSkills = (userSkillRows ?? []) as Array<{
+    skill_name: string;
+    level: SkillLevel;
+  }>;
 
   const progressMap = new Map<string, Set<string>>();
   for (const row of progressRows ?? []) {
@@ -73,7 +94,7 @@ async function DashboardContent() {
             href="/analyze"
             className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
           >
-            <PlusCircle className="h-4 w-4" />
+            <PlusCircle className="h-4 w-4" aria-hidden="true" />
             Analisis Baru
           </Link>
         </div>
@@ -101,7 +122,42 @@ async function DashboardContent() {
         )}
       </div>
 
-      <div className="lg:col-span-4">
+      <div className="space-y-6 lg:col-span-4">
+        <ProfileCard
+          userId={user.id}
+          email={user.email ?? ""}
+          initialDisplayName={(profileRow?.display_name as string | null) ?? ""}
+        />
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Profil Skill Tersimpan ({savedSkills.length})</CardTitle>
+          </CardHeader>
+          <CardContent>
+            {savedSkills.length === 0 ? (
+              <p className="text-xs leading-relaxed text-slate-500">
+                Belum ada skill tersimpan. Saat menilai skill di halaman Analisis, klik &quot;Simpan ke Profil&quot; agar otomatis terisi di analisis berikutnya.
+              </p>
+            ) : (
+              <div className="flex flex-wrap gap-1.5">
+                {savedSkills.map((s) => (
+                  <span
+                    key={s.skill_name}
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-700"
+                  >
+                    <span className="font-medium text-slate-900">
+                      {s.skill_name}
+                    </span>
+                    <span className="text-slate-500">
+                      · {LEVEL_LABELS[s.level]}
+                    </span>
+                  </span>
+                ))}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
         <Card>
           <CardHeader>
             <CardTitle>Progres Roadmap</CardTitle>
@@ -136,7 +192,7 @@ export default function DashboardPage() {
           Dashboard
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Pantau riwayat kecocokan lowongan dan progres roadmap belajar kamu.
+          Pantau riwayat kecocokan lowongan, profil skill, dan progres roadmap belajar kamu.
         </p>
       </div>
 
@@ -147,8 +203,9 @@ export default function DashboardPage() {
               <Skeleton className="h-20 w-full" />
               <Skeleton className="h-20 w-full" />
             </div>
-            <div className="lg:col-span-4">
+            <div className="space-y-4 lg:col-span-4">
               <Skeleton className="h-44 w-full" />
+              <Skeleton className="h-36 w-full" />
             </div>
           </div>
         }

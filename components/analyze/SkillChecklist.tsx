@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, FileUp, Lock } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookmarkCheck, FileUp, Lock } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
@@ -25,8 +25,10 @@ interface SkillChecklistProps {
   skills: ExtractedSkill[];
   userLevels: Record<string, SkillLevel>;
   isLoggedIn: boolean;
+  savingProfile?: boolean;
   onChangeLevel: (skillName: string, level: SkillLevel) => void;
   onApplyCvSkills: (cvSkills: CvExtractedSkill[]) => void;
+  onSaveProfile?: () => void;
   onBack: () => void;
   onSubmit: () => void;
 }
@@ -36,8 +38,10 @@ export function SkillChecklist({
   skills,
   userLevels,
   isLoggedIn,
+  savingProfile = false,
   onChangeLevel,
   onApplyCvSkills,
+  onSaveProfile,
   onBack,
   onSubmit,
 }: SkillChecklistProps) {
@@ -63,15 +67,30 @@ export function SkillChecklist({
             </div>
 
             {isLoggedIn ? (
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                onClick={() => setCvModalOpen(true)}
-              >
-                <FileUp className="h-4 w-4" />
-                Isi dari CV
-              </Button>
+              <div className="flex flex-wrap items-center gap-2">
+                {onSaveProfile && (
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    loading={savingProfile}
+                    disabled={checkedCount === 0}
+                    onClick={onSaveProfile}
+                  >
+                    <BookmarkCheck className="h-4 w-4" aria-hidden="true" />
+                    Simpan ke Profil
+                  </Button>
+                )}
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => setCvModalOpen(true)}
+                >
+                  <FileUp className="h-4 w-4" aria-hidden="true" />
+                  Isi dari CV
+                </Button>
+              </div>
             ) : (
               <Link
                 href="/login?next=/analyze"
