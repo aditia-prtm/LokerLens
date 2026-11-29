@@ -16,7 +16,6 @@ import { useEffect, useRef, useState } from "react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
 const NAV_LINKS = [
-  { href: "/", label: "Beranda" },
   { href: "/analyze", label: "Analisis Loker" },
   { href: "/roadmap/react", label: "Roadmap" },
 ];

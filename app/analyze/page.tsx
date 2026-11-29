@@ -42,6 +42,12 @@ export default function AnalyzePage() {
     supabase.auth.getUser().then(({ data }) => {
       setUser(data.user ?? null);
     });
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+    return () => subscription.unsubscribe();
   }, []);
 
   async function handleExtractSkills() {
@@ -166,7 +172,14 @@ export default function AnalyzePage() {
       .select("id")
       .single();
 
-    if (insertError || !inserted) return;
+    if (insertError || !inserted) {
+      console.error("[Supabase] Gagal menyimpan analyses:", insertError);
+      showToast({
+        tone: "error",
+        message: `Gagal menyimpan riwayat analisis (${insertError?.message ?? "database error"}).`,
+      });
+      return;
+    }
 
     const rows = currentExtraction.skills.map((s) => ({
       analysis_id: inserted.id,
@@ -178,8 +191,23 @@ export default function AnalyzePage() {
     }));
 
     if (rows.length > 0) {
-      await supabase.from("analysis_skills").insert(rows);
+      const { error: skillsError } = await supabase
+        .from("analysis_skills")
+        .insert(rows);
+      if (skillsError) {
+        console.error("[Supabase] Gagal menyimpan analysis_skills:", skillsError);
+        showToast({
+          tone: "error",
+          message: `Riwayat tersimpan, tetapi detail skill gagal disimpan (${skillsError.message}).`,
+        });
+        return;
+      }
     }
+
+    showToast({
+      tone: "success",
+      message: "Hasil analisis tersimpan ke Dashboard.",
+    });
   }
 
   async function handleShowResult() {
