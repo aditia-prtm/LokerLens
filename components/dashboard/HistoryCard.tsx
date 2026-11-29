@@ -14,31 +14,31 @@ export function HistoryCard({ item }: { item: AnalysisRecord }) {
 
   const badgeTone =
     interp.tone === "emerald"
-      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+      ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
       : interp.tone === "sky"
-        ? "bg-sky-50 text-sky-700 border-sky-200"
+        ? "bg-sky-500/15 text-sky-300 border-sky-500/30"
         : interp.tone === "amber"
-          ? "bg-amber-50 text-amber-700 border-amber-200"
-          : "bg-rose-50 text-rose-700 border-rose-200";
+          ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+          : "bg-rose-500/15 text-rose-300 border-rose-500/30";
 
   return (
-    <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs hover:border-indigo-200 transition-colors">
+    <div className="flex items-center justify-between gap-4 rounded-2xl border border-neutral-800 bg-[#141414] p-4 hover:border-neutral-700 transition-colors">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href={`/dashboard/${item.id}`}
-            className="truncate text-base font-semibold text-slate-900 hover:text-indigo-600"
+            className="truncate text-base font-semibold text-stone-100 hover:text-orange-400 transition-colors"
           >
             {item.job_title}
           </Link>
           <span
-            className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${badgeTone}`}
+            className={`rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold ${badgeTone}`}
           >
             {item.score}% · {interp.label}
           </span>
         </div>
-        <div className="mt-1 flex items-center gap-1.5 text-xs text-slate-500">
-          <Calendar className="h-3.5 w-3.5" />
+        <div className="mt-1 flex items-center gap-1.5 text-xs text-neutral-400">
+          <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{formattedDate}</span>
         </div>
       </div>
@@ -46,10 +46,10 @@ export function HistoryCard({ item }: { item: AnalysisRecord }) {
       <div className="flex items-center gap-1.5 shrink-0">
         <Link
           href={`/dashboard/${item.id}`}
-          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700"
+          className="inline-flex items-center gap-1 rounded-full border border-neutral-700 bg-[#1a1a1a] px-3.5 py-1.5 text-xs font-medium text-stone-200 hover:border-orange-500/50 hover:text-orange-400 transition-colors"
         >
           Detail
-          <ArrowRight className="h-3.5 w-3.5" />
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
         <DeleteAnalysisButton id={item.id} />
       </div>

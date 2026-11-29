@@ -12,7 +12,7 @@ const PILLARS = [
   },
   {
     icon: Layers,
-    title: "30+ Roadmap Terkurasi",
+    title: "30 Roadmap Terkurasi",
     description:
       "Tidak perlu bingung mulai dari mana. Setiap gap skill teknis punya langkah belajar terstruktur dan referensi resmi.",
   },
@@ -20,33 +20,33 @@ const PILLARS = [
     icon: ShieldCheck,
     title: "Privasi Terjaga",
     description:
-      "API key AI hanya berjalan di server. Data riwayat dan progres belajar dilindungi Row Level Security per akun.",
+      "API key AI hanya berjalan di server. CV dan gambar loker dibaca langsung di browser tanpa disimpan di server.",
   },
 ];
 
 export default function HomePage() {
   return (
-    <div>
+    <div className="bg-[#0c0c0c] text-stone-100">
       <Hero />
       <FeatureCarousel />
 
-      <section className="border-t border-slate-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="border-t border-neutral-800/80 bg-[#0c0c0c]">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10">
           <div className="grid gap-6 md:grid-cols-3">
             {PILLARS.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6"
+                  className="rounded-2xl border border-neutral-800 bg-[#141414] p-6"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white">
-                    <Icon className="h-5 w-5" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-orange-500/30 bg-orange-500/10 text-orange-400">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-4 text-base font-semibold text-slate-900">
+                  <h3 className="mt-4 text-base font-semibold text-stone-100">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-400">
                     {item.description}
                   </p>
                 </div>
@@ -54,21 +54,24 @@ export default function HomePage() {
             })}
           </div>
 
-          <div className="mt-12 flex flex-col items-center justify-between gap-4 rounded-2xl bg-indigo-600 px-6 py-8 text-white sm:flex-row sm:px-10">
+          <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-neutral-800 bg-[#141414] px-6 py-9 sm:flex-row sm:items-center sm:px-10">
             <div>
-              <h2 className="text-xl font-bold">
-                Siap cek kecocokanmu dengan loker incaran?
+              <p className="font-mono text-xs text-orange-400">
+                {"// siap mencoba"}
+              </p>
+              <h2 className="mt-1.5 text-xl font-medium text-stone-100 sm:text-2xl">
+                Cek kecocokanmu dengan loker incaran sekarang.
               </h2>
-              <p className="mt-1 text-sm text-indigo-100">
-                Tempel deskripsi lowongan sekarang dan lihat hasilnya dalam hitungan detik.
+              <p className="mt-1 text-sm text-neutral-400">
+                Tempel deskripsi lowongan dan lihat gap skill beserta roadmap belajarnya.
               </p>
             </div>
             <Link
               href="/analyze"
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-indigo-700 hover:bg-indigo-50 transition-colors"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-orange-500 px-6 py-3 text-sm font-semibold text-neutral-950 hover:bg-orange-400 transition-colors"
             >
               Mulai Analisis
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
