@@ -99,15 +99,15 @@ export function CvUploader({ open, onClose, onExtracted }: CvUploaderProps) {
   return (
     <Modal open={open} onClose={onClose} title="Isi Skill Otomatis dari CV">
       <div className="space-y-4">
-        <div className="flex items-start gap-2.5 rounded-xl border border-teal-200 bg-teal-50 p-3 text-xs text-teal-900">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-teal-600 mt-0.5" />
+        <div className="flex items-start gap-2.5 rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3 text-xs text-emerald-300">
+          <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" aria-hidden="true" />
           <p>
             Privasi terjaga: file CV dibaca langsung di browser dan tidak disimpan di server.
           </p>
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-slate-700 mb-1.5">
+          <label className="block text-xs font-medium text-neutral-300 mb-1.5">
             Unggah file CV (.pdf, .docx, .txt) atau tempel isi CV:
           </label>
           <input
@@ -115,10 +115,10 @@ export function CvUploader({ open, onClose, onExtracted }: CvUploaderProps) {
             accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
             onChange={handleFileSelect}
             disabled={parsingFile || loading}
-            className="block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border file:border-slate-300 file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-slate-700 hover:file:bg-slate-50"
+            className="block w-full text-xs text-neutral-400 file:mr-3 file:rounded-full file:border file:border-neutral-700 file:bg-[#1a1a1a] file:px-3.5 file:py-1.5 file:text-xs file:font-medium file:text-stone-200 hover:file:bg-neutral-800"
           />
           {parsingFile && (
-            <p className="mt-1.5 text-xs text-indigo-600">
+            <p className="mt-1.5 text-xs text-orange-400">
               Sedang membaca isi file CV...
             </p>
           )}
@@ -130,10 +130,10 @@ export function CvUploader({ open, onClose, onExtracted }: CvUploaderProps) {
           onChange={(e) => setCvText(e.target.value)}
           placeholder="Teks CV akan muncul di sini setelah upload, atau tempel langsung dari CV kamu..."
           disabled={parsingFile || loading}
-          className="w-full rounded-xl border border-slate-300 p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+          className="w-full rounded-xl border border-neutral-700 bg-[#0c0c0c] p-3 text-sm text-stone-100 placeholder:text-neutral-500 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
         />
 
-        {error && <p className="text-xs font-medium text-rose-600">{error}</p>}
+        {error && <p className="text-xs font-medium text-rose-400">{error}</p>}
 
         <div className="flex justify-end gap-2">
           <Button
@@ -148,7 +148,7 @@ export function CvUploader({ open, onClose, onExtracted }: CvUploaderProps) {
             loading={loading}
             disabled={parsingFile}
           >
-            <FileText className="h-4 w-4" />
+            <FileText className="h-4 w-4" aria-hidden="true" />
             Proses CV
           </Button>
         </div>

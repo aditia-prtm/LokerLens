@@ -20,21 +20,21 @@ export function Stepper({ currentStep }: { currentStep: 1 | 2 | 3 }) {
                 <span
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors ${
                     isDone
-                      ? "bg-teal-600 text-white"
+                      ? "bg-emerald-500 text-neutral-950"
                       : isCurrent
-                        ? "bg-indigo-600 text-white ring-4 ring-indigo-100"
-                        : "bg-slate-200 text-slate-600"
+                        ? "bg-orange-500 text-neutral-950 ring-4 ring-orange-500/20"
+                        : "bg-neutral-800 text-neutral-400"
                   }`}
                 >
-                  {isDone ? <Check className="h-4 w-4" /> : step.id}
+                  {isDone ? <Check className="h-4 w-4" aria-hidden="true" /> : step.id}
                 </span>
                 <span
                   className={`text-xs sm:text-sm font-medium ${
                     isCurrent
-                      ? "text-slate-900"
+                      ? "text-stone-100"
                       : isDone
-                        ? "text-teal-700"
-                        : "text-slate-500"
+                        ? "text-emerald-400"
+                        : "text-neutral-500"
                   }`}
                 >
                   {step.label}
@@ -43,7 +43,7 @@ export function Stepper({ currentStep }: { currentStep: 1 | 2 | 3 }) {
               {idx < STEPS.length - 1 && (
                 <div
                   className={`h-0.5 flex-1 rounded-full ${
-                    currentStep > step.id ? "bg-teal-500" : "bg-slate-200"
+                    currentStep > step.id ? "bg-emerald-500/70" : "bg-neutral-800"
                   }`}
                 />
               )}

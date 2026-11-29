@@ -30,21 +30,21 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
     >
       <div
-        className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"
+        className="fixed inset-0 bg-black/75 backdrop-blur-xs"
         onClick={onClose}
       />
-      <div className="relative z-10 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+      <div className="relative z-10 w-full max-w-md rounded-2xl border border-neutral-800 bg-[#141414] p-6 text-stone-100 shadow-2xl">
         <div className="flex items-start justify-between gap-4">
-          <h2 id="modal-title" className="text-lg font-semibold text-slate-900">
+          <h2 id="modal-title" className="text-lg font-semibold text-stone-100">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup modal"
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+            className="rounded-lg p-1 text-neutral-400 hover:bg-neutral-800 hover:text-stone-100"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
         <div className="mt-4">{children}</div>

@@ -56,20 +56,20 @@ export function ProfileCard({
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <UserIcon className="h-4 w-4 text-indigo-600" aria-hidden="true" />
+          <UserIcon className="h-4 w-4 text-orange-400" aria-hidden="true" />
           Profil Akun
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSave} className="space-y-3">
+        <form onSubmit={handleSave} className="space-y-4">
           <div>
-            <p className="text-xs text-slate-500">Email</p>
-            <p className="truncate text-sm font-medium text-slate-800">{email}</p>
+            <p className="text-xs text-neutral-400">Email</p>
+            <p className="mt-0.5 truncate text-sm font-medium text-stone-200">{email}</p>
           </div>
           <div>
             <label
               htmlFor="display-name-input"
-              className="block text-xs font-medium text-slate-700 mb-1"
+              className="block text-xs font-medium text-neutral-300 mb-1.5"
             >
               Nama Tampilan
             </label>
@@ -80,10 +80,10 @@ export function ProfileCard({
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
               placeholder={email.split("@")[0]}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="w-full rounded-xl border border-neutral-700 bg-[#0c0c0c] px-3.5 py-2 text-sm text-stone-100 placeholder:text-neutral-500 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
             />
           </div>
-          <Button type="submit" size="sm" variant="secondary" loading={saving}>
+          <Button type="submit" size="sm" variant="primary" loading={saving}>
             <Save className="h-3.5 w-3.5" aria-hidden="true" />
             Simpan Nama
           </Button>

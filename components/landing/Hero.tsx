@@ -3,114 +3,138 @@ import Link from "next/link";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-slate-200 bg-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:py-20">
+    <section className="relative overflow-hidden border-b border-neutral-800/80 bg-[#0c0c0c] text-stone-100">
+      {/* Subtle ambient matrix on the right half */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 opacity-25 lg:block"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1px)",
+          backgroundSize: "18px 18px",
+          maskImage:
+            "radial-gradient(ellipse at 65% 50%, black 20%, transparent 75%)",
+        }}
+      />
+
+      <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-10 lg:py-24">
         <div className="lg:col-span-7">
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.12]">
-            Lihat skill yang dicari loker, tahu skill mana yang perlu kamu kejar.
+          <div className="flex items-center gap-2 font-mono text-xs text-neutral-400">
+            <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />
+            <span>analisis kecocokan skill &amp; roadmap belajar</span>
+          </div>
+
+          <h1 className="mt-5 text-4xl font-medium tracking-tight text-stone-100 sm:text-6xl sm:leading-[1.06]">
+            Lihat skill yang dicari loker,{" "}
+            <span className="italic font-normal text-stone-200">
+              tahu apa yang perlu kamu kejar.
+            </span>
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            Tempel teks lowongan kerja, nilai penguasaan skill kamu secara jujur,
-            dan dapatkan skor kecocokan yang transparan lengkap dengan roadmap
-            belajar untuk menutup gap.
+
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-neutral-400 sm:text-lg">
+            Tempel teks atau gambar lowongan kerja, nilai penguasaan skill kamu,
+            dan dapatkan skor kecocokan yang terukur beserta langkah belajar
+            untuk menutup gap.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+
+          <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               href="/analyze"
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-orange-500 px-6 py-3 text-sm font-semibold text-neutral-950 hover:bg-orange-400 transition-colors"
             >
               Mulai Analisis
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/roadmap/react"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-neutral-700 px-5 py-3 text-sm font-medium text-stone-200 hover:border-neutral-500 hover:bg-neutral-900 transition-colors"
             >
               Lihat Contoh Roadmap
             </Link>
           </div>
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-600">
+
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-neutral-400">
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-teal-600" />
-              Bisa dicoba langsung tanpa login
+              <CheckCircle2 className="h-3.5 w-3.5 text-orange-500" aria-hidden="true" />
+              bisa tanpa login
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-teal-600" />
-              Skor dihitung rumus deterministik
+              <CheckCircle2 className="h-3.5 w-3.5 text-orange-500" aria-hidden="true" />
+              skor deterministik
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-teal-600" />
-              Roadmap belajar langkah demi langkah
+              <CheckCircle2 className="h-3.5 w-3.5 text-orange-500" aria-hidden="true" />
+              30 roadmap belajar
             </span>
           </div>
         </div>
 
-        {/* Visual Preview Card */}
+        {/* Right Side: Adapted LokerLens Match Card */}
         <div className="lg:col-span-5">
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3.5">
-              <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
-                  <Compass className="h-4 w-4" />
+          <div className="rounded-2xl border border-neutral-800 bg-[#141414] p-5 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-neutral-800 pb-4">
+              <div className="flex items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-500/15 text-orange-400 border border-orange-500/30">
+                  <Compass className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-xs font-medium text-slate-500">
-                    Contoh Hasil Analisis
+                  <p className="font-mono text-[11px] text-neutral-500">
+                    {"// contoh hasil"}
                   </p>
-                  <p className="text-sm font-semibold text-slate-900">
+                  <p className="text-sm font-semibold text-stone-100">
                     Frontend Developer (Junior)
                   </p>
                 </div>
               </div>
-              <span className="rounded-xl bg-teal-50 px-3 py-1 text-sm font-bold text-teal-700 border border-teal-200">
-                74% Cocok
+              <span className="rounded-full border border-orange-500/40 bg-orange-500/10 px-3 py-1 font-mono text-xs font-semibold text-orange-400">
+                74% cocok
               </span>
             </div>
 
             <div className="mt-4 space-y-2.5">
-              <div className="flex items-center justify-between rounded-xl bg-white px-3.5 py-2.5 border border-slate-200/80">
+              <div className="flex items-center justify-between rounded-xl border border-neutral-800/90 bg-[#1a1a1a] px-3.5 py-2.5">
                 <div>
-                  <p className="text-sm font-medium text-slate-900">
+                  <p className="text-sm font-medium text-stone-100">
                     HTML &amp; CSS
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-neutral-400">
                     Wajib · Level kamu 3 / min 2
                   </p>
                 </div>
-                <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-medium text-teal-700">
+                <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-400 border border-emerald-500/20">
                   Terpenuhi
                 </span>
               </div>
 
-              <div className="flex items-center justify-between rounded-xl bg-white px-3.5 py-2.5 border border-slate-200/80">
+              <div className="flex items-center justify-between rounded-xl border border-neutral-800/90 bg-[#1a1a1a] px-3.5 py-2.5">
                 <div>
-                  <p className="text-sm font-medium text-slate-900">React</p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-sm font-medium text-stone-100">React</p>
+                  <p className="text-xs text-neutral-400">
                     Wajib · Level kamu 1 / min 3
                   </p>
                 </div>
-                <span className="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-700">
+                <span className="rounded-full bg-rose-500/15 px-2.5 py-0.5 text-xs font-medium text-rose-400 border border-rose-500/20">
                   Perlu dikejar
                 </span>
               </div>
 
-              <div className="flex items-center justify-between rounded-xl bg-white px-3.5 py-2.5 border border-slate-200/80">
+              <div className="flex items-center justify-between rounded-xl border border-neutral-800/90 bg-[#1a1a1a] px-3.5 py-2.5">
                 <div>
-                  <p className="text-sm font-medium text-slate-900">
+                  <p className="text-sm font-medium text-stone-100">
                     TypeScript
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-neutral-400">
                     Nilai Tambah · Level kamu 2 / min 2
                   </p>
                 </div>
-                <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-medium text-teal-700">
+                <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-400 border border-emerald-500/20">
                   Terpenuhi
                 </span>
               </div>
             </div>
 
-            <div className="mt-4 rounded-xl bg-indigo-50/70 p-3 text-xs text-indigo-950 border border-indigo-100">
-              <span className="font-semibold">Fokus belajar berikutnya:</span>{" "}
+            <div className="mt-4 rounded-xl border border-neutral-800 bg-[#101010] p-3 text-xs text-neutral-300">
+              <span className="font-mono text-orange-400">next_step:</span>{" "}
               Kuasai React (State &amp; Hooks) lewat roadmap 4 langkah.
             </div>
           </div>

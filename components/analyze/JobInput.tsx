@@ -125,24 +125,23 @@ export function JobInput({
           )}
         </div>
 
-        {/* Tabs Teks | Gambar */}
         <div
           role="tablist"
           aria-label="Metode input lowongan"
-          className="mt-4 inline-grid grid-cols-2 rounded-xl bg-slate-100 p-1"
+          className="mt-4 inline-grid grid-cols-2 rounded-full border border-neutral-800 bg-[#0c0c0c] p-1"
         >
           <button
             type="button"
             role="tab"
             aria-selected={tab === "text"}
             onClick={() => setTab("text")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
               tab === "text"
-                ? "bg-white text-slate-900 shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-orange-500 text-neutral-950"
+                : "text-neutral-400 hover:text-stone-100"
             }`}
           >
-            <FileText className="h-3.5 w-3.5" />
+            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
             Teks
           </button>
           <button
@@ -150,53 +149,53 @@ export function JobInput({
             role="tab"
             aria-selected={tab === "image"}
             onClick={() => setTab("image")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
               tab === "image"
-                ? "bg-white text-slate-900 shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-orange-500 text-neutral-950"
+                : "text-neutral-400 hover:text-stone-100"
             }`}
           >
-            <ImageIcon className="h-3.5 w-3.5" />
+            <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
             Gambar
-            {!isLoggedIn && <Lock className="h-3 w-3 text-slate-400" />}
+            {!isLoggedIn && <Lock className="h-3 w-3 opacity-70" aria-hidden="true" />}
           </button>
         </div>
       </CardHeader>
 
       <CardContent>
         {tab === "image" && !isLoggedIn ? (
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center">
-            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-              <Lock className="h-5 w-5" />
+          <div className="rounded-2xl border border-neutral-800 bg-[#0c0c0c] p-8 text-center">
+            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-orange-500/30 bg-orange-500/10 text-orange-400">
+              <Lock className="h-5 w-5" aria-hidden="true" />
             </div>
-            <h3 className="mt-3 text-base font-semibold text-slate-900">
+            <h3 className="mt-3 text-base font-semibold text-stone-100">
               Fitur Khusus Pengguna Terdaftar
             </h3>
-            <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-slate-600">
+            <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-neutral-400">
               Masuk atau buat akun gratis untuk mengunggah poster/screenshot lowongan kerja dan mengekstrak teksnya otomatis.
             </p>
             <Link
               href="/login?next=/analyze"
-              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-indigo-700"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-xs font-semibold text-neutral-950 hover:bg-orange-400"
             >
               Masuk / Daftar Sekarang
             </Link>
           </div>
         ) : tab === "image" ? (
           <div className="space-y-4">
-            <div className="flex items-start gap-2.5 rounded-xl border border-teal-200 bg-teal-50 p-3 text-xs text-teal-900">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-teal-600 mt-0.5" />
+            <div className="flex items-start gap-2.5 rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3 text-xs text-emerald-300">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" aria-hidden="true" />
               <p>
                 Privasi terjaga: gambar diproses langsung di browser (OCR) dan tidak dikirim atau disimpan di server.
               </p>
             </div>
 
-            <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/60 p-8 text-center hover:border-indigo-400 hover:bg-indigo-50/30 transition-colors cursor-pointer">
-              <ImageIcon className="h-8 w-8 text-indigo-500" />
-              <span className="mt-2 text-sm font-semibold text-slate-800">
+            <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-neutral-700 bg-[#0c0c0c] p-8 text-center hover:border-orange-500/60 hover:bg-[#1a1a1a] transition-colors cursor-pointer">
+              <ImageIcon className="h-8 w-8 text-orange-400" aria-hidden="true" />
+              <span className="mt-2 text-sm font-semibold text-stone-200">
                 Pilih gambar poster atau screenshot loker
               </span>
-              <span className="mt-1 text-xs text-slate-500">
+              <span className="mt-1 text-xs text-neutral-500">
                 Format PNG, JPG, atau WEBP
               </span>
               <input
@@ -209,14 +208,14 @@ export function JobInput({
             </label>
 
             {ocrLoading && (
-              <div className="space-y-2 rounded-xl border border-indigo-100 bg-indigo-50/60 p-4">
-                <div className="flex items-center justify-between text-xs font-medium text-indigo-900">
+              <div className="space-y-2 rounded-xl border border-neutral-800 bg-[#0c0c0c] p-4">
+                <div className="flex items-center justify-between text-xs font-medium text-stone-200">
                   <span>Membaca teks dari gambar...</span>
-                  <span>{ocrProgress}%</span>
+                  <span className="font-mono text-orange-400">{ocrProgress}%</span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-indigo-100">
+                <div className="h-2 w-full overflow-hidden rounded-full bg-neutral-800">
                   <div
-                    className="h-full rounded-full bg-indigo-600 transition-all duration-200"
+                    className="h-full rounded-full bg-orange-500 transition-all duration-200"
                     style={{ width: `${ocrProgress}%` }}
                   />
                 </div>
@@ -224,7 +223,7 @@ export function JobInput({
             )}
 
             {previewUrl && !ocrLoading && (
-              <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-2">
+              <div className="overflow-hidden rounded-xl border border-neutral-800 bg-[#0c0c0c] p-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={previewUrl}
@@ -235,7 +234,7 @@ export function JobInput({
             )}
 
             {ocrError && (
-              <p className="text-xs font-medium text-rose-600">{ocrError}</p>
+              <p className="text-xs font-medium text-rose-400">{ocrError}</p>
             )}
           </div>
         ) : (
@@ -257,14 +256,14 @@ export function JobInput({
                 onChange={(e) => onChange(e.target.value)}
                 placeholder="Tempel teks lowongan di sini (minimal 50 karakter)..."
                 disabled={loading}
-                className="w-full rounded-xl border border-slate-300 bg-slate-50/50 p-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 disabled:opacity-60"
+                className="w-full rounded-xl border border-neutral-700 bg-[#0c0c0c] p-4 text-sm text-stone-100 placeholder:text-neutral-500 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20 disabled:opacity-60"
               />
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span
                   className={
                     errorMessage
-                      ? "font-medium text-rose-600"
-                      : "text-slate-500"
+                      ? "font-medium text-rose-400"
+                      : "text-neutral-400"
                   }
                 >
                   {errorMessage ??
@@ -273,8 +272,8 @@ export function JobInput({
                 <span
                   className={
                     charCount > JOB_TEXT_MAX_LENGTH
-                      ? "font-semibold text-rose-600"
-                      : "text-slate-500"
+                      ? "font-semibold text-rose-400 font-mono"
+                      : "text-neutral-500 font-mono"
                   }
                 >
                   {charCount} / {JOB_TEXT_MAX_LENGTH}

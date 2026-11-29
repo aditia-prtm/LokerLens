@@ -21,7 +21,7 @@ export function AuthTabs() {
     <Card className="mx-auto w-full max-w-md">
       <CardContent className="pt-6">
         {!configured && (
-          <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+          <div className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-300">
             <strong>Catatan Setup:</strong> Variabel{" "}
             <code>NEXT_PUBLIC_SUPABASE_URL</code> dan{" "}
             <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> belum diisi di{" "}
@@ -32,17 +32,17 @@ export function AuthTabs() {
 
         <div
           role="tablist"
-          className="mb-6 grid grid-cols-2 rounded-xl bg-slate-100 p-1"
+          className="mb-6 grid grid-cols-2 rounded-full border border-neutral-800 bg-[#0c0c0c] p-1"
         >
           <button
             type="button"
             role="tab"
             aria-selected={tab === "login"}
             onClick={() => setTab("login")}
-            className={`rounded-lg py-2 text-sm font-semibold transition-colors cursor-pointer ${
+            className={`rounded-full py-2 text-sm font-semibold transition-colors ${
               tab === "login"
-                ? "bg-white text-slate-900 shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-orange-500 text-neutral-950"
+                : "text-neutral-400 hover:text-stone-100"
             }`}
           >
             Masuk
@@ -52,10 +52,10 @@ export function AuthTabs() {
             role="tab"
             aria-selected={tab === "register"}
             onClick={() => setTab("register")}
-            className={`rounded-lg py-2 text-sm font-semibold transition-colors cursor-pointer ${
+            className={`rounded-full py-2 text-sm font-semibold transition-colors ${
               tab === "register"
-                ? "bg-white text-slate-900 shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-orange-500 text-neutral-950"
+                : "text-neutral-400 hover:text-stone-100"
             }`}
           >
             Daftar

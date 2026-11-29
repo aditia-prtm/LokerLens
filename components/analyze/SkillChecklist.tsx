@@ -55,7 +55,7 @@ export function SkillChecklist({
         <CardHeader>
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <span className="inline-flex rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">
+              <span className="inline-flex rounded-full border border-orange-500/30 bg-orange-500/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-orange-400">
                 {jobTitle}
               </span>
               <CardTitle className="mt-2">
@@ -94,9 +94,9 @@ export function SkillChecklist({
             ) : (
               <Link
                 href="/login?next=/analyze"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                className="inline-flex items-center gap-1.5 rounded-full border border-neutral-700 bg-[#1a1a1a] px-3.5 py-1.5 text-xs font-medium text-neutral-300 hover:bg-neutral-800"
               >
-                <Lock className="h-3.5 w-3.5 text-slate-500" />
+                <Lock className="h-3.5 w-3.5 text-neutral-400" aria-hidden="true" />
                 Masuk untuk Isi dari CV
               </Link>
             )}
@@ -121,15 +121,15 @@ export function SkillChecklist({
             );
           })}
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-neutral-800 pt-5">
             <Button type="button" variant="secondary" onClick={onBack}>
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Kembali
             </Button>
 
             <div className="flex items-center gap-3">
-              <span className="text-xs text-slate-500">
-                {checkedCount} dari {skills.length} skill dipilih
+              <span className="font-mono text-xs text-neutral-400">
+                {checkedCount} / {skills.length} dipilih
               </span>
               <Button
                 type="button"
@@ -137,7 +137,7 @@ export function SkillChecklist({
                 disabled={checkedCount === 0}
               >
                 Lihat Hasil
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
             </div>
           </div>

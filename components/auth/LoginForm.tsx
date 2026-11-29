@@ -48,7 +48,7 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
       <div>
         <label
           htmlFor="login-email"
-          className="block text-xs font-medium text-slate-700 mb-1.5"
+          className="block text-xs font-medium text-neutral-300 mb-1.5"
         >
           Email
         </label>
@@ -59,14 +59,14 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="nama@email.com"
-          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+          className="w-full rounded-xl border border-neutral-700 bg-[#0c0c0c] px-3.5 py-2.5 text-sm text-stone-100 placeholder:text-neutral-500 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
         />
       </div>
 
       <div>
         <label
           htmlFor="login-password"
-          className="block text-xs font-medium text-slate-700 mb-1.5"
+          className="block text-xs font-medium text-neutral-300 mb-1.5"
         >
           Password
         </label>
@@ -77,14 +77,14 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="••••••••"
-          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+          className="w-full rounded-xl border border-neutral-700 bg-[#0c0c0c] px-3.5 py-2.5 text-sm text-stone-100 placeholder:text-neutral-500 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
         />
       </div>
 
-      {error && <p className="text-xs font-medium text-rose-600">{error}</p>}
+      {error && <p className="text-xs font-medium text-rose-400">{error}</p>}
 
       <Button type="submit" className="w-full" size="lg" loading={loading}>
-        <LogIn className="h-4 w-4" />
+        <LogIn className="h-4 w-4" aria-hidden="true" />
         Masuk
       </Button>
     </form>
