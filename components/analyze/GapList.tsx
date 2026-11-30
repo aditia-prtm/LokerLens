@@ -20,7 +20,7 @@ export function GapList({ gaps, matched }: GapListProps) {
         </CardHeader>
         <CardContent className="space-y-3">
           {gaps.length === 0 ? (
-            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-300">
+            <div className="rounded-xl border border-[#bbf7d0] bg-[#ecfdf5] p-4 text-sm text-[#0f5132]">
               Semua skill yang dibutuhkan sudah memenuhi target minimal lowongan ini!
             </div>
           ) : (
@@ -29,28 +29,28 @@ export function GapList({ gaps, matched }: GapListProps) {
               return (
                 <div
                   key={item.name}
-                  className="rounded-xl border border-neutral-800 bg-[#0c0c0c] p-4"
+                  className="rounded-xl border border-[#e2e8e3] bg-[#fafbf9] p-4"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-stone-100">
+                        <span className="text-sm font-semibold text-[#111c16]">
                           {item.name}
                         </span>
                         <span
-                          className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                          className={`rounded-md px-2 py-0.5 text-[11px] font-medium border ${
                             item.importance === "required"
-                              ? "bg-rose-500/15 text-rose-300 border border-rose-500/30"
-                              : "bg-neutral-800 text-neutral-300 border border-neutral-700"
+                              ? "bg-rose-50 text-rose-700 border-rose-200"
+                              : "bg-white text-[#4b5b52] border-[#e2e8e3]"
                           }`}
                         >
                           {IMPORTANCE_LABELS[item.importance]}
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-neutral-400">
-                        Level kamu: <strong className="text-stone-200">{item.userLevel}</strong> (
+                      <p className="mt-1 text-xs text-[#4b5b52]">
+                        Level kamu: <strong className="text-[#111c16]">{item.userLevel}</strong> (
                         {LEVEL_LABELS[item.userLevel]}) · Target loker:{" "}
-                        <strong className="text-stone-200">{item.minLevel}</strong> (
+                        <strong className="text-[#111c16]">{item.minLevel}</strong> (
                         {LEVEL_LABELS[item.minLevel]})
                       </p>
                     </div>
@@ -58,7 +58,7 @@ export function GapList({ gaps, matched }: GapListProps) {
                     {item.hasRoadmap && (
                       <Link
                         href={`/roadmap/${skillSlug(item.name)}`}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-orange-500 px-3.5 py-1.5 text-xs font-semibold text-neutral-950 hover:bg-orange-400 transition-colors"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f5132] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#0b3e26] transition-colors"
                       >
                         <Map className="h-3.5 w-3.5" aria-hidden="true" />
                         Lihat Roadmap
@@ -68,8 +68,8 @@ export function GapList({ gaps, matched }: GapListProps) {
                   </div>
 
                   {!item.hasRoadmap && canonical?.tip && (
-                    <div className="mt-3 flex items-start gap-2 rounded-lg border border-neutral-800 bg-[#141414] p-2.5 text-xs text-neutral-300">
-                      <Lightbulb className="h-4 w-4 shrink-0 text-orange-400 mt-0.5" aria-hidden="true" />
+                    <div className="mt-3 flex items-start gap-2 rounded-lg border border-[#e2e8e3] bg-white p-2.5 text-xs text-[#4b5b52]">
+                      <Lightbulb className="h-4 w-4 shrink-0 text-[#0f5132] mt-0.5" aria-hidden="true" />
                       <span>{canonical.tip}</span>
                     </div>
                   )}
@@ -87,27 +87,27 @@ export function GapList({ gaps, matched }: GapListProps) {
         </CardHeader>
         <CardContent className="space-y-2.5">
           {matched.length === 0 ? (
-            <p className="text-sm text-neutral-400">
+            <p className="text-sm text-[#4b5b52]">
               Belum ada skill yang mencapai level minimal. Fokus pada skill wajib terlebih dahulu.
             </p>
           ) : (
             matched.map((item) => (
               <div
                 key={item.name}
-                className="flex items-center justify-between rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-2.5"
+                className="flex items-center justify-between rounded-xl border border-[#bbf7d0] bg-[#ecfdf5]/70 px-3.5 py-2.5"
               >
                 <div className="flex items-center gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                  <CheckCircle2 className="h-4 w-4 text-[#16a34a] shrink-0" aria-hidden="true" />
                   <div>
-                    <p className="text-sm font-medium text-stone-100">
+                    <p className="text-sm font-medium text-[#111c16]">
                       {item.name}
                     </p>
-                    <p className="text-xs text-neutral-400">
+                    <p className="text-xs text-[#4b5b52]">
                       Level {item.userLevel} / target {item.minLevel}
                     </p>
                   </div>
                 </div>
-                <span className="font-mono text-xs font-semibold text-emerald-400">100%</span>
+                <span className="font-mono text-xs font-semibold text-[#0f5132]">100%</span>
               </div>
             ))
           )}

@@ -2,7 +2,6 @@
 
 import type { User } from "@supabase/supabase-js";
 import {
-  Compass,
   LayoutDashboard,
   LogIn,
   LogOut,
@@ -10,6 +9,7 @@ import {
   UserCircle2,
   X,
 } from "lucide-react";
+import { Logo } from "@/components/ui/Logo";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -105,91 +105,91 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-neutral-800/80 bg-[#0c0c0c]/90 text-stone-100 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#e2e8e3] bg-white/95 text-[#111c16] backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
-        <Link
-          href="/"
-          className="flex items-center gap-2.5 text-stone-100 font-bold text-lg tracking-tight"
-        >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-500 text-neutral-950">
-            <Compass className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <span>LokerLens</span>
-        </Link>
+        <div className="flex items-center gap-8">
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 text-[#111c16] font-bold text-lg tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f5132] rounded-lg"
+          >
+            <Logo size={28} />
+            <span>LokerLens</span>
+          </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
-                isActive(link.href)
-                  ? "bg-neutral-800 text-stone-100"
-                  : "text-neutral-400 hover:bg-neutral-900 hover:text-stone-100"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
-          {user && (
-            <Link
-              href="/dashboard"
-              className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
-                isActive("/dashboard")
-                  ? "bg-neutral-800 text-stone-100"
-                  : "text-neutral-400 hover:bg-neutral-900 hover:text-stone-100"
-              }`}
-            >
-              Dashboard
-            </Link>
-          )}
-        </nav>
+          {/* Desktop Nav */}
+          <nav aria-label="Navigasi utama" className="hidden md:flex items-center gap-1">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f5132] ${
+                  isActive(link.href)
+                    ? "bg-[#ecfdf5] text-[#0f5132] font-semibold"
+                    : "text-[#4b5b52] hover:bg-[#f3f5f2] hover:text-[#111c16]"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+            {user && (
+              <Link
+                href="/dashboard"
+                className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f5132] ${
+                  isActive("/dashboard")
+                    ? "bg-[#ecfdf5] text-[#0f5132] font-semibold"
+                    : "text-[#4b5b52] hover:bg-[#f3f5f2] hover:text-[#111c16]"
+                }`}
+              >
+                Dashboard
+              </Link>
+            )}
+          </nav>
+        </div>
 
         {/* Desktop Auth */}
         <div className="hidden md:flex items-center gap-3">
           {!authReady ? (
-            <div className="h-9 w-24 animate-pulse rounded-lg bg-neutral-800" />
+            <div className="h-9 w-24 animate-pulse rounded-lg bg-[#e6ece7]" />
           ) : user ? (
             <div className="relative" ref={profileMenuRef}>
               <button
                 type="button"
                 onClick={() => setProfileOpen((v) => !v)}
-                className="flex items-center gap-2 rounded-full border border-neutral-700 bg-[#141414] px-3.5 py-1.5 text-sm font-medium text-stone-200 hover:border-neutral-500 hover:bg-neutral-900"
+                className="flex items-center gap-2 rounded-lg border border-[#d1dbd4] bg-white px-3.5 py-2 text-sm font-medium text-[#111c16] hover:border-[#0f5132]/40 hover:bg-[#f3f5f2] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f5132]"
               >
-                <UserCircle2 className="h-4 w-4 text-orange-400" aria-hidden="true" />
+                <UserCircle2 className="h-4 w-4 text-[#0f5132]" aria-hidden="true" />
                 <span className="max-w-[150px] truncate">
                   {displayName || user.email?.split("@")[0] || "Akun"}
                 </span>
               </button>
               {profileOpen && (
-                <div className="absolute right-0 mt-2 w-56 rounded-xl border border-neutral-800 bg-[#141414] p-1.5 shadow-2xl">
-                  <div className="px-3 py-2 border-b border-neutral-800">
-                    <p className="text-xs text-neutral-500">Masuk sebagai</p>
-                    <p className="text-xs font-medium text-stone-200 truncate">
+                <div className="absolute right-0 mt-2 w-56 rounded-xl border border-[#e2e8e3] bg-white p-1.5 shadow-lg">
+                  <div className="px-3 py-2 border-b border-[#e2e8e3]">
+                    <p className="text-xs text-[#4b5b52]">Masuk sebagai</p>
+                    <p className="text-xs font-medium text-[#111c16] truncate">
                       {user.email}
                     </p>
                   </div>
                   <Link
                     href="/profile"
                     onClick={() => setProfileOpen(false)}
-                    className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-stone-200 hover:bg-neutral-800"
+                    className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#111c16] hover:bg-[#f3f5f2]"
                   >
-                    <UserCircle2 className="h-4 w-4 text-neutral-400" aria-hidden="true" />
+                    <UserCircle2 className="h-4 w-4 text-[#4b5b52]" aria-hidden="true" />
                     Profil Saya
                   </Link>
                   <Link
                     href="/dashboard"
                     onClick={() => setProfileOpen(false)}
-                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-stone-200 hover:bg-neutral-800"
+                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#111c16] hover:bg-[#f3f5f2]"
                   >
-                    <LayoutDashboard className="h-4 w-4 text-neutral-400" aria-hidden="true" />
+                    <LayoutDashboard className="h-4 w-4 text-[#4b5b52]" aria-hidden="true" />
                     Dashboard
                   </Link>
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-rose-400 hover:bg-rose-500/10"
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-rose-600 hover:bg-rose-50"
                   >
                     <LogOut className="h-4 w-4" aria-hidden="true" />
                     Keluar
@@ -200,7 +200,7 @@ export function Navbar() {
           ) : (
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 rounded-full border border-orange-500/70 px-4 py-2 text-sm font-medium text-orange-400 hover:bg-orange-500 hover:text-neutral-950 transition-colors"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#d1dbd4] bg-white px-4 py-2 text-sm font-medium text-[#111c16] hover:border-[#0f5132] hover:text-[#0f5132] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f5132]"
             >
               <LogIn className="h-4 w-4" aria-hidden="true" />
               Masuk
@@ -213,24 +213,24 @@ export function Navbar() {
           type="button"
           onClick={() => setMobileOpen((v) => !v)}
           aria-label="Toggle navigasi"
-          className="md:hidden rounded-lg p-2 text-neutral-400 hover:bg-neutral-800 hover:text-stone-100"
+          className="md:hidden flex h-11 w-11 items-center justify-center rounded-lg text-[#4b5b52] hover:bg-[#f3f5f2] hover:text-[#111c16] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f5132]"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
       </div>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-neutral-800 bg-[#0c0c0c] px-4 py-3 space-y-1">
+        <div className="md:hidden border-t border-[#e2e8e3] bg-white px-4 py-3 space-y-1">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className={`block rounded-lg px-3 py-2 text-sm font-medium ${
+              className={`block rounded-lg px-3 py-2.5 text-sm font-medium ${
                 isActive(link.href)
-                  ? "bg-neutral-800 text-stone-100"
-                  : "text-neutral-400 hover:bg-neutral-900 hover:text-stone-100"
+                  ? "bg-[#ecfdf5] text-[#0f5132] font-semibold"
+                  : "text-[#4b5b52] hover:bg-[#f3f5f2] hover:text-[#111c16]"
               }`}
             >
               {link.label}
@@ -241,10 +241,10 @@ export function Navbar() {
               <Link
                 href="/dashboard"
                 onClick={() => setMobileOpen(false)}
-                className={`block rounded-lg px-3 py-2 text-sm font-medium ${
+                className={`block rounded-lg px-3 py-2.5 text-sm font-medium ${
                   isActive("/dashboard")
-                    ? "bg-neutral-800 text-stone-100"
-                    : "text-neutral-400 hover:bg-neutral-900 hover:text-stone-100"
+                    ? "bg-[#ecfdf5] text-[#0f5132] font-semibold"
+                    : "text-[#4b5b52] hover:bg-[#f3f5f2] hover:text-[#111c16]"
                 }`}
               >
                 Dashboard
@@ -252,22 +252,22 @@ export function Navbar() {
               <Link
                 href="/profile"
                 onClick={() => setMobileOpen(false)}
-                className={`block rounded-lg px-3 py-2 text-sm font-medium ${
+                className={`block rounded-lg px-3 py-2.5 text-sm font-medium ${
                   isActive("/profile")
-                    ? "bg-neutral-800 text-stone-100"
-                    : "text-neutral-400 hover:bg-neutral-900 hover:text-stone-100"
+                    ? "bg-[#ecfdf5] text-[#0f5132] font-semibold"
+                    : "text-[#4b5b52] hover:bg-[#f3f5f2] hover:text-[#111c16]"
                 }`}
               >
                 Profil Saya
               </Link>
             </>
           )}
-          <div className="pt-2 border-t border-neutral-800">
+          <div className="pt-2 border-t border-[#e2e8e3]">
             {user ? (
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-rose-400 hover:bg-rose-500/10"
+                className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-rose-600 hover:bg-rose-50"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
                 Keluar ({displayName || user.email?.split("@")[0]})
@@ -276,7 +276,7 @@ export function Navbar() {
               <Link
                 href="/login"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-full bg-orange-500 px-4 py-2.5 text-sm font-semibold text-neutral-950"
+                className="flex items-center justify-center gap-2 rounded-lg bg-[#0f5132] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0b3e26]"
               >
                 <LogIn className="h-4 w-4" aria-hidden="true" />
                 Masuk / Daftar

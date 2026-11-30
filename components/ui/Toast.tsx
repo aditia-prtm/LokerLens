@@ -71,21 +71,21 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 : Info;
           const toneStyle =
             toast.tone === "success"
-              ? "border-emerald-500/40 bg-[#141414] text-stone-100"
+              ? "border-emerald-200 bg-white text-[#111c16]"
               : toast.tone === "error"
-                ? "border-rose-500/40 bg-[#141414] text-stone-100"
-                : "border-neutral-700 bg-[#141414] text-stone-100";
+                ? "border-rose-200 bg-white text-[#111c16]"
+                : "border-[#d1dbd4] bg-white text-[#111c16]";
           const iconColor =
             toast.tone === "success"
-              ? "text-emerald-400"
+              ? "text-[#16a34a]"
               : toast.tone === "error"
-                ? "text-rose-400"
-                : "text-orange-400";
+                ? "text-rose-600"
+                : "text-[#0f5132]";
 
           return (
             <div
               key={toast.id}
-              className={`pointer-events-auto flex items-start gap-3 rounded-xl border p-3.5 shadow-2xl ${toneStyle}`}
+              className={`pointer-events-auto flex items-start gap-3 rounded-xl border p-3.5 shadow-lg ${toneStyle}`}
             >
               <Icon className={`h-5 w-5 shrink-0 mt-0.5 ${iconColor}`} aria-hidden="true" />
               <div className="flex-1 text-sm">
@@ -97,7 +97,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                       toast.onAction?.();
                       dismiss(toast.id);
                     }}
-                    className="mt-1.5 text-xs font-semibold text-orange-400 underline underline-offset-2 hover:text-orange-300"
+                    className="mt-1.5 text-xs font-semibold text-[#0f5132] underline underline-offset-2 hover:text-[#0b3e26]"
                   >
                     {toast.actionLabel}
                   </button>
@@ -107,7 +107,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 type="button"
                 onClick={() => dismiss(toast.id)}
                 aria-label="Tutup notifikasi"
-                className="rounded-md p-0.5 text-neutral-400 hover:text-stone-100"
+                className="rounded-md p-0.5 text-[#4b5b52] hover:text-[#111c16]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

@@ -18,12 +18,12 @@ export function Stepper({ currentStep }: { currentStep: 1 | 2 | 3 }) {
             <li key={step.id} className="flex flex-1 items-center gap-2 sm:gap-3">
               <div className="flex items-center gap-2.5">
                 <span
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors ${
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold transition-colors ${
                     isDone
-                      ? "bg-emerald-500 text-neutral-950"
+                      ? "bg-[#16a34a] text-white"
                       : isCurrent
-                        ? "bg-orange-500 text-neutral-950 ring-4 ring-orange-500/20"
-                        : "bg-neutral-800 text-neutral-400"
+                        ? "bg-[#0f5132] text-white ring-4 ring-[#0f5132]/15"
+                        : "border border-[#d1dbd4] bg-white text-[#4b5b52]"
                   }`}
                 >
                   {isDone ? <Check className="h-4 w-4" aria-hidden="true" /> : step.id}
@@ -31,10 +31,10 @@ export function Stepper({ currentStep }: { currentStep: 1 | 2 | 3 }) {
                 <span
                   className={`text-xs sm:text-sm font-medium ${
                     isCurrent
-                      ? "text-stone-100"
+                      ? "text-[#111c16] font-semibold"
                       : isDone
-                        ? "text-emerald-400"
-                        : "text-neutral-500"
+                        ? "text-[#0f5132]"
+                        : "text-[#4b5b52]"
                   }`}
                 >
                   {step.label}
@@ -43,7 +43,7 @@ export function Stepper({ currentStep }: { currentStep: 1 | 2 | 3 }) {
               {idx < STEPS.length - 1 && (
                 <div
                   className={`h-0.5 flex-1 rounded-full ${
-                    currentStep > step.id ? "bg-emerald-500/70" : "bg-neutral-800"
+                    currentStep > step.id ? "bg-[#16a34a]" : "bg-[#e2e8e3]"
                   }`}
                 />
               )}

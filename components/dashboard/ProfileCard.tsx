@@ -56,20 +56,20 @@ export function ProfileCard({
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <UserIcon className="h-4 w-4 text-orange-400" aria-hidden="true" />
+          <UserIcon className="h-4 w-4 text-[#0f5132]" aria-hidden="true" />
           Profil Akun
         </CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSave} className="space-y-4">
           <div>
-            <p className="text-xs text-neutral-400">Email</p>
-            <p className="mt-0.5 truncate text-sm font-medium text-stone-200">{email}</p>
+            <p className="text-xs text-[#4b5b52]">Email</p>
+            <p className="mt-0.5 truncate text-sm font-medium text-[#111c16]">{email}</p>
           </div>
           <div>
             <label
               htmlFor="display-name-input"
-              className="block text-xs font-medium text-neutral-300 mb-1.5"
+              className="block text-xs font-medium text-[#111c16] mb-1.5"
             >
               Nama Tampilan
             </label>
@@ -80,7 +80,7 @@ export function ProfileCard({
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
               placeholder={email.split("@")[0]}
-              className="w-full rounded-xl border border-neutral-700 bg-[#0c0c0c] px-3.5 py-2 text-sm text-stone-100 placeholder:text-neutral-500 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+              className="w-full rounded-xl border border-[#d1dbd4] bg-[#fafbf9] px-3.5 py-2 text-sm text-[#111c16] placeholder:text-[#728278] focus:border-[#0f5132] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0f5132]/15"
             />
           </div>
           <Button type="submit" size="sm" variant="primary" loading={saving}>

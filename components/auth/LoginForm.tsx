@@ -1,6 +1,6 @@
 "use client";
 
-import { LogIn } from "lucide-react";
+import { Eye, EyeOff, LogIn } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
@@ -12,6 +12,7 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
   const { showToast } = useToast();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -48,7 +49,7 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
       <div>
         <label
           htmlFor="login-email"
-          className="block text-xs font-medium text-neutral-300 mb-1.5"
+          className="block text-xs font-medium text-[#111c16] mb-1.5"
         >
           Email
         </label>
@@ -56,32 +57,48 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
           id="login-email"
           type="email"
           required
+          autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="nama@email.com"
-          className="w-full rounded-xl border border-neutral-700 bg-[#0c0c0c] px-3.5 py-2.5 text-sm text-stone-100 placeholder:text-neutral-500 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+          className="w-full rounded-xl border border-[#d1dbd4] bg-[#fafbf9] px-3.5 py-2.5 text-sm text-[#111c16] placeholder:text-[#728278] focus:border-[#0f5132] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0f5132]/15"
         />
       </div>
 
       <div>
         <label
           htmlFor="login-password"
-          className="block text-xs font-medium text-neutral-300 mb-1.5"
+          className="block text-xs font-medium text-[#111c16] mb-1.5"
         >
           Password
         </label>
-        <input
-          id="login-password"
-          type="password"
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="••••••••"
-          className="w-full rounded-xl border border-neutral-700 bg-[#0c0c0c] px-3.5 py-2.5 text-sm text-stone-100 placeholder:text-neutral-500 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
-        />
+        <div className="relative">
+          <input
+            id="login-password"
+            type={showPassword ? "text" : "password"}
+            required
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Masukkan password"
+            className="w-full rounded-xl border border-[#d1dbd4] bg-[#fafbf9] py-2.5 pl-3.5 pr-10 text-sm text-[#111c16] placeholder:text-[#728278] focus:border-[#0f5132] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0f5132]/15"
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((v) => !v)}
+            aria-label={showPassword ? "Sembunyikan password" : "Lihat password"}
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#4b5b52] hover:bg-[#eef3ef] hover:text-[#111c16]"
+          >
+            {showPassword ? (
+              <EyeOff className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Eye className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
 
-      {error && <p className="text-xs font-medium text-rose-400">{error}</p>}
+      {error && <p className="text-xs font-medium text-rose-600">{error}</p>}
 
       <Button type="submit" className="w-full" size="lg" loading={loading}>
         <LogIn className="h-4 w-4" aria-hidden="true" />
