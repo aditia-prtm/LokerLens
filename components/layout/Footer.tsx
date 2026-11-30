@@ -1,4 +1,4 @@
-import { Compass } from "lucide-react";
+import { Logo } from "@/components/ui/Logo";
 import Link from "next/link";
 
 export function Footer() {
@@ -6,9 +6,7 @@ export function Footer() {
     <footer className="border-t border-[#e2e8e3] bg-white text-[#111c16]">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
         <div className="flex items-center gap-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0f5132] text-white">
-            <Compass className="h-4 w-4" aria-hidden="true" />
-          </span>
+          <Logo size={28} />
           <div>
             <p className="text-sm font-semibold text-[#111c16]">LokerLens</p>
             <p className="text-xs text-[#4b5b52]">

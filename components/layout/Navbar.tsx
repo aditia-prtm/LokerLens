@@ -2,7 +2,6 @@
 
 import type { User } from "@supabase/supabase-js";
 import {
-  Compass,
   LayoutDashboard,
   LogIn,
   LogOut,
@@ -10,6 +9,7 @@ import {
   UserCircle2,
   X,
 } from "lucide-react";
+import { Logo } from "@/components/ui/Logo";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -112,9 +112,7 @@ export function Navbar() {
             href="/"
             className="flex items-center gap-2.5 text-[#111c16] font-bold text-lg tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f5132] rounded-lg"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0f5132] text-white">
-              <Compass className="h-4.5 w-4.5" aria-hidden="true" />
-            </span>
+            <Logo size={28} />
             <span>LokerLens</span>
           </Link>
 
