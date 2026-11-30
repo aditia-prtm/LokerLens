@@ -28,10 +28,10 @@ export function LevelPicker({ value, onChange, skillName }: LevelPickerProps) {
             aria-checked={active}
             title={LEVEL_DESCRIPTIONS[lvl]}
             onClick={() => onChange(lvl)}
-            className={`rounded-lg border px-2.5 py-1.5 text-left transition-colors ${
+            className={`rounded-lg border px-2.5 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f5132] ${
               active
-                ? "border-orange-500 bg-orange-500/15 text-orange-300"
-                : "border-neutral-700 bg-[#0c0c0c] text-neutral-400 hover:border-neutral-600 hover:text-stone-200"
+                ? "border-[#0f5132] bg-[#ecfdf5] text-[#0f5132]"
+                : "border-[#e2e8e3] bg-white text-[#4b5b52] hover:border-[#b7c7bc] hover:text-[#111c16]"
             }`}
           >
             <div className="text-xs font-semibold">

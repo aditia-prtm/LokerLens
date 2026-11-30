@@ -103,30 +103,30 @@ export function RoadmapSteps({ skillName, steps }: RoadmapStepsProps) {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-neutral-800 bg-[#141414] p-5">
+      <div className="rounded-2xl border border-[#e2e8e3] bg-white p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="font-mono text-xs text-neutral-400">
+            <p className="text-xs font-medium text-[#4b5b52]">
               Progres Belajar {skillName}
             </p>
-            <p className="mt-1 text-lg font-bold text-stone-100">
+            <p className="mt-1 text-lg font-bold text-[#111c16]">
               {completedCount} dari {steps.length} langkah selesai (
-              <span className="font-mono text-orange-400">{pct}%</span>)
+              <span className="font-mono text-[#0f5132]">{pct}%</span>)
             </p>
           </div>
           {!user && (
             <Link
               href={`/login?next=/roadmap/${encodeURIComponent(skillName.toLowerCase().replace(/\s+/g, "-"))}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/40 bg-orange-500/10 px-3.5 py-1.5 text-xs font-semibold text-orange-400 hover:bg-orange-500/20"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#bbf7d0] bg-[#ecfdf5] px-3.5 py-2 text-xs font-semibold text-[#0f5132] hover:bg-[#d1fae5] transition-colors"
             >
               <Lock className="h-3.5 w-3.5" aria-hidden="true" />
               Masuk untuk simpan progres
             </Link>
           )}
         </div>
-        <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-neutral-800">
+        <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#e2e8e3]">
           <div
-            className="h-full rounded-full bg-emerald-500 transition-all duration-300"
+            className="h-full rounded-full bg-[#16a34a] transition-all duration-300"
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -142,8 +142,8 @@ export function RoadmapSteps({ skillName, steps }: RoadmapStepsProps) {
               key={step.id}
               className={`rounded-2xl border p-5 transition-colors ${
                 isDone
-                  ? "border-emerald-500/30 bg-emerald-500/5"
-                  : "border-neutral-800 bg-[#141414]"
+                  ? "border-[#bbf7d0] bg-[#ecfdf5]/50"
+                  : "border-[#e2e8e3] bg-white"
               }`}
             >
               <div className="flex items-start gap-3.5">
@@ -156,10 +156,10 @@ export function RoadmapSteps({ skillName, steps }: RoadmapStepsProps) {
                       ? `Batalkan selesai: ${step.title}`
                       : `Tandai selesai: ${step.title}`
                   }
-                  className="mt-0.5 shrink-0 text-neutral-500 hover:text-emerald-400 disabled:opacity-50"
+                  className="mt-0.5 shrink-0 text-[#86978d] hover:text-[#16a34a] disabled:opacity-50"
                 >
                   {isDone ? (
-                    <CheckCircle2 className="h-6 w-6 text-emerald-400" aria-hidden="true" />
+                    <CheckCircle2 className="h-6 w-6 text-[#16a34a]" aria-hidden="true" />
                   ) : (
                     <Circle className="h-6 w-6" aria-hidden="true" />
                   )}
@@ -167,21 +167,21 @@ export function RoadmapSteps({ skillName, steps }: RoadmapStepsProps) {
 
                 <div className="flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-md bg-neutral-800 px-2 py-0.5 font-mono text-[11px] font-semibold text-neutral-300">
+                    <span className="rounded-md bg-[#f3f5f2] border border-[#e2e8e3] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#4b5b52]">
                       0{idx + 1}
                     </span>
                     <h3
                       className={`text-base font-semibold ${
                         isDone
-                          ? "text-emerald-300 line-through decoration-emerald-500/60"
-                          : "text-stone-100"
+                          ? "text-[#0f5132] line-through decoration-[#16a34a]/50"
+                          : "text-[#111c16]"
                       }`}
                     >
                       {step.title}
                     </h3>
                   </div>
 
-                  <p className="mt-1.5 text-sm leading-relaxed text-neutral-400">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#4b5b52]">
                     {step.description}
                   </p>
 
@@ -193,7 +193,7 @@ export function RoadmapSteps({ skillName, steps }: RoadmapStepsProps) {
                           href={res.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-700 bg-[#0c0c0c] px-3 py-1 text-xs font-medium text-orange-400 hover:border-orange-500/50 hover:bg-neutral-900 transition-colors"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#d1dbd4] bg-[#fafbf9] px-3 py-1.5 text-xs font-medium text-[#0f5132] hover:border-[#0f5132] hover:bg-[#ecfdf5] transition-colors"
                         >
                           {res.label}
                           <ExternalLink className="h-3 w-3" aria-hidden="true" />

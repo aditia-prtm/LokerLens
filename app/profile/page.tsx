@@ -63,15 +63,15 @@ export default function ProfilePage() {
       <div className="mb-6">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-400 hover:text-orange-400"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4b5b52] hover:text-[#0f5132]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           Kembali ke Dashboard
         </Link>
-        <h1 className="mt-3 text-2xl font-medium tracking-tight text-stone-100 sm:text-3xl">
+        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[#111c16] sm:text-3xl">
           Profil Saya
         </h1>
-        <p className="mt-1 text-sm text-neutral-400">
+        <p className="mt-1 text-sm text-[#4b5b52]">
           Kelola nama tampilan akun dan daftar skill yang tersimpan.
         </p>
       </div>

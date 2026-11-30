@@ -34,7 +34,7 @@ export function DeleteAnalysisButton({ id }: { id: string }) {
       onClick={handleDelete}
       disabled={loading}
       aria-label="Hapus riwayat analisis"
-      className="rounded-lg p-1.5 text-neutral-500 hover:bg-rose-500/15 hover:text-rose-400 disabled:opacity-50"
+      className="rounded-lg p-1.5 text-[#4b5b52] hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50"
     >
       <Trash2 className="h-4 w-4" aria-hidden="true" />
     </button>

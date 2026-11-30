@@ -28,9 +28,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="id"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#0c0c0c] text-stone-100">
+      <body className="min-h-full flex flex-col bg-[#fafbf9] text-[#111c16]">
         <ToastProvider>
-          <Suspense fallback={<div className="h-16 border-b border-neutral-800 bg-[#0c0c0c]" />}>
+          <Suspense fallback={<div className="h-16 border-b border-[#e2e8e3] bg-white" />}>
             <Navbar />
           </Suspense>
           <main className="flex-1">{children}</main>

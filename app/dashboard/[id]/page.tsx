@@ -94,7 +94,7 @@ export default function AnalysisDetailPage({
       <div className="mb-6">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-400 hover:text-orange-400"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4b5b52] hover:text-[#0f5132]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           Kembali ke Dashboard

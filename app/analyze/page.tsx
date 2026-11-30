@@ -335,11 +335,10 @@ export default function AnalyzePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-10">
       <div className="mb-6">
-        <p className="font-mono text-xs text-orange-400">{"// wizard analisis"}</p>
-        <h1 className="mt-1 text-2xl font-medium tracking-tight text-stone-100 sm:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-tight text-[#111c16] sm:text-3xl">
           Analisis Kecocokan Loker
         </h1>
-        <p className="mt-1 text-sm text-neutral-400">
+        <p className="mt-1 text-sm text-[#4b5b52]">
           Ikuti 3 langkah berikut untuk mengetahui skor kecocokan dan roadmap belajar kamu.
         </p>
       </div>

@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0c0c0c;
-  --foreground: #f5f5f4;
+  color-scheme: light;
+  --background: #fafbf9;
+  --foreground: #111c16;
+  --surface: #ffffff;
+  --surface-subtle: #f3f5f2;
+  --border: #e2e8e3;
+  --accent: #0f5132;
+  --accent-hover: #0b3e26;
+  --accent-soft: #ecfdf5;
 }
 
 @theme inline {
@@ -35,5 +42,15 @@ body {
   select:disabled,
   input:disabled {
     cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
