@@ -1,8 +1,10 @@
 "use client";
 
 import type { User } from "@supabase/supabase-js";
+import { ChevronDown, Compass, Sparkles, UserCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { GapList } from "@/components/analyze/GapList";
+import { HeroMarqueeBackdrop } from "@/components/analyze/HeroMarqueeBackdrop";
 import { JobInput } from "@/components/analyze/JobInput";
 import { ResultCard } from "@/components/analyze/ResultCard";
 import { SkillChecklist } from "@/components/analyze/SkillChecklist";
@@ -24,6 +26,7 @@ import { createClient } from "@/lib/supabase/client";
 export default function AnalyzePage() {
   const { showToast } = useToast();
   const [user, setUser] = useState<User | null>(null);
+  const [guideOpen, setGuideOpen] = useState(false);
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [jobText, setJobText] = useState("");
@@ -333,60 +336,133 @@ export default function AnalyzePage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-10">
-      <div className="mb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-[#111c16] sm:text-3xl">
-          Analisis Kecocokan Loker
-        </h1>
-        <p className="mt-1 text-sm text-[#4b5b52]">
-          Ikuti 3 langkah berikut untuk mengetahui skor kecocokan dan roadmap belajar kamu.
-        </p>
-      </div>
+    <div className="relative min-h-screen overflow-hidden bg-[#09090b] text-white">
+      {/* Infinite Marquee Image Collage Backdrop */}
+      {step === 1 && <HeroMarqueeBackdrop />}
 
-      <Stepper currentStep={step} />
+      <div className="relative z-10 mx-auto max-w-5xl px-4 pt-24 pb-12 sm:px-6 sm:pt-28 lg:px-10 lg:pt-28 lg:pb-14">
+        {step === 1 ? (
+          <div className="mb-8 text-center">
+            <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
+              LokerLens Skill Analyzer
+            </h1>
+            <p className="mx-auto mt-3 max-w-xl text-sm text-zinc-300 sm:text-base">
+              Tempel teks atau unggah poster loker untuk ukur kecocokan dan gap skill kamu.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur-md">
+                <UserCheck className="h-3.5 w-3.5 text-zinc-300" aria-hidden="true" />
+                Tanpa wajib login
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur-md">
+                <Sparkles className="h-3.5 w-3.5 text-zinc-300" aria-hidden="true" />
+                Skor deterministik
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur-md">
+                <Compass className="h-3.5 w-3.5 text-zinc-300" aria-hidden="true" />
+                30 roadmap terkurasi
+              </span>
+            </div>
+          </div>
+        ) : (
+          <div className="mb-6">
+            <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              Analisis Kecocokan Loker
+            </h1>
+            <p className="mt-1 text-sm text-zinc-400">
+              Ikuti 3 langkah berikut untuk mengetahui skor kecocokan dan roadmap belajar kamu.
+            </p>
+          </div>
+        )}
 
-      {step === 1 && (
-        <JobInput
-          jobText={jobText}
-          isLoggedIn={Boolean(user)}
-          onChange={(val) => {
-            setJobText(val);
-            if (inputError) setInputError(null);
-          }}
-          onSubmit={handleExtractSkills}
-          loading={extractLoading}
-          errorMessage={inputError}
-        />
-      )}
+        {step > 1 && <Stepper currentStep={step} dark />}
 
-      {step === 2 && extraction && (
-        <SkillChecklist
-          jobTitle={extraction.jobTitle}
-          skills={extraction.skills}
-          userLevels={userLevels}
-          isLoggedIn={Boolean(user)}
-          savingProfile={savingProfile}
-          onChangeLevel={handleChangeLevel}
-          onApplyCvSkills={handleApplyCvSkills}
-          onSaveProfile={handleSaveProfile}
-          onBack={() => setStep(1)}
-          onSubmit={handleShowResult}
-        />
-      )}
+        {step === 1 && (
+          <>
+            <JobInput
+              jobText={jobText}
+              isLoggedIn={Boolean(user)}
+              onChange={(val) => {
+                setJobText(val);
+                if (inputError) setInputError(null);
+              }}
+              onSubmit={handleExtractSkills}
+              loading={extractLoading}
+              errorMessage={inputError}
+            />
 
-      {step === 3 && extraction && result && (
-        <div className="space-y-6">
-          <ResultCard
+            {/* Bottom Collapsible Bar (matching reference's Local generation history bar) */}
+            <div className="mx-auto mt-5 max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-[#141417]/90">
+              <button
+                type="button"
+                onClick={() => setGuideOpen((v) => !v)}
+                aria-expanded={guideOpen}
+                className="flex w-full items-center justify-between px-5 py-3.5 text-left text-xs font-medium text-zinc-300 hover:bg-white/[0.03] transition-colors"
+              >
+                <span>Panduan 3 langkah analisis &amp; privasi data</span>
+                <ChevronDown
+                  className={`h-4 w-4 text-zinc-400 transition-transform duration-200 ${
+                    guideOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+              {guideOpen && (
+                <div className="grid gap-3 border-t border-white/[0.08] px-5 py-4 text-xs text-zinc-400 sm:grid-cols-3">
+                  <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                    <p className="font-semibold text-white">1. Input Loker</p>
+                    <p className="mt-1 leading-relaxed">
+                      Tempel teks atau unggah gambar poster loker untuk diekstrak skill-nya.
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                    <p className="font-semibold text-white">2. Nilai Skill</p>
+                    <p className="mt-1 leading-relaxed">
+                      Tandai level penguasaanmu (1–4) atau isi otomatis dari file CV.
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                    <p className="font-semibold text-white">3. Hasil &amp; Roadmap</p>
+                    <p className="mt-1 leading-relaxed">
+                      Lihat skor kecocokan objektif dan roadmap belajar untuk menutup gap.
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
+          </>
+        )}
+
+        {step === 2 && extraction && (
+          <SkillChecklist
             jobTitle={extraction.jobTitle}
-            result={result}
-            explanation={explanation}
-            explainLoading={explainLoading}
-            onEditLevels={() => setStep(2)}
-            onReset={handleReset}
+            skills={extraction.skills}
+            userLevels={userLevels}
+            isLoggedIn={Boolean(user)}
+            savingProfile={savingProfile}
+            onChangeLevel={handleChangeLevel}
+            onApplyCvSkills={handleApplyCvSkills}
+            onSaveProfile={handleSaveProfile}
+            onBack={() => setStep(1)}
+            onSubmit={handleShowResult}
           />
-          <GapList gaps={result.gaps} matched={result.matched} />
-        </div>
-      )}
+        )}
+
+        {step === 3 && extraction && result && (
+          <div className="space-y-6">
+            <ResultCard
+              dark
+              jobTitle={extraction.jobTitle}
+              result={result}
+              explanation={explanation}
+              explainLoading={explainLoading}
+              onEditLevels={() => setStep(2)}
+              onReset={handleReset}
+            />
+            <GapList dark gaps={result.gaps} matched={result.matched} />
+          </div>
+        )}
+      </div>
     </div>
   );
 }

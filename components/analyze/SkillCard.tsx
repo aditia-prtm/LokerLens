@@ -26,10 +26,10 @@ export function SkillCard({
 
   return (
     <div
-      className={`rounded-xl border p-4 transition-colors ${
+      className={`rounded-2xl border p-4 transition-colors ${
         checked
-          ? "border-[#0f5132]/40 bg-[#fafbf9]"
-          : "border-[#e2e8e3] bg-white"
+          ? "border-emerald-500/35 bg-white/[0.04]"
+          : "border-white/10 bg-[#0c0c0e]"
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -42,9 +42,9 @@ export function SkillCard({
             type="checkbox"
             checked={checked}
             onChange={(e) => onToggle(e.target.checked)}
-            className="h-4 w-4 rounded border-[#b7c7bc] bg-white accent-[#0f5132]"
+            className="h-4 w-4 rounded border-white/20 bg-[#141417] accent-emerald-500"
           />
-          <span className="text-sm font-semibold text-[#111c16]">
+          <span className="text-sm font-semibold text-white">
             {skill.name}
           </span>
         </label>
@@ -53,24 +53,24 @@ export function SkillCard({
           <span
             className={`rounded-md px-2.5 py-0.5 text-[11px] font-medium border ${
               skill.importance === "required"
-                ? "bg-rose-50 text-rose-700 border-rose-200"
-                : "bg-[#f3f5f2] text-[#4b5b52] border-[#e2e8e3]"
+                ? "bg-rose-500/15 text-rose-300 border-rose-500/30"
+                : "bg-white/[0.05] text-zinc-300 border-white/10"
             }`}
           >
             {IMPORTANCE_LABELS[skill.importance]}
           </span>
-          <span className="rounded-md border border-[#bbf7d0] bg-[#ecfdf5] px-2.5 py-0.5 text-[11px] font-medium text-[#0f5132]">
+          <span className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
             {CATEGORY_LABELS[skill.category]}
           </span>
-          <span className="rounded-md border border-[#e2e8e3] bg-[#fafbf9] px-2.5 py-0.5 text-[11px] text-[#4b5b52]">
+          <span className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] text-zinc-400">
             Target: {skill.minLevel} ({LEVEL_LABELS[skill.minLevel]})
           </span>
         </div>
       </div>
 
       {checked && (
-        <div className="mt-3 pt-3 border-t border-[#e2e8e3]">
-          <p className="mb-1.5 text-xs font-medium text-[#4b5b52]">
+        <div className="mt-3 pt-3 border-t border-white/10">
+          <p className="mb-1.5 text-xs font-medium text-zinc-400">
             Tingkat penguasaan kamu saat ini:
           </p>
           <LevelPicker

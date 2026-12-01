@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light;
-  --background: #fafbf9;
-  --foreground: #111c16;
-  --surface: #ffffff;
-  --surface-subtle: #f3f5f2;
-  --border: #e2e8e3;
-  --accent: #0f5132;
-  --accent-hover: #0b3e26;
-  --accent-soft: #ecfdf5;
+  color-scheme: dark;
+  --background: #09090b;
+  --foreground: #ffffff;
+  --surface: #141417;
+  --surface-subtle: #0c0c0e;
+  --border: rgba(255, 255, 255, 0.12);
+  --accent: #10b981;
+  --accent-hover: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.12);
 }
 
 @theme inline {

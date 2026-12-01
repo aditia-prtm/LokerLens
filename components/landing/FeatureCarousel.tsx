@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  BarChart3,
-  FileSearch,
-  History,
-  Map,
-} from "lucide-react";
+import { BarChart3, FileSearch, History, Map } from "lucide-react";
 import { useState } from "react";
 
 const WORKFLOW_STEPS = [
@@ -90,94 +85,85 @@ export function FeatureCarousel() {
     WORKFLOW_STEPS.find((s) => s.id === activeId) ?? WORKFLOW_STEPS[0];
 
   return (
-    <section className="border-b border-[#e2e8e3] bg-white">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
-        <div className="max-w-2xl">
-          <h2 className="text-2xl font-semibold tracking-tight text-[#111c16] sm:text-3xl">
-            Bagaimana LokerLens bekerja dari teks loker sampai rencana belajar
+    <section className="border-b border-white/[0.08] bg-[#09090b] text-white">
+      <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="inline-flex rounded-full border border-white/12 bg-white/[0.05] px-3.5 py-1 font-mono text-[11px] font-semibold text-emerald-400">
+            Alur Kerja 4 Tahap
+          </span>
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+            Dari teks loker sampai rencana belajar terarah
           </h2>
-          <p className="mt-2.5 text-sm leading-relaxed text-[#4b5b52] sm:text-base">
+          <p className="mt-2.5 text-sm leading-relaxed text-zinc-400 sm:text-base">
             Pilih setiap tahap untuk melihat apa yang diproses dan dihasilkan sistem.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
-          {/* Left: Step selector */}
-          <div className="lg:col-span-5 space-y-2" role="tablist" aria-label="Tahapan alur kerja LokerLens">
-            {WORKFLOW_STEPS.map((item) => {
-              const Icon = item.icon;
-              const isSelected = item.id === activeId;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActiveId(item.id)}
-                  className={`flex w-full items-center gap-3.5 rounded-xl border px-4 py-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f5132] ${
-                    isSelected
-                      ? "border-[#0f5132] bg-[#ecfdf5]/70 text-[#111c16]"
-                      : "border-[#e2e8e3] bg-[#fafbf9] text-[#4b5b52] hover:border-[#c2d1c7] hover:text-[#111c16]"
-                  }`}
-                >
-                  <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
-                      isSelected
-                        ? "border-[#0f5132] bg-[#0f5132] text-white"
-                        : "border-[#e2e8e3] bg-white text-[#4b5b52]"
-                    }`}
-                  >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <span className="font-mono text-[11px] font-medium text-[#0f5132]">
-                      Tahap {item.step}
-                    </span>
-                    <p className="text-sm font-semibold text-[#111c16] truncate">
-                      {item.label}
-                    </p>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+        {/* Centered Pill Tabs */}
+        <div
+          role="tablist"
+          aria-label="Tahapan alur kerja LokerLens"
+          className="mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-2"
+        >
+          {WORKFLOW_STEPS.map((item) => {
+            const Icon = item.icon;
+            const isSelected = item.id === activeId;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setActiveId(item.id)}
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${
+                  isSelected
+                    ? "border-white bg-white text-zinc-950 font-semibold"
+                    : "border-white/12 bg-[#141417] text-zinc-300 hover:border-white/30 hover:text-white"
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{item.step}. {item.label}</span>
+              </button>
+            );
+          })}
+        </div>
 
-          {/* Right: Detail & structured preview */}
-          <div className="lg:col-span-7 rounded-2xl border border-[#e2e8e3] bg-[#fafbf9] p-6 sm:p-8">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs font-semibold text-[#0f5132]">
+        {/* Centered Showcase Card */}
+        <div className="mx-auto mt-6 max-w-4xl rounded-3xl border border-white/12 bg-[#141417]/95 p-6 sm:p-8 shadow-2xl shadow-black/60">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-6">
+              <span className="font-mono text-xs font-semibold text-emerald-400">
                 Tahap {current.step} · {current.label}
               </span>
+              <h3 className="mt-2 text-xl font-semibold text-white sm:text-2xl">
+                {current.title}
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                {current.description}
+              </p>
+              <p className="mt-3 text-xs font-semibold text-emerald-400">
+                {current.highlight}
+              </p>
             </div>
 
-            <h3 className="mt-3 text-xl font-semibold text-[#111c16] sm:text-2xl">
-              {current.title}
-            </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#4b5b52] sm:text-base">
-              {current.description}
-            </p>
-            <p className="mt-3 text-xs font-semibold text-[#0f5132]">
-              {current.highlight}
-            </p>
-
-            <div className="mt-6 rounded-xl border border-[#e2e8e3] bg-white p-4">
-              <p className="text-xs font-semibold text-[#4b5b52]">
+            <div className="lg:col-span-6 rounded-2xl border border-white/10 bg-[#0c0c0e] p-4">
+              <p className="text-xs font-semibold text-zinc-400">
                 {current.preview.heading}
               </p>
               <div className="mt-3 space-y-2">
                 {current.preview.items.map((row) => (
                   <div
                     key={row.label}
-                    className="flex items-center justify-between gap-3 rounded-lg border border-[#eef2ef] bg-[#fafbf9] px-3 py-2 text-xs"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-white/[0.03] px-3 py-2 text-xs"
                   >
-                    <span className="font-medium text-[#111c16]">{row.label}</span>
+                    <span className="font-medium text-white">{row.label}</span>
                     <span
                       className={`shrink-0 rounded-md px-2 py-0.5 font-mono text-[11px] font-medium ${
                         row.tone === "required"
-                          ? "bg-[#ecfdf5] text-[#0f5132]"
+                          ? "bg-emerald-500/15 text-emerald-300"
                           : row.tone === "bonus"
-                            ? "bg-amber-50 text-amber-800"
-                            : "bg-[#f3f5f2] text-[#4b5b52]"
+                            ? "bg-amber-500/15 text-amber-300"
+                            : "bg-white/10 text-zinc-300"
                       }`}
                     >
                       {row.tag}

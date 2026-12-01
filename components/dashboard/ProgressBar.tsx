@@ -13,17 +13,17 @@ export function ProgressBar({ skillName, completed, total }: ProgressBarProps) {
   return (
     <Link
       href={`/roadmap/${skillSlug(skillName)}`}
-      className="block rounded-xl border border-[#e2e8e3] bg-[#fafbf9] p-3.5 hover:border-[#0f5132]/50 hover:bg-[#ecfdf5]/50 transition-colors"
+      className="block rounded-2xl border border-white/10 bg-[#0c0c0e] p-3.5 hover:border-emerald-500/40 hover:bg-emerald-500/5 transition-colors"
     >
       <div className="flex items-center justify-between gap-2 text-sm">
-        <span className="font-semibold text-[#111c16]">{skillName}</span>
-        <span className="font-mono text-xs font-medium text-[#0f5132]">
+        <span className="font-semibold text-white">{skillName}</span>
+        <span className="font-mono text-xs font-medium text-emerald-400">
           {completed}/{total} ({pct}%)
         </span>
       </div>
-      <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#e2e8e3]">
+      <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/10">
         <div
-          className="h-full rounded-full bg-[#16a34a] transition-all"
+          className="h-full rounded-full bg-emerald-400 transition-all"
           style={{ width: `${pct}%` }}
         />
       </div>

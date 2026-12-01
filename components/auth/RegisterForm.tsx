@@ -59,13 +59,13 @@ export function RegisterForm({ nextPath }: { nextPath: string }) {
 
   if (needsConfirm) {
     return (
-      <div className="rounded-xl border border-[#bbf7d0] bg-[#ecfdf5] p-5 text-center">
-        <MailCheck className="mx-auto h-9 w-9 text-[#0f5132]" aria-hidden="true" />
-        <h3 className="mt-3 text-base font-semibold text-[#111c16]">
+      <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-center">
+        <MailCheck className="mx-auto h-9 w-9 text-emerald-400" aria-hidden="true" />
+        <h3 className="mt-3 text-base font-semibold text-white">
           Cek Email Kamu
         </h3>
-        <p className="mt-1.5 text-xs leading-relaxed text-[#4b5b52]">
-          Kami telah mengirim tautan konfirmasi ke <strong className="text-[#111c16]">{email}</strong>.
+        <p className="mt-1.5 text-xs leading-relaxed text-zinc-300">
+          Kami telah mengirim tautan konfirmasi ke <strong className="text-white">{email}</strong>.
           Klik tautan tersebut untuk mengaktifkan akun.
         </p>
       </div>
@@ -77,7 +77,7 @@ export function RegisterForm({ nextPath }: { nextPath: string }) {
       <div>
         <label
           htmlFor="register-email"
-          className="block text-xs font-medium text-[#111c16] mb-1.5"
+          className="block text-xs font-medium text-zinc-300 mb-1.5"
         >
           Email
         </label>
@@ -89,14 +89,14 @@ export function RegisterForm({ nextPath }: { nextPath: string }) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="nama@email.com"
-          className="w-full rounded-xl border border-[#d1dbd4] bg-[#fafbf9] px-3.5 py-2.5 text-sm text-[#111c16] placeholder:text-[#728278] focus:border-[#0f5132] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0f5132]/15"
+          className="w-full rounded-xl border border-white/12 bg-[#0c0c0e] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/15"
         />
       </div>
 
       <div>
         <label
           htmlFor="register-password"
-          className="block text-xs font-medium text-[#111c16] mb-1.5"
+          className="block text-xs font-medium text-zinc-300 mb-1.5"
         >
           Password (min. 6 karakter)
         </label>
@@ -110,13 +110,13 @@ export function RegisterForm({ nextPath }: { nextPath: string }) {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Minimal 6 karakter"
-            className="w-full rounded-xl border border-[#d1dbd4] bg-[#fafbf9] py-2.5 pl-3.5 pr-10 text-sm text-[#111c16] placeholder:text-[#728278] focus:border-[#0f5132] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0f5132]/15"
+            className="w-full rounded-xl border border-white/12 bg-[#0c0c0e] py-2.5 pl-3.5 pr-10 text-sm text-white placeholder:text-zinc-500 focus:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/15"
           />
           <button
             type="button"
             onClick={() => setShowPassword((v) => !v)}
             aria-label={showPassword ? "Sembunyikan password" : "Lihat password"}
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#4b5b52] hover:bg-[#eef3ef] hover:text-[#111c16]"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white"
           >
             {showPassword ? (
               <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -127,7 +127,7 @@ export function RegisterForm({ nextPath }: { nextPath: string }) {
         </div>
       </div>
 
-      {error && <p className="text-xs font-medium text-rose-600">{error}</p>}
+      {error && <p className="text-xs font-medium text-rose-400">{error}</p>}
 
       <Button type="submit" className="w-full" size="lg" loading={loading}>
         <UserPlus className="h-4 w-4" aria-hidden="true" />

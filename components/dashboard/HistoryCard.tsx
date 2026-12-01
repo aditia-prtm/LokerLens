@@ -14,20 +14,20 @@ export function HistoryCard({ item }: { item: AnalysisRecord }) {
 
   const badgeTone =
     interp.tone === "emerald"
-      ? "bg-[#ecfdf5] text-[#0f5132] border-[#bbf7d0]"
+      ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
       : interp.tone === "sky"
-        ? "bg-sky-50 text-sky-800 border-sky-200"
+        ? "bg-sky-500/15 text-sky-300 border-sky-500/30"
         : interp.tone === "amber"
-          ? "bg-amber-50 text-amber-800 border-amber-200"
-          : "bg-rose-50 text-rose-700 border-rose-200";
+          ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+          : "bg-rose-500/15 text-rose-300 border-rose-500/30";
 
   return (
-    <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#e2e8e3] bg-white p-4 hover:border-[#b7c7bc] transition-colors">
+    <div className="flex items-center justify-between gap-4 rounded-2xl border border-white/12 bg-[#141417]/95 p-4 hover:border-white/25 transition-colors">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href={`/dashboard/${item.id}`}
-            className="truncate text-base font-semibold text-[#111c16] hover:text-[#0f5132] transition-colors"
+            className="truncate text-base font-semibold text-white hover:text-emerald-400 transition-colors"
           >
             {item.job_title}
           </Link>
@@ -37,7 +37,7 @@ export function HistoryCard({ item }: { item: AnalysisRecord }) {
             {item.score}% · {interp.label}
           </span>
         </div>
-        <div className="mt-1 flex items-center gap-1.5 text-xs text-[#4b5b52]">
+        <div className="mt-1 flex items-center gap-1.5 text-xs text-zinc-400">
           <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{formattedDate}</span>
         </div>
@@ -46,7 +46,7 @@ export function HistoryCard({ item }: { item: AnalysisRecord }) {
       <div className="flex items-center gap-1.5 shrink-0">
         <Link
           href={`/dashboard/${item.id}`}
-          className="inline-flex items-center gap-1 rounded-lg border border-[#d1dbd4] bg-[#fafbf9] px-3.5 py-1.5 text-xs font-medium text-[#111c16] hover:border-[#0f5132] hover:text-[#0f5132] transition-colors"
+          className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-white/10 transition-colors"
         >
           Detail
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
