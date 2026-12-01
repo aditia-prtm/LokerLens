@@ -89,11 +89,11 @@ export function SavedSkillsCard({
       </CardHeader>
       <CardContent>
         {skills.length === 0 ? (
-          <p className="text-sm text-[#4b5b52]">
+          <p className="text-sm text-zinc-400">
             Belum ada skill tersimpan. Saat menilai skill di halaman Analisis, klik &quot;Simpan ke Profil&quot; untuk menyimpannya ke sini.
           </p>
         ) : (
-          <div className="divide-y divide-[#e2e8e3]">
+          <div className="divide-y divide-white/10">
             {skills.map((item) => {
               const isBusy = busySkill === item.skill_name;
               return (
@@ -101,7 +101,7 @@ export function SavedSkillsCard({
                   key={item.skill_name}
                   className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
                 >
-                  <span className="text-sm font-medium text-[#111c16]">
+                  <span className="text-sm font-medium text-white">
                     {item.skill_name}
                   </span>
                   <div className="flex items-center gap-2">
@@ -115,10 +115,10 @@ export function SavedSkillsCard({
                           Number(e.target.value) as RequiredSkillLevel,
                         )
                       }
-                      className="rounded-lg border border-[#d1dbd4] bg-[#fafbf9] px-2.5 py-1.5 text-xs font-medium text-[#111c16] focus:border-[#0f5132] focus:bg-white focus:outline-none"
+                      className="rounded-lg border border-white/12 bg-[#0c0c0e] px-2.5 py-1.5 text-xs font-medium text-white focus:border-white/30 focus:outline-none"
                     >
                       {LEVELS.map((lvl) => (
-                        <option key={lvl} value={lvl}>
+                        <option key={lvl} value={lvl} className="bg-[#141417] text-white">
                           {lvl}. {LEVEL_LABELS[lvl]}
                         </option>
                       ))}
@@ -128,7 +128,7 @@ export function SavedSkillsCard({
                       disabled={isBusy}
                       onClick={() => handleDelete(item.skill_name)}
                       aria-label={`Hapus ${item.skill_name}`}
-                      className="rounded-lg p-1.5 text-[#4b5b52] hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50"
+                      className="rounded-lg p-1.5 text-zinc-400 hover:bg-rose-500/15 hover:text-rose-400 disabled:opacity-50"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>

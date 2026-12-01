@@ -30,91 +30,81 @@ export default function HomePage() {
   const featuredRoadmaps = getAllRoadmapSkills().slice(0, 12);
 
   return (
-    <div className="bg-[#fafbf9] text-[#111c16]">
+    <div className="bg-[#09090b] text-white">
       <Hero />
       <FeatureCarousel />
 
-      {/* Editorial Principles Split (RHYTHM 3: asymmetric list instead of 3 equal cards) */}
-      <section className="bg-[#fafbf9]">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-            <div className="lg:col-span-5">
-              <h2 className="text-2xl font-semibold tracking-tight text-[#111c16] sm:text-3xl">
-                Dirancang untuk kejujuran skor dan kejelasan langkah belajar
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#4b5b52] sm:text-base">
-                Banyak alat hanya memberi angka acak. LokerLens memisahkan ekstraksi
-                skill dari perhitungan skor sehingga kamu tahu persis skill mana
-                yang menahan kecocokanmu.
-              </p>
-            </div>
+      {/* Centered Bento Principles + Quick-Jump Roadmaps */}
+      <section className="bg-[#09090b]">
+        <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              Dirancang untuk kejujuran skor dan kejelasan langkah belajar
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-zinc-400 sm:text-base">
+              LokerLens memisahkan ekstraksi skill dari perhitungan skor sehingga kamu tahu persis skill mana yang menahan kecocokanmu.
+            </p>
+          </div>
 
-            <div className="lg:col-span-7 divide-y divide-[#e2e8e3] rounded-2xl border border-[#e2e8e3] bg-white">
-              {PRINCIPLES.map((item) => (
-                <div
-                  key={item.number}
-                  className="flex items-start gap-4 p-5 sm:p-6"
-                >
-                  <span className="font-mono text-sm font-semibold text-[#0f5132] pt-0.5">
-                    {item.number}
-                  </span>
-                  <div>
-                    <h3 className="text-base font-semibold text-[#111c16]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#4b5b52]">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+            {PRINCIPLES.map((item) => (
+              <div
+                key={item.number}
+                className="rounded-3xl border border-white/12 bg-[#141417]/95 p-6"
+              >
+                <span className="font-mono text-xs font-semibold text-emerald-400">
+                  {item.number}
+                </span>
+                <h3 className="mt-3 text-base font-semibold text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                  {item.description}
+                </p>
+              </div>
+            ))}
           </div>
 
           {/* Quick-Jump Popular Roadmaps */}
-          <div className="mt-14 rounded-2xl border border-[#e2e8e3] bg-white p-6 sm:p-8">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <h2 className="text-lg font-semibold text-[#111c16]">
-                  Jelajahi Roadmap Skill Populer
-                </h2>
-                <p className="text-sm text-[#4b5b52]">
-                  Buka langsung panduan belajar bertahap tanpa perlu analisis loker dulu.
-                </p>
-              </div>
-              <Link
-                href="/roadmap/react"
-                className="text-sm font-semibold text-[#0f5132] hover:underline shrink-0"
-              >
-                Lihat semua 30 roadmap
-              </Link>
-            </div>
-            <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-10 rounded-3xl border border-white/12 bg-[#141417]/95 p-6 sm:p-8 text-center">
+            <h2 className="text-lg font-semibold text-white">
+              Jelajahi Roadmap Skill Populer
+            </h2>
+            <p className="mt-1 text-sm text-zinc-400">
+              Buka langsung panduan belajar bertahap tanpa perlu analisis loker dulu.
+            </p>
+            <div className="mt-5 flex flex-wrap justify-center gap-2">
               {featuredRoadmaps.map((skill) => (
                 <Link
                   key={skill}
                   href={`/roadmap/${skillSlug(skill)}`}
-                  className="rounded-lg border border-[#e2e8e3] bg-[#fafbf9] px-3.5 py-1.5 text-xs font-medium text-[#111c16] hover:border-[#0f5132] hover:bg-[#ecfdf5] hover:text-[#0f5132] transition-colors"
+                  className="rounded-full border border-white/12 bg-[#0c0c0e] px-4 py-1.5 text-xs font-medium text-zinc-200 hover:border-emerald-500/40 hover:bg-emerald-500/10 hover:text-emerald-300 transition-colors"
                 >
                   {skill}
                 </Link>
               ))}
             </div>
+            <div className="mt-5">
+              <Link
+                href="/roadmap/react"
+                className="text-xs font-semibold text-emerald-400 hover:underline"
+              >
+                Lihat semua 30 roadmap →
+              </Link>
+            </div>
           </div>
 
-          {/* Final Action Banner */}
-          <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-2xl bg-[#0f5132] px-6 py-9 text-white sm:flex-row sm:items-center sm:px-10">
-            <div>
-              <h2 className="text-xl font-semibold sm:text-2xl">
-                Cek kecocokanmu dengan loker incaran sekarang.
-              </h2>
-              <p className="mt-1.5 text-sm text-emerald-100">
-                Tempel deskripsi lowongan dan lihat gap skill beserta roadmap belajarnya.
-              </p>
-            </div>
+          {/* Final Centered CTA Banner */}
+          <div className="mt-10 rounded-3xl border border-emerald-500/25 bg-[radial-gradient(ellipse_at_top,_rgba(16,185,129,0.16)_0%,_#141417_70%)] px-6 py-10 text-center sm:px-10">
+            <h2 className="text-2xl font-semibold text-white sm:text-3xl">
+              Cek kecocokanmu dengan loker incaran sekarang.
+            </h2>
+            <p className="mx-auto mt-2 max-w-xl text-sm text-zinc-300">
+              Tempel deskripsi lowongan dan lihat gap skill beserta roadmap belajarnya.
+            </p>
             <Link
               href="/analyze"
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-[#0f5132] hover:bg-[#ecfdf5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f5132]"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
             >
               Mulai Analisis
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -12,19 +12,19 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#0f5132] text-white hover:bg-[#0b3e26] focus-visible:ring-[#0f5132] font-semibold shadow-xs",
+    "bg-white text-zinc-950 hover:bg-zinc-200 focus-visible:ring-white/60 font-semibold shadow-xs",
   secondary:
-    "bg-white text-[#111c16] border border-[#d1dbd4] hover:bg-[#f3f5f2] hover:border-[#b7c7bc] focus-visible:ring-[#0f5132]",
+    "bg-white/[0.06] text-white border border-white/15 hover:bg-white/10 hover:border-white/25 focus-visible:ring-white/60",
   ghost:
-    "bg-transparent text-[#4b5b52] hover:bg-[#eef3ef] hover:text-[#111c16] focus-visible:ring-[#0f5132]",
+    "bg-transparent text-zinc-400 hover:bg-white/[0.06] hover:text-white focus-visible:ring-white/60",
   danger:
-    "bg-rose-600 text-white hover:bg-rose-700 focus-visible:ring-rose-600 font-medium",
+    "bg-rose-600 text-white hover:bg-rose-500 focus-visible:ring-rose-500 font-medium",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "h-8 px-3 text-xs rounded-lg gap-1.5",
-  md: "h-10 px-4 text-sm rounded-lg gap-2",
-  lg: "h-11 px-6 text-sm rounded-xl gap-2",
+  sm: "h-8 px-3.5 text-xs rounded-full gap-1.5",
+  md: "h-10 px-4 text-sm rounded-full gap-2",
+  lg: "h-11 px-6 text-sm rounded-full gap-2",
 };
 
 export function Button({
@@ -41,7 +41,7 @@ export function Button({
     <button
       type={type}
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#fafbf9] disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090b] disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...props}
     >
       {loading && (

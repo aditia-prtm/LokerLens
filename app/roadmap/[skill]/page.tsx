@@ -26,65 +26,54 @@ async function RoadmapContent({
   const allSkills = getAllRoadmapSkills();
 
   return (
-    <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-      {/* Main roadmap content */}
-      <div className="lg:col-span-8">
-        <div className="mb-6">
-          <Link
-            href="/analyze"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4b5b52] hover:text-[#0f5132]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            Kembali ke Analisis
-          </Link>
-          <div className="mt-3 flex items-center gap-3.5">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#bbf7d0] bg-[#ecfdf5] text-[#0f5132]">
-              <BookOpen className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <div>
-              <h1 className="text-2xl font-semibold tracking-tight text-[#111c16] sm:text-3xl">
-                {roadmap ? roadmap.title : `Panduan ${canonical.name}`}
-              </h1>
-              <p className="text-sm text-[#4b5b52]">
-                {roadmap
-                  ? roadmap.summary
-                  : "Tips praktis untuk mengasah skill ini."}
-              </p>
-            </div>
-          </div>
+    <div className="space-y-8">
+      {/* Centered Atmospheric Roadmap Header */}
+      <div className="mx-auto max-w-3xl text-center">
+        <Link
+          href="/analyze"
+          className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3.5 py-1 text-xs font-medium text-zinc-300 hover:bg-white/10 hover:text-white transition-colors"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          Kembali ke Analisis
+        </Link>
+
+        <div className="mt-5 flex items-center justify-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+            <BookOpen className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            {roadmap ? roadmap.title : `Panduan ${canonical.name}`}
+          </h1>
         </div>
 
-        {roadmap ? (
-          <RoadmapSteps skillName={canonical.name} steps={roadmap.steps} />
-        ) : (
-          <div className="rounded-2xl border border-[#e2e8e3] bg-white p-6">
-            <p className="text-sm text-[#111c16]">
-              {canonical.tip ??
-                "Skill ini belum memiliki roadmap bertahap khusus. Mulai dengan latihan langsung pada proyek kecil dan dokumentasikan hasilnya."}
-            </p>
-          </div>
-        )}
+        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+          {roadmap
+            ? roadmap.summary
+            : "Tips praktis untuk mengasah skill ini."}
+        </p>
       </div>
 
-      {/* Sidebar: explore other roadmaps */}
-      <aside className="lg:col-span-4 lg:sticky lg:top-24 rounded-2xl border border-[#e2e8e3] bg-white p-5">
-        <h2 className="text-sm font-semibold text-[#111c16]">
-          Jelajahi 30 Roadmap Skill
-        </h2>
-        <p className="mt-1 text-xs text-[#4b5b52]">
-          Pilih skill lain untuk melihat langkah belajarnya.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-1.5">
+      {/* Horizontal Skill Switcher Dock */}
+      <div className="rounded-3xl border border-white/12 bg-[#141417]/95 p-4 sm:p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            Pilih Roadmap Skill (30)
+          </h2>
+          <span className="font-mono text-[11px] text-emerald-400">
+            Aktif: {canonical.name}
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
           {allSkills.map((name) => {
             const active = name === canonical.name;
             return (
               <Link
                 key={name}
                 href={`/roadmap/${skillSlug(name)}`}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                   active
-                    ? "bg-[#0f5132] text-white font-semibold"
-                    : "border border-[#e2e8e3] bg-[#fafbf9] text-[#4b5b52] hover:border-[#0f5132]/50 hover:text-[#111c16]"
+                    ? "bg-white text-zinc-950 font-semibold"
+                    : "border border-white/10 bg-[#0c0c0e] text-zinc-300 hover:border-white/30 hover:text-white"
                 }`}
               >
                 {name}
@@ -92,7 +81,21 @@ async function RoadmapContent({
             );
           })}
         </div>
-      </aside>
+      </div>
+
+      {/* Centered Roadmap Steps */}
+      <div className="mx-auto max-w-4xl">
+        {roadmap ? (
+          <RoadmapSteps skillName={canonical.name} steps={roadmap.steps} />
+        ) : (
+          <div className="rounded-3xl border border-white/12 bg-[#141417]/95 p-6">
+            <p className="text-sm text-zinc-200">
+              {canonical.tip ??
+                "Skill ini belum memiliki roadmap bertahap khusus. Mulai dengan latihan langsung pada proyek kecil dan dokumentasikan hasilnya."}
+            </p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
@@ -103,7 +106,12 @@ export default function RoadmapPage({
   params: Promise<{ skill: string }>;
 }) {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-10">
+    <div className="relative min-h-screen overflow-hidden bg-[#09090b] text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_at_top,_rgba(16,185,129,0.12)_0%,_rgba(9,9,11,0.4)_58%,_#09090b_100%)]"
+      />
+      <div className="relative z-10 mx-auto max-w-5xl px-4 pt-28 pb-16 sm:px-6 sm:pt-32 lg:px-10">
       <Suspense
         fallback={
           <div className="grid gap-8 lg:grid-cols-12">
@@ -120,6 +128,7 @@ export default function RoadmapPage({
       >
         <RoadmapContent params={params} />
       </Suspense>
+      </div>
     </div>
   );
 }

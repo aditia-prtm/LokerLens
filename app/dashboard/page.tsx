@@ -66,12 +66,12 @@ async function DashboardContent() {
     <div className="grid gap-6 lg:grid-cols-12">
       <div className="space-y-4 lg:col-span-8">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-[#111c16]">
+          <h2 className="text-lg font-semibold text-white">
             Riwayat Analisis ({history.length})
           </h2>
           <Link
             href="/analyze"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f5132] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0b3e26] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors"
           >
             <PlusCircle className="h-4 w-4" aria-hidden="true" />
             Analisis Baru
@@ -81,12 +81,12 @@ async function DashboardContent() {
         {history.length === 0 ? (
           <Card>
             <CardContent className="py-10 text-center">
-              <p className="text-sm text-[#4b5b52]">
+              <p className="text-sm text-zinc-400">
                 Belum ada riwayat analisis yang tersimpan.
               </p>
               <Link
                 href="/analyze"
-                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#0f5132] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0b3e26]"
+                className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors"
               >
                 Mulai Analisis Pertama
               </Link>
@@ -108,7 +108,7 @@ async function DashboardContent() {
           </CardHeader>
           <CardContent className="space-y-3">
             {roadmapEntries.length === 0 ? (
-              <p className="text-xs leading-relaxed text-[#4b5b52]">
+              <p className="text-xs leading-relaxed text-zinc-400">
                 Belum ada langkah roadmap yang dicentang. Buka halaman roadmap skill yang ingin kamu pelajari untuk mulai melacak progres.
               </p>
             ) : (
@@ -130,19 +130,24 @@ async function DashboardContent() {
 
 export default function DashboardPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-10">
+    <div className="relative min-h-screen overflow-hidden bg-[#09090b] text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[380px] bg-[radial-gradient(ellipse_at_top,_rgba(16,185,129,0.1)_0%,_rgba(9,9,11,0.4)_58%,_#09090b_100%)]"
+      />
+      <div className="relative z-10 mx-auto max-w-6xl px-4 pt-28 pb-14 sm:px-6 sm:pt-32 lg:px-10">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#111c16] sm:text-3xl">
+          <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
             Dashboard
           </h1>
-          <p className="mt-1 text-sm text-[#4b5b52]">
+          <p className="mt-1 text-sm text-zinc-400">
             Pantau riwayat kecocokan lowongan dan progres roadmap belajar kamu.
           </p>
         </div>
         <Link
           href="/profile"
-          className="inline-flex items-center rounded-lg border border-[#d1dbd4] bg-white px-4 py-2 text-xs font-semibold text-[#111c16] hover:border-[#0f5132] hover:text-[#0f5132] transition-colors"
+          className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-semibold text-white hover:bg-white/10 transition-colors"
         >
           Kelola Profil &amp; Skill
         </Link>
@@ -163,6 +168,7 @@ export default function DashboardPage() {
       >
         <DashboardContent />
       </Suspense>
+      </div>
     </div>
   );
 }

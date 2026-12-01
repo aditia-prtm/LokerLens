@@ -90,11 +90,16 @@ export default function AnalysisDetailPage({
   params: Promise<{ id: string }>;
 }) {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-10">
+    <div className="relative min-h-screen overflow-hidden bg-[#09090b] text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[380px] bg-[radial-gradient(ellipse_at_top,_rgba(16,185,129,0.1)_0%,_rgba(9,9,11,0.4)_58%,_#09090b_100%)]"
+      />
+      <div className="relative z-10 mx-auto max-w-6xl px-4 pt-28 pb-14 sm:px-6 sm:pt-32 lg:px-10">
       <div className="mb-6">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4b5b52] hover:text-[#0f5132]"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-white transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           Kembali ke Dashboard
@@ -111,6 +116,7 @@ export default function AnalysisDetailPage({
       >
         <AnalysisDetailContent params={params} />
       </Suspense>
+      </div>
     </div>
   );
 }

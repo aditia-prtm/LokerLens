@@ -3,6 +3,7 @@ import { DM_Sans, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { Suspense } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { LoadingScreen } from "@/components/ui/LoadingScreen";
 import { ToastProvider } from "@/components/ui/Toast";
 import "./globals.css";
 
@@ -33,13 +34,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="id"
       className={`${dmSans.variable} ${plusJakartaSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#fafbf9] text-[#111c16]">
+      <body className="min-h-full flex flex-col bg-[#09090b] text-white">
+        <LoadingScreen />
         <ToastProvider>
-          <Suspense fallback={<div className="h-16 border-b border-[#e2e8e3] bg-white" />}>
+          <Suspense fallback={<div className="h-16 border-b border-white/[0.08] bg-[#09090b]" />}>
             <Navbar />
           </Suspense>
           <main className="flex-1">{children}</main>
-          <Footer />
+          <Suspense fallback={<div className="h-24 border-t border-white/[0.08] bg-[#09090b]" />}>
+            <Footer />
+          </Suspense>
         </ToastProvider>
       </body>
     </html>
