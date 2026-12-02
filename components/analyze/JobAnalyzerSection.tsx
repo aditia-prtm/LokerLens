@@ -160,7 +160,7 @@ export function JobAnalyzerSection() {
       {/* Infinite Marquee Image Collage Backdrop */}
       <HeroMarqueeBackdrop />
 
-      <div className="relative z-10 mx-auto max-w-5xl px-4 pt-24 pb-12 sm:px-6 sm:pt-28 lg:px-10 lg:pt-28 lg:pb-16">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-24 pb-12 sm:px-6 sm:pt-28 lg:px-10 lg:pt-28 lg:pb-16">
         <div className="mb-8 text-center">
           <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
             LokerLens Skill Analyzer
@@ -197,7 +197,7 @@ export function JobAnalyzerSection() {
         />
 
         {/* Bottom Collapsible Bar */}
-        <div className="mx-auto mt-5 max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-[#141417]/90">
+        <div className="mx-auto mt-5 max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-[#141417]/90">
           <button
             type="button"
             onClick={() => setGuideOpen((v) => !v)}

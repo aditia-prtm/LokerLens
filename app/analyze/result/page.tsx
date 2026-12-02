@@ -197,7 +197,7 @@ export default function AnalyzeResultPage() {
 
   return (
     <div className="min-h-screen bg-[#09090b] text-white">
-      <div className="mx-auto max-w-5xl px-4 pt-24 pb-12 sm:px-6 sm:pt-28 lg:px-10 lg:pt-28 lg:pb-14">
+      <div className="mx-auto max-w-7xl px-4 pt-24 pb-12 sm:px-6 sm:pt-28 lg:px-10 lg:pt-28 lg:pb-14">
         <div className="mb-6">
           <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
             Analisis Kecocokan Loker

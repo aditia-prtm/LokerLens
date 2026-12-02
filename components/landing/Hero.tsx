@@ -214,9 +214,9 @@ export function Hero() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_at_top,_rgba(16,185,129,0.14)_0%,_rgba(9,9,11,0.4)_55%,_#09090b_100%)]"
       />
 
-      <div className="relative z-10 mx-auto max-w-5xl px-4 pt-16 pb-16 sm:px-6 sm:pt-20 lg:px-10 lg:pb-20">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-16 pb-16 sm:px-6 sm:pt-20 lg:px-10 lg:pb-20">
         {/* Centered Editorial Hero Header (matching /analyze rhythm) */}
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto max-w-4xl text-center">
           <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
             Lihat skill yang dicari loker,{" "}
             <span className="text-emerald-400">
@@ -265,7 +265,7 @@ export function Hero() {
         </div>
 
         {/* Centerpiece Floating Dark Sandbox Card (matching /analyze prompt box) */}
-        <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-3xl border border-white/12 bg-[#141417]/95 shadow-2xl shadow-black/80 backdrop-blur-xl">
+        <div className="mx-auto mt-10 max-w-6xl overflow-hidden rounded-3xl border border-white/12 bg-[#141417]/95 shadow-2xl shadow-black/80 backdrop-blur-xl">
           <div className="grid lg:grid-cols-12">
             {/* Left visual accent inside card */}
             <div className="relative border-b border-white/10 bg-[#0c0c0e] lg:col-span-5 lg:border-b-0 lg:border-r">

@@ -86,7 +86,7 @@ export function FeatureCarousel() {
 
   return (
     <section className="border-b border-white/[0.08] bg-[#09090b] text-white">
-      <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex rounded-full border border-white/12 bg-white/[0.05] px-3.5 py-1 font-mono text-[11px] font-semibold text-emerald-400">
             Alur Kerja 4 Tahap

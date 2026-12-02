@@ -114,7 +114,7 @@ export function JobInput({
         }
         onSubmit();
       }}
-      className="mx-auto w-full max-w-3xl rounded-3xl border border-white/12 bg-[#141417]/95 p-4 sm:p-5 text-white shadow-2xl shadow-black/80 backdrop-blur-xl"
+      className="mx-auto w-full max-w-5xl rounded-3xl border border-white/12 bg-[#141417]/95 p-4 sm:p-6 text-white shadow-2xl shadow-black/80 backdrop-blur-xl"
     >
       {/* Top Mode Badge */}
       <div className="flex items-center justify-between gap-2">
