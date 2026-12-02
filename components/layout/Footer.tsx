@@ -21,8 +21,8 @@ export function Footer() {
           <Link href="/roadmap/react" className="hover:text-white transition-colors">
             Roadmap Belajar
           </Link>
-          <Link href="/dashboard" className="hover:text-white transition-colors">
-            Dashboard
+          <Link href="/profile" className="hover:text-white transition-colors">
+            Profil
           </Link>
           <Link href="/login" className="hover:text-white transition-colors">
             Masuk

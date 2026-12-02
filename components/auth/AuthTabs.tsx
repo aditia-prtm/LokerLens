@@ -9,11 +9,11 @@ import { RegisterForm } from "./RegisterForm";
 
 export function AuthTabs() {
   const searchParams = useSearchParams();
-  const nextRaw = searchParams.get("next") ?? "/dashboard";
+  const nextRaw = searchParams.get("next") ?? "/profile";
   const nextPath =
     nextRaw.startsWith("/") && !nextRaw.startsWith("//")
       ? nextRaw
-      : "/dashboard";
+      : "/profile";
   const [tab, setTab] = useState<"login" | "register">("login");
   const configured = isSupabaseConfigured();
 

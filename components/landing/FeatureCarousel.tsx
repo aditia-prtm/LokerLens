@@ -61,7 +61,7 @@ const WORKFLOW_STEPS = [
     label: "Riwayat & Profil",
     title: "Simpan riwayat analisis dan progres belajarmu",
     description:
-      "Masuk dengan akun untuk menyimpan hasil analisis ke dashboard, mengisi otomatis skill dari profil tersimpan, dan melacak progres roadmap.",
+      "Masuk dengan akun untuk menyimpan hasil analisis ke profil, mengisi otomatis skill dari daftar tersimpan, dan melacak progres roadmap.",
     highlight: "Data terisolasi aman per akun dengan Row Level Security.",
     preview: {
       heading: "Tersinkron ke Akunmu",

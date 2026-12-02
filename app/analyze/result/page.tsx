@@ -90,7 +90,7 @@ export default function AnalyzeResultPage() {
 
     showToast({
       tone: "success",
-      message: "Hasil analisis tersimpan ke Dashboard.",
+      message: "Hasil analisis tersimpan ke Profil.",
     });
   }
 
