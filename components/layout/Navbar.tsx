@@ -16,7 +16,7 @@ import { useEffect, useRef, useState } from "react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
 const NAV_LINKS = [
-  { href: "/analyze", label: "Analisis Loker" },
+  { href: "/#analyzer", label: "Analisis Loker" },
   { href: "/roadmap/react", label: "Roadmap" },
 ];
 
@@ -100,7 +100,9 @@ export function Navbar() {
   }
 
   const isActive = (href: string) => {
-    if (href === "/") return pathname === "/";
+    if (href === "/" || href === "/#analyzer") {
+      return pathname === "/" || pathname.startsWith("/analyze");
+    }
     if (href.startsWith("/roadmap")) return pathname.startsWith("/roadmap");
     return pathname.startsWith(href);
   };

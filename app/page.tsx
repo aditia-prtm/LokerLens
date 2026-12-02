@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { JobAnalyzerSection } from "@/components/analyze/JobAnalyzerSection";
 import { FeatureCarousel } from "@/components/landing/FeatureCarousel";
 import { Hero } from "@/components/landing/Hero";
 import { skillSlug } from "@/lib/core/canonical-skills";
@@ -31,6 +32,7 @@ export default function HomePage() {
 
   return (
     <div className="bg-[#09090b] text-white">
+      <JobAnalyzerSection />
       <Hero />
       <FeatureCarousel />
 
@@ -103,7 +105,7 @@ export default function HomePage() {
               Tempel deskripsi lowongan dan lihat gap skill beserta roadmap belajarnya.
             </p>
             <Link
-              href="/analyze"
+              href="/#analyzer"
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
             >
               Mulai Analisis

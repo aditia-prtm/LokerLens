@@ -82,7 +82,7 @@ export function SkillChecklist({
               </div>
             ) : (
               <Link
-                href="/login?next=/analyze"
+                href="/login?next=/analyze/skills"
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-2 text-xs font-medium text-zinc-200 hover:bg-white/10 transition-colors"
               >
                 <Lock className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />

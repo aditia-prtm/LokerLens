@@ -214,7 +214,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_at_top,_rgba(16,185,129,0.14)_0%,_rgba(9,9,11,0.4)_55%,_#09090b_100%)]"
       />
 
-      <div className="relative z-10 mx-auto max-w-5xl px-4 pt-28 pb-16 sm:px-6 sm:pt-32 lg:px-10 lg:pb-20">
+      <div className="relative z-10 mx-auto max-w-5xl px-4 pt-16 pb-16 sm:px-6 sm:pt-20 lg:px-10 lg:pb-20">
         {/* Centered Editorial Hero Header (matching /analyze rhythm) */}
         <div className="mx-auto max-w-3xl text-center">
           <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
@@ -249,7 +249,7 @@ export function Hero() {
           {/* Centered Pill CTAs */}
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link
-              href="/analyze"
+              href="/#analyzer"
               className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-zinc-950 shadow-sm hover:bg-zinc-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
             >
               Analisis Loker Sekarang
@@ -461,7 +461,7 @@ export function Hero() {
                       Semua skill target terpenuhi! Uji loker aslimu sekarang.
                     </p>
                     <Link
-                      href="/analyze"
+                      href="/#analyzer"
                       className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-3 py-1.5 font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors"
                     >
                       Coba Loker

@@ -140,7 +140,7 @@ export function JobInput({
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
             <Link
-              href="/login?next=/analyze"
+              href="/login?next=/"
               className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-xs font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors"
             >
               Masuk / Daftar Sekarang
