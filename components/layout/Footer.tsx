@@ -15,14 +15,14 @@ export function Footer() {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-6 text-xs font-medium text-zinc-400">
-          <Link href="/analyze" className="hover:text-white transition-colors">
+          <Link href="/#analyzer" className="hover:text-white transition-colors">
             Mulai Analisis
           </Link>
           <Link href="/roadmap/react" className="hover:text-white transition-colors">
             Roadmap Belajar
           </Link>
-          <Link href="/dashboard" className="hover:text-white transition-colors">
-            Dashboard
+          <Link href="/profile" className="hover:text-white transition-colors">
+            Profil
           </Link>
           <Link href="/login" className="hover:text-white transition-colors">
             Masuk

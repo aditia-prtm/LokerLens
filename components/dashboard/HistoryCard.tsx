@@ -26,13 +26,13 @@ export function HistoryCard({ item }: { item: AnalysisRecord }) {
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <Link
-            href={`/dashboard/${item.id}`}
+            href={`/profile/riwayat/${item.id}`}
             className="truncate text-base font-semibold text-white hover:text-emerald-400 transition-colors"
           >
             {item.job_title}
           </Link>
           <span
-            className={`rounded-md border px-2.5 py-0.5 font-mono text-xs font-semibold ${badgeTone}`}
+            className={`tabular-nums rounded-md border px-2.5 py-0.5 text-xs font-semibold ${badgeTone}`}
           >
             {item.score}% · {interp.label}
           </span>
@@ -45,7 +45,7 @@ export function HistoryCard({ item }: { item: AnalysisRecord }) {
 
       <div className="flex items-center gap-1.5 shrink-0">
         <Link
-          href={`/dashboard/${item.id}`}
+          href={`/profile/riwayat/${item.id}`}
           className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-white/10 transition-colors"
         >
           Detail

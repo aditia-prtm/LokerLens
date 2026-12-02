@@ -102,29 +102,29 @@ export function RoadmapSteps({ skillName, steps }: RoadmapStepsProps) {
     steps.length > 0 ? Math.round((completedCount / steps.length) * 100) : 0;
 
   return (
-    <div className="space-y-5">
-      <div className="rounded-3xl border border-white/12 bg-[#141417]/95 p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+    <div className="space-y-6">
+      <div className="rounded-2xl border border-white/12 bg-[#121215] p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-medium text-zinc-400">
+            <p className="text-sm font-medium text-zinc-400">
               Progres Belajar {skillName}
             </p>
-            <p className="mt-1 text-lg font-bold text-white">
+            <p className="mt-1 text-xl font-bold text-white">
               {completedCount} dari {steps.length} langkah selesai (
-              <span className="font-mono text-emerald-400">{pct}%</span>)
+              <span className="tabular-nums text-emerald-400">{pct}%</span>)
             </p>
           </div>
           {!user && (
             <Link
               href={`/login?next=/roadmap/${encodeURIComponent(skillName.toLowerCase().replace(/\s+/g, "-"))}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/10 transition-colors"
+              className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.06] px-4 text-sm font-semibold text-white transition-colors hover:bg-white/10"
             >
-              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+              <Lock className="h-4 w-4" aria-hidden="true" />
               Masuk untuk simpan progres
             </Link>
           )}
         </div>
-        <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/10">
+        <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-white/10">
           <div
             className="h-full rounded-full bg-emerald-400 transition-all duration-300"
             style={{ width: `${pct}%` }}
@@ -132,7 +132,7 @@ export function RoadmapSteps({ skillName, steps }: RoadmapStepsProps) {
         </div>
       </div>
 
-      <div className="space-y-3">
+      <div className="divide-y divide-white/10 rounded-2xl border border-white/12 bg-[#121215]">
         {steps.map((step, idx) => {
           const isDone = completedIds.has(step.id);
           const isBusy = loadingIds.has(step.id);
@@ -140,13 +140,11 @@ export function RoadmapSteps({ skillName, steps }: RoadmapStepsProps) {
           return (
             <div
               key={step.id}
-              className={`rounded-3xl border p-5 transition-colors ${
-                isDone
-                  ? "border-emerald-500/30 bg-emerald-500/[0.07]"
-                  : "border-white/12 bg-[#141417]/95"
+              className={`p-6 transition-colors ${
+                isDone ? "bg-emerald-500/[0.05]" : ""
               }`}
             >
-              <div className="flex items-start gap-3.5">
+              <div className="flex items-start gap-4">
                 <button
                   type="button"
                   disabled={isBusy}
@@ -156,7 +154,7 @@ export function RoadmapSteps({ skillName, steps }: RoadmapStepsProps) {
                       ? `Batalkan selesai: ${step.title}`
                       : `Tandai selesai: ${step.title}`
                   }
-                  className="mt-0.5 shrink-0 text-zinc-500 hover:text-emerald-400 disabled:opacity-50"
+                  className="mt-0.5 shrink-0 text-zinc-500 transition-colors hover:text-emerald-400 disabled:opacity-50"
                 >
                   {isDone ? (
                     <CheckCircle2 className="h-6 w-6 text-emerald-400" aria-hidden="true" />
@@ -165,13 +163,13 @@ export function RoadmapSteps({ skillName, steps }: RoadmapStepsProps) {
                   )}
                 </button>
 
-                <div className="flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-md bg-white/[0.06] border border-white/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-zinc-300">
-                      0{idx + 1}
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-baseline gap-3">
+                    <span className="tabular-nums text-sm font-semibold text-emerald-400">
+                      {String(idx + 1).padStart(2, "0")}
                     </span>
                     <h3
-                      className={`text-base font-semibold ${
+                      className={`text-lg font-semibold ${
                         isDone
                           ? "text-emerald-300 line-through decoration-emerald-400/50"
                           : "text-white"
@@ -181,22 +179,22 @@ export function RoadmapSteps({ skillName, steps }: RoadmapStepsProps) {
                     </h3>
                   </div>
 
-                  <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
+                  <p className="mt-2 text-base leading-relaxed text-zinc-400">
                     {step.description}
                   </p>
 
                   {step.resources.length > 0 && (
-                    <div className="mt-3 flex flex-wrap gap-2">
+                    <div className="mt-4 flex flex-wrap gap-2">
                       {step.resources.map((res) => (
                         <a
                           key={res.url}
                           href={res.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0c0c0e] px-3.5 py-1.5 text-xs font-medium text-zinc-200 hover:border-white/30 hover:text-white transition-colors"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/12 bg-[#09090b] px-3.5 text-sm font-medium text-zinc-200 transition-colors hover:border-white/30 hover:text-white"
                         >
                           {res.label}
-                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                         </a>
                       ))}
                     </div>

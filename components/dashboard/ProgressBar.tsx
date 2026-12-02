@@ -17,7 +17,7 @@ export function ProgressBar({ skillName, completed, total }: ProgressBarProps) {
     >
       <div className="flex items-center justify-between gap-2 text-sm">
         <span className="font-semibold text-white">{skillName}</span>
-        <span className="font-mono text-xs font-medium text-emerald-400">
+        <span className="tabular-nums text-xs font-medium text-emerald-400">
           {completed}/{total} ({pct}%)
         </span>
       </div>
