@@ -2,7 +2,6 @@
 
 import type { User } from "@supabase/supabase-js";
 import {
-  LayoutDashboard,
   LogIn,
   LogOut,
   Menu,
@@ -15,10 +14,7 @@ import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
-const NAV_LINKS = [
-  { href: "/#analyzer", label: "Analisis Loker" },
-  { href: "/roadmap/react", label: "Roadmap" },
-];
+const NAV_LINKS = [{ href: "/roadmap/react", label: "Roadmap" }];
 
 export function Navbar() {
   const pathname = usePathname();
@@ -179,14 +175,6 @@ export function Navbar() {
                   >
                     <UserCircle2 className="h-4 w-4 text-zinc-400" aria-hidden="true" />
                     Profil Saya
-                  </Link>
-                  <Link
-                    href="/dashboard"
-                    onClick={() => setProfileOpen(false)}
-                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-200 hover:bg-white/[0.07]"
-                  >
-                    <LayoutDashboard className="h-4 w-4 text-zinc-400" aria-hidden="true" />
-                    Dashboard
                   </Link>
                   <button
                     type="button"
