@@ -30,9 +30,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
-      className={`${dmSans.variable} ${bricolageGrotesque.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${bricolageGrotesque.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#09090b] text-white">
+      <body className="min-h-screen flex flex-col bg-[#09090b] text-white">
         <SmoothScroll />
         <LoadingScreen />
         <ToastProvider>

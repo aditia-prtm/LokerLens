@@ -24,7 +24,7 @@ async function AnalysisDetailContent({
   const { id } = await params;
   const supabase = await createClient();
   if (!supabase) {
-    redirect("/login?next=/profile");
+    redirect("/login?next=/profile/riwayat");
   }
 
   const {
@@ -32,7 +32,7 @@ async function AnalysisDetailContent({
   } = await supabase.auth.getUser();
 
   if (!user) {
-    redirect(`/login?next=/profile/${id}`);
+    redirect(`/login?next=/profile/riwayat/${id}`);
   }
 
   const [{ data: analysis }, { data: skillRows }] = await Promise.all([
@@ -92,14 +92,14 @@ export default function AnalysisDetailPage({
 }) {
   return (
     <div className="min-h-screen bg-[#09090b] text-white">
-      <div className="mx-auto max-w-7xl px-4 pt-28 pb-14 sm:px-6 sm:pt-32 lg:px-10">
+      <div className="mx-auto max-w-7xl px-4 pt-28 pb-16 sm:px-6 sm:pt-32 lg:px-10">
         <div className="mb-6">
           <Link
-            href="/profile"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-400 hover:text-white transition-colors"
+            href="/profile/riwayat"
+            className="inline-flex items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Kembali ke Profil
+            Kembali ke Riwayat
           </Link>
         </div>
 

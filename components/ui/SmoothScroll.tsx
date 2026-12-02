@@ -1,6 +1,7 @@
 "use client";
 
 import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 import { useEffect } from "react";
 
 export function SmoothScroll() {
@@ -15,9 +16,16 @@ export function SmoothScroll() {
       autoRaf: true,
       lerp: 0.1,
       smoothWheel: true,
+      anchors: true,
     });
 
+    const observer = new ResizeObserver(() => {
+      lenis.resize();
+    });
+    observer.observe(document.body);
+
     return () => {
+      observer.disconnect();
       lenis.destroy();
     };
   }, []);
