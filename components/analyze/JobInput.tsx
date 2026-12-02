@@ -4,10 +4,8 @@ import {
   ArrowRight,
   FileText,
   Image as ImageIcon,
-  Info,
   Loader2,
   Lock,
-  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import Link from "next/link";
@@ -121,7 +119,7 @@ export function JobInput({
         <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.06] px-3 py-1 text-xs font-medium text-zinc-200">
           {tab === "text" ? "Teks ke Analisis Skill" : "Poster ke Analisis Skill"}
         </span>
-        <span className="font-mono text-[11px] text-zinc-500">
+        <span className="text-[11px] text-zinc-500">
           Min {JOB_TEXT_MIN_LENGTH} karakter
         </span>
       </div>
@@ -149,13 +147,6 @@ export function JobInput({
         </div>
       ) : tab === "image" ? (
         <div className="mt-4 space-y-4">
-          <div className="flex items-start gap-2.5 rounded-2xl border border-emerald-500/25 bg-emerald-500/10 p-3 text-xs text-emerald-300">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" aria-hidden="true" />
-            <p>
-              Privasi terjaga: gambar diproses langsung di browser (OCR) dan tidak dikirim atau disimpan di server.
-            </p>
-          </div>
-
           <label className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/20 bg-[#0c0c0e] p-8 text-center hover:border-white/40 hover:bg-white/[0.03] transition-colors cursor-pointer">
             <ImageIcon className="h-8 w-8 text-zinc-300" aria-hidden="true" />
             <span className="mt-2.5 text-sm font-semibold text-white">
@@ -177,7 +168,7 @@ export function JobInput({
             <div className="space-y-2 rounded-2xl border border-white/10 bg-[#0c0c0e] p-4">
               <div className="flex items-center justify-between text-xs font-medium text-zinc-200">
                 <span>Membaca teks dari gambar...</span>
-                <span className="font-mono text-emerald-400 font-semibold">{ocrProgress}%</span>
+                <span className="tabular-nums text-emerald-400 font-semibold">{ocrProgress}%</span>
               </div>
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                 <div
@@ -205,39 +196,6 @@ export function JobInput({
         </div>
       ) : (
         <div className="mt-4">
-          {/* Attachment Square + Tip Pill (matching reference layout) */}
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setTab("image")}
-              className="flex h-16 w-16 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-white/15 bg-white/[0.04] text-zinc-300 hover:border-white/30 hover:bg-white/[0.08] hover:text-white transition-colors"
-              title="Unggah poster atau screenshot loker"
-            >
-              <ImageIcon className="h-4 w-4" aria-hidden="true" />
-              <span className="text-[10px] font-medium">Poster</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setShowTip((v) => !v)}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
-                showTip
-                  ? "border-white/30 bg-white/15 text-white"
-                  : "border-white/12 bg-white/[0.05] text-zinc-300 hover:bg-white/10"
-              }`}
-            >
-              <Info className="h-3.5 w-3.5" aria-hidden="true" />
-              Tip
-            </button>
-          </div>
-
-          {showTip && (
-            <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-xs leading-relaxed text-zinc-300">
-              Salin bagian <strong className="text-white">Kualifikasi / Requirements</strong> dan{" "}
-              <strong className="text-white">Tanggung Jawab</strong> dari lowongan kerja agar AI mengekstrak skill wajib dan nilai tambah secara akurat.
-            </div>
-          )}
-
           {/* Main Prompt Textarea */}
           <div className="mt-4">
             <label htmlFor="job-text-input" className="sr-only">
@@ -259,8 +217,8 @@ export function JobInput({
               <span
                 className={
                   charCount > JOB_TEXT_MAX_LENGTH
-                    ? "font-mono font-semibold text-rose-400"
-                    : "font-mono text-zinc-500"
+                    ? "tabular-nums font-semibold text-rose-400"
+                    : "tabular-nums text-zinc-500"
                 }
               >
                 {charCount}/{JOB_TEXT_MAX_LENGTH}

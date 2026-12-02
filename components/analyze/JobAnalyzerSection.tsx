@@ -1,7 +1,6 @@
 "use client";
 
 import type { User } from "@supabase/supabase-js";
-import { ChevronDown, Compass, Sparkles, UserCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { HeroMarqueeBackdrop } from "@/components/analyze/HeroMarqueeBackdrop";
@@ -23,7 +22,6 @@ export function JobAnalyzerSection() {
   const router = useRouter();
   const { showToast } = useToast();
   const [user, setUser] = useState<User | null>(null);
-  const [guideOpen, setGuideOpen] = useState(false);
 
   const [jobText, setJobText] = useState("");
   const [inputError, setInputError] = useState<string | null>(null);
@@ -160,28 +158,14 @@ export function JobAnalyzerSection() {
       {/* Infinite Marquee Image Collage Backdrop */}
       <HeroMarqueeBackdrop />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-24 pb-12 sm:px-6 sm:pt-28 lg:px-10 lg:pt-28 lg:pb-16">
-        <div className="mb-8 text-center">
-          <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
-            LokerLens Skill Analyzer
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-28 pb-16 sm:px-6 sm:pt-32 lg:px-10 lg:pt-36 lg:pb-24">
+        <div className="mx-auto mb-10 max-w-4xl text-center">
+          <h1 className="text-4xl font-bold tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.25rem] lg:leading-[1.04]">
+            LokerLens - Skill Analyzer
           </h1>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-zinc-300 sm:text-base">
-            Tempel teks atau unggah poster loker untuk ukur kecocokan dan gap skill kamu.
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+            Tempel teks atau unggah poster lowongan kerja. Lihat skill yang kurang, hitung skor objektif, dan buka roadmap belajarnya.
           </p>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur-md">
-              <UserCheck className="h-3.5 w-3.5 text-zinc-300" aria-hidden="true" />
-              Tanpa wajib login
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur-md">
-              <Sparkles className="h-3.5 w-3.5 text-zinc-300" aria-hidden="true" />
-              Skor deterministik
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur-md">
-              <Compass className="h-3.5 w-3.5 text-zinc-300" aria-hidden="true" />
-              30 roadmap terkurasi
-            </span>
-          </div>
         </div>
 
         <JobInput
@@ -195,46 +179,6 @@ export function JobAnalyzerSection() {
           loading={extractLoading}
           errorMessage={inputError}
         />
-
-        {/* Bottom Collapsible Bar */}
-        <div className="mx-auto mt-5 max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-[#141417]/90">
-          <button
-            type="button"
-            onClick={() => setGuideOpen((v) => !v)}
-            aria-expanded={guideOpen}
-            className="flex w-full items-center justify-between px-5 py-3.5 text-left text-xs font-medium text-zinc-300 hover:bg-white/[0.03] transition-colors"
-          >
-            <span>Panduan 3 langkah analisis &amp; privasi data</span>
-            <ChevronDown
-              className={`h-4 w-4 text-zinc-400 transition-transform duration-200 ${
-                guideOpen ? "rotate-180" : ""
-              }`}
-              aria-hidden="true"
-            />
-          </button>
-          {guideOpen && (
-            <div className="grid gap-3 border-t border-white/[0.08] px-5 py-4 text-xs text-zinc-400 sm:grid-cols-3">
-              <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
-                <p className="font-semibold text-white">1. Input Loker</p>
-                <p className="mt-1 leading-relaxed">
-                  Tempel teks atau unggah gambar poster loker untuk diekstrak skill-nya.
-                </p>
-              </div>
-              <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
-                <p className="font-semibold text-white">2. Nilai Skill</p>
-                <p className="mt-1 leading-relaxed">
-                  Tandai level penguasaanmu (1–4) atau isi otomatis dari file CV.
-                </p>
-              </div>
-              <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
-                <p className="font-semibold text-white">3. Hasil &amp; Roadmap</p>
-                <p className="mt-1 leading-relaxed">
-                  Lihat skor kecocokan objektif dan roadmap belajar untuk menutup gap.
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
       </div>
     </section>
   );

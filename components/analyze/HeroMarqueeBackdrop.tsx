@@ -37,7 +37,7 @@ const ROW_3: MarqueeItem[] = [
 function MarqueeRow({
   items,
   direction = "left",
-  duration = 85,
+  duration = 95,
 }: {
   items: MarqueeItem[];
   direction?: "left" | "right";
@@ -73,7 +73,7 @@ function MarqueeRow({
             {items.map((img, idx) => (
               <div
                 key={`${copyIdx}-${idx}`}
-                className="relative h-36 w-52 shrink-0 overflow-hidden rounded-2xl bg-zinc-900 sm:h-44 sm:w-64 lg:h-48 lg:w-72"
+                className="relative h-44 w-60 shrink-0 overflow-hidden rounded-2xl bg-zinc-900 sm:h-52 sm:w-72 lg:h-56 lg:w-80"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -97,9 +97,9 @@ export function HeroMarqueeBackdrop() {
       className="pointer-events-none absolute inset-x-0 top-0 h-[640px] overflow-hidden select-none"
     >
       <div className="flex flex-col gap-3 pt-16">
-        <MarqueeRow items={ROW_1} direction="left" duration={82} />
-        <MarqueeRow items={ROW_2} direction="right" duration={88} />
-        <MarqueeRow items={ROW_3} direction="left" duration={85} />
+        <MarqueeRow items={ROW_1} direction="left" duration={92} />
+        <MarqueeRow items={ROW_2} direction="right" duration={98} />
+        <MarqueeRow items={ROW_3} direction="left" duration={95} />
       </div>
       <div className="absolute inset-0 bg-[#09090b]/30" />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,9,11,0.25)_0%,rgba(9,9,11,0.68)_52%,#09090b_95%)]" />

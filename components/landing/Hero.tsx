@@ -1,14 +1,6 @@
 "use client";
 
-import {
-  ArrowRight,
-  CheckCircle2,
-  Compass,
-  RotateCcw,
-  Sparkles,
-  UserCheck,
-} from "lucide-react";
-import Image from "next/image";
+import { RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { skillSlug } from "@/lib/core/canonical-skills";
@@ -25,7 +17,6 @@ interface SampleRole {
   id: string;
   label: string;
   roleTitle: string;
-  companyTag: string;
   skills: SampleSkill[];
 }
 
@@ -41,7 +32,6 @@ const SAMPLE_ROLES: SampleRole[] = [
     id: "frontend",
     label: "Frontend",
     roleTitle: "Frontend Developer (Junior)",
-    companyTag: "Simulasi · React & TypeScript",
     skills: [
       {
         name: "CSS",
@@ -70,7 +60,6 @@ const SAMPLE_ROLES: SampleRole[] = [
     id: "backend",
     label: "Backend",
     roleTitle: "Backend Engineer (Entry)",
-    companyTag: "Simulasi · Node.js & Database",
     skills: [
       {
         name: "Node.js",
@@ -99,7 +88,6 @@ const SAMPLE_ROLES: SampleRole[] = [
     id: "fullstack",
     label: "Fullstack",
     roleTitle: "Fullstack Web Developer",
-    companyTag: "Simulasi · Next.js & Tailwind",
     skills: [
       {
         name: "Next.js",
@@ -202,178 +190,151 @@ export function Hero() {
     }));
   }
 
-  const radius = 22;
+  const radius = 34;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (score / 100) * circumference;
 
   return (
-    <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#09090b] text-white">
-      {/* Subtle Atmospheric Radial Spotlight */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_at_top,_rgba(16,185,129,0.14)_0%,_rgba(9,9,11,0.4)_55%,_#09090b_100%)]"
-      />
+    <section className="border-b border-white/[0.08] bg-[#09090b] text-white">
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+          {/* Left Column: Editorial Narrative + Live Score Focal Point */}
+          <div className="lg:col-span-5">
+            <h2 className="text-3xl font-semibold tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
+              Lihat bagaimana skor kecocokanmu dihitung.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-zinc-400">
+              Setiap skill wajib memiliki bobot penuh, sedangkan nilai tambah berbobot setengah. Ubah level di sebelah kanan untuk melihat pengaruhnya secara langsung.
+            </p>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-16 pb-16 sm:px-6 sm:pt-20 lg:px-10 lg:pb-20">
-        {/* Centered Editorial Hero Header (matching /analyze rhythm) */}
-        <div className="mx-auto max-w-4xl text-center">
-          <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
-            Lihat skill yang dicari loker,{" "}
-            <span className="text-emerald-400">
-              tahu apa yang perlu kamu kejar.
-            </span>
-          </h1>
-
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-            Tempel teks atau unggah poster lowongan kerja, ukur level
-            penguasaanmu secara jujur, dan dapatkan skor kecocokan terukur
-            beserta roadmap belajar.
-          </p>
-
-          {/* 3 Glassmorphic Pill Badges */}
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur-md">
-              <UserCheck className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              Bisa tanpa login
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur-md">
-              <Sparkles className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              Skor deterministik
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur-md">
-              <Compass className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              30 roadmap terkurasi
-            </span>
-          </div>
-
-          {/* Centered Pill CTAs */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/#analyzer"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-zinc-950 shadow-sm hover:bg-zinc-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-            >
-              Analisis Loker Sekarang
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/roadmap/react"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-5 py-3 text-sm font-medium text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-            >
-              Jelajahi Roadmap
-            </Link>
-          </div>
-        </div>
-
-        {/* Centerpiece Floating Dark Sandbox Card (matching /analyze prompt box) */}
-        <div className="mx-auto mt-10 max-w-6xl overflow-hidden rounded-3xl border border-white/12 bg-[#141417]/95 shadow-2xl shadow-black/80 backdrop-blur-xl">
-          <div className="grid lg:grid-cols-12">
-            {/* Left visual accent inside card */}
-            <div className="relative border-b border-white/10 bg-[#0c0c0e] lg:col-span-5 lg:border-b-0 lg:border-r">
-              <div className="relative aspect-[16/10] h-full w-full overflow-hidden lg:aspect-auto">
-                <Image
-                  src="/images/hero-illustration.jpg"
-                  alt="Ilustrasi LokerLens menganalisis kecocokan skill dari lowongan kerja dan CV"
-                  width={1200}
-                  height={675}
-                  priority
-                  className="h-full w-full object-cover object-center opacity-85"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0c0c0e] via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#141417]/40" />
-              </div>
-
-              {/* Floating Live Score Ring */}
-              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-[#141417]/95 px-3.5 py-2.5 shadow-lg backdrop-blur-md">
-                <div className="flex items-center gap-3">
-                  <div className="relative flex h-12 w-12 shrink-0 items-center justify-center">
-                    <svg className="h-12 w-12 -rotate-90" viewBox="0 0 56 56" aria-hidden="true">
-                      <circle
-                        cx="28"
-                        cy="28"
-                        r={radius}
-                        fill="none"
-                        stroke="rgba(255,255,255,0.12)"
-                        strokeWidth="5"
-                      />
-                      <circle
-                        cx="28"
-                        cy="28"
-                        r={radius}
-                        fill="none"
-                        stroke={score >= 75 ? "#34d399" : score >= 50 ? "#10b981" : "#f59e0b"}
-                        strokeWidth="5"
-                        strokeLinecap="round"
-                        strokeDasharray={circumference}
-                        strokeDashoffset={strokeDashoffset}
-                        className="transition-all duration-300 ease-out"
-                      />
-                    </svg>
-                    <span className="absolute font-mono text-xs font-bold text-white">
-                      {score}%
-                    </span>
-                  </div>
-                  <div>
-                    <p className="text-[11px] font-medium text-zinc-400">Simulasi Kecocokan</p>
-                    <p className="text-xs font-semibold text-white">
-                      {metCount}/{currentRole.skills.length} skill terpenuhi
-                    </p>
-                  </div>
-                </div>
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+            {/* Role Selector */}
+            <div className="mt-8">
+              <div
+                role="tablist"
+                aria-label="Pilih contoh posisi"
+                className="inline-flex rounded-xl border border-white/12 bg-[#121215] p-1"
+              >
+                {SAMPLE_ROLES.map((role) => {
+                  const selected = role.id === activeRoleId;
+                  return (
+                    <button
+                      key={role.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => setActiveRoleId(role.id)}
+                      className={`h-10 rounded-lg px-4 text-sm font-medium transition-colors ${
+                        selected
+                          ? "bg-white text-zinc-950 font-semibold"
+                          : "text-zinc-400 hover:text-white"
+                      }`}
+                    >
+                      {role.label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Right interactive skill-level controls */}
-            <div className="p-4 sm:p-5 lg:col-span-7">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
-                <div className="min-w-0">
-                  <p className="text-[11px] font-medium text-zinc-400">
-                    {currentRole.companyTag}
-                  </p>
-                  <p className="truncate text-sm font-semibold text-white">
-                    {currentRole.roleTitle}
-                  </p>
+            {/* Live Score Readout */}
+            <div className="mt-8 border-t border-white/10 pt-8">
+              <div className="flex items-center gap-6">
+                <div className="relative flex h-24 w-24 shrink-0 items-center justify-center">
+                  <svg className="h-24 w-24 -rotate-90" viewBox="0 0 84 84" aria-hidden="true">
+                    <circle
+                      cx="42"
+                      cy="42"
+                      r={radius}
+                      fill="none"
+                      stroke="rgba(255,255,255,0.1)"
+                      strokeWidth="6"
+                    />
+                    <circle
+                      cx="42"
+                      cy="42"
+                      r={radius}
+                      fill="none"
+                      stroke={score >= 75 ? "#34d399" : score >= 50 ? "#10b981" : "#f59e0b"}
+                      strokeWidth="6"
+                      strokeLinecap="round"
+                      strokeDasharray={circumference}
+                      strokeDashoffset={strokeDashoffset}
+                      className="transition-all duration-300 ease-out"
+                    />
+                  </svg>
+                  <span className="tabular-nums absolute text-xl font-bold text-white">
+                    {score}%
+                  </span>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  {isModified && (
-                    <button
-                      type="button"
-                      onClick={handleResetRole}
-                      className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[11px] font-medium text-zinc-300 hover:bg-white/10 hover:text-white transition-colors"
-                    >
-                      <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                      Reset
-                    </button>
-                  )}
-                  <div
-                    role="tablist"
-                    aria-label="Pilih contoh posisi"
-                    className="inline-flex rounded-full border border-white/10 bg-[#09090b] p-0.5"
-                  >
-                    {SAMPLE_ROLES.map((role) => {
-                      const selected = role.id === activeRoleId;
-                      return (
-                        <button
-                          key={role.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={selected}
-                          onClick={() => setActiveRoleId(role.id)}
-                          className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                            selected
-                              ? "bg-white/15 text-white font-semibold"
-                              : "text-zinc-400 hover:text-white"
-                          }`}
-                        >
-                          {role.label}
-                        </button>
-                      );
-                    })}
-                  </div>
+                <div>
+                  <p className="text-sm font-medium text-zinc-400">
+                    {currentRole.roleTitle}
+                  </p>
+                  <p className="mt-1 text-lg font-semibold text-white">
+                    {metCount} dari {currentRole.skills.length} skill memenuhi target
+                  </p>
                 </div>
               </div>
 
-              <div className="mt-3.5 space-y-2">
+              <div className="mt-6 rounded-2xl border border-white/10 bg-[#121215] p-4 sm:p-5">
+                {priorityGap ? (
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="text-sm leading-relaxed text-zinc-300">
+                      <span className="font-semibold text-emerald-400">
+                        Prioritas ({priorityGap.name}):{" "}
+                      </span>
+                      {priorityGap.roadmapHint}
+                    </p>
+                    <Link
+                      href={`/roadmap/${skillSlug(priorityGap.name)}`}
+                      className="inline-flex h-10 shrink-0 items-center justify-center rounded-lg bg-white px-4 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zinc-200"
+                    >
+                      Buka Roadmap
+                    </Link>
+                  </div>
+                ) : (
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="text-sm font-medium leading-relaxed text-emerald-400">
+                      Semua skill target terpenuhi. Uji dengan lowongan aslimu di atas.
+                    </p>
+                    <a
+                      href="#analyzer"
+                      className="inline-flex h-10 shrink-0 items-center justify-center rounded-lg bg-white px-4 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zinc-200"
+                    >
+                      Analisis Loker
+                    </a>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Interactive Skill Controls */}
+          <div className="lg:col-span-7">
+            <div className="rounded-3xl border border-white/12 bg-[#121215] p-5 sm:p-8">
+              <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-5">
+                <div>
+                  <h3 className="text-xl font-semibold text-white">
+                    Simulasi Level Penguasaan
+                  </h3>
+                  <p className="mt-1 text-sm text-zinc-400">
+                    Pilih level 0 (Belum) sampai 3 (Mahir) untuk tiap skill.
+                  </p>
+                </div>
+                {isModified && (
+                  <button
+                    type="button"
+                    onClick={handleResetRole}
+                    className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.05] px-3.5 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/10 hover:text-white"
+                  >
+                    <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                    Reset
+                  </button>
+                )}
+              </div>
+
+              <div className="divide-y divide-white/10">
                 {currentRole.skills.map((skill) => {
                   const userLv = currentLevels[skill.name] ?? 0;
                   const met = userLv >= skill.minLevel;
@@ -382,15 +343,15 @@ export function Hero() {
                   return (
                     <div
                       key={skill.name}
-                      className="flex flex-col gap-2 rounded-2xl border border-white/10 bg-[#0c0c0e] px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between"
+                      className="flex flex-col gap-4 py-5 first:pt-6 last:pb-1 sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <p className="text-sm font-semibold text-white">
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <p className="text-lg font-semibold text-white">
                             {skill.name}
                           </p>
                           <span
-                            className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                            className={`rounded-md px-2.5 py-0.5 text-xs font-semibold ${
                               skill.required
                                 ? "bg-emerald-500/15 text-emerald-300"
                                 : "bg-white/[0.08] text-zinc-300"
@@ -399,8 +360,8 @@ export function Hero() {
                             {skill.required ? "Wajib" : "Nilai Tambah"}
                           </span>
                         </div>
-                        <p className="mt-0.5 text-xs text-zinc-400">
-                          Min Lv.{skill.minLevel} ·{" "}
+                        <p className="mt-1 text-sm text-zinc-400">
+                          Target minimal level {skill.minLevel} ({LEVEL_LABELS[skill.minLevel]}).{" "}
                           <span className={met ? "font-medium text-emerald-400" : "font-medium text-rose-400"}>
                             {met ? "Terpenuhi" : `Kurang ${gap} level`}
                           </span>
@@ -408,7 +369,7 @@ export function Hero() {
                       </div>
 
                       <div
-                        className="flex items-center gap-1 self-start sm:self-center"
+                        className="flex items-center gap-2 self-start sm:self-center"
                         role="group"
                         aria-label={`Pilih level penguasaan ${skill.name}`}
                       >
@@ -420,12 +381,12 @@ export function Hero() {
                               type="button"
                               onClick={() => handleLevelChange(skill.name, lv)}
                               title={`Level ${lv}: ${LEVEL_LABELS[lv]}`}
-                              className={`h-7 min-w-[2rem] rounded-lg px-2 font-mono text-xs font-semibold transition-all ${
+                              className={`tabular-nums h-11 min-w-[2.75rem] rounded-xl px-3 text-sm font-semibold transition-colors ${
                                 active
                                   ? met
                                     ? "bg-emerald-500 text-zinc-950"
                                     : "bg-rose-500 text-white"
-                                  : "border border-white/12 bg-[#141417] text-zinc-400 hover:border-white/30 hover:text-white"
+                                  : "border border-white/12 bg-[#09090b] text-zinc-400 hover:border-white/30 hover:text-white"
                               }`}
                             >
                               {lv}
@@ -436,39 +397,6 @@ export function Hero() {
                     </div>
                   );
                 })}
-              </div>
-
-              <div className="mt-3.5 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#0c0c0e] px-3.5 py-2.5 text-xs text-zinc-200">
-                {priorityGap ? (
-                  <>
-                    <p className="leading-relaxed">
-                      <span className="font-semibold text-emerald-400">
-                        Prioritas ({priorityGap.name}):{" "}
-                      </span>
-                      {priorityGap.roadmapHint}
-                    </p>
-                    <Link
-                      href={`/roadmap/${skillSlug(priorityGap.name)}`}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-3 py-1.5 font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors"
-                    >
-                      Roadmap
-                      <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                    </Link>
-                  </>
-                ) : (
-                  <>
-                    <p className="leading-relaxed font-medium text-emerald-400">
-                      Semua skill target terpenuhi! Uji loker aslimu sekarang.
-                    </p>
-                    <Link
-                      href="/#analyzer"
-                      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-3 py-1.5 font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors"
-                    >
-                      Coba Loker
-                      <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                    </Link>
-                  </>
-                )}
               </div>
             </div>
           </div>
