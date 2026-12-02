@@ -47,7 +47,7 @@ export function SkillChecklist({
         <div className="pb-5 border-b border-white/10">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <span className="inline-flex rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-0.5 font-mono text-xs font-semibold text-emerald-300">
+              <span className="inline-flex rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-0.5 text-xs font-semibold text-emerald-300">
                 {jobTitle}
               </span>
               <h2 className="mt-2.5 text-lg font-semibold text-white">
@@ -121,7 +121,7 @@ export function SkillChecklist({
             </button>
 
             <div className="flex items-center gap-3">
-              <span className="font-mono text-xs text-zinc-400">
+              <span className="tabular-nums text-xs text-zinc-400">
                 {checkedCount} / {skills.length} dipilih
               </span>
               <button

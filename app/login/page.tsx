@@ -1,65 +1,79 @@
-import { ArrowRight, BookmarkCheck, ImageIcon, Map } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AuthTabs } from "@/components/auth/AuthTabs";
 import { Skeleton } from "@/components/ui/Skeleton";
 
+const ACCOUNT_BENEFITS = [
+  {
+    title: "Riwayat Analisis Tersimpan",
+    description: "Simpan skor kecocokan dan gap skill dari setiap lowongan yang pernah kamu cek.",
+  },
+  {
+    title: "Isi Otomatis dari CV & Profil",
+    description: "Level skill tersimpan akan otomatis mengisi checklist di analisis berikutnya.",
+  },
+  {
+    title: "Sinkronisasi 30 Roadmap",
+    description: "Tandai langkah belajar yang sudah selesai dan pantau progresnya di profil.",
+  },
+];
+
 export default function LoginPage() {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#09090b] text-white">
-      {/* Atmospheric Radial Spotlight */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[480px] bg-[radial-gradient(ellipse_at_top,_rgba(16,185,129,0.14)_0%,_rgba(9,9,11,0.4)_58%,_#09090b_100%)]"
-      />
+    <div className="flex min-h-[calc(100vh-4rem)] items-center bg-[#09090b] text-white">
+      <div className="mx-auto w-full max-w-7xl px-4 pt-24 pb-16 sm:px-6 lg:px-10">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+          {/* Left Column: Editorial Narrative */}
+          <div className="lg:col-span-6">
+            <h1 className="text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.06]">
+              Selamat datang.
+            </h1>
+            <p className="mt-3 max-w-lg text-base leading-relaxed text-zinc-400 sm:text-lg">
+              Lanjutkan analisis lowongan kerja, kelola daftar skill pribadimu, dan pantau progres roadmap belajar di satu tempat.
+            </p>
 
-      <div className="relative z-10 mx-auto max-w-4xl px-4 pt-28 pb-16 sm:px-6 sm:pt-32 lg:px-10">
-        {/* Centered Header (matching /analyze rhythm) */}
-        <div className="mx-auto mb-8 max-w-xl text-center">
-          <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
-            Masuk ke <span className="text-emerald-400">LokerLens</span>
-          </h1>
-          <p className="mt-3 text-sm text-zinc-300 sm:text-base">
-            Simpan riwayat kecocokan loker, profil skill, dan progres roadmap belajarmu.
-          </p>
-
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur-md">
-              <BookmarkCheck className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              Simpan riwayat &amp; skill
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur-md">
-              <ImageIcon className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              OCR poster loker
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur-md">
-              <Map className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              Sinkron 30 roadmap
-            </span>
-          </div>
-        </div>
-
-        {/* Centered Auth Card */}
-        <Suspense
-          fallback={
-            <div className="mx-auto w-full max-w-md rounded-3xl border border-white/12 bg-[#141417] p-6">
-              <Skeleton className="h-10 w-full mb-4" />
-              <Skeleton className="h-10 w-full mb-4" />
-              <Skeleton className="h-10 w-full" />
+            <div className="mt-7 divide-y divide-white/10 border-t border-b border-white/10">
+              {ACCOUNT_BENEFITS.map((item, idx) => (
+                <div key={item.title} className="flex items-start gap-4 py-3.5">
+                  <span className="tabular-nums pt-0.5 text-sm font-semibold text-emerald-400">
+                    0{idx + 1}
+                  </span>
+                  <div>
+                    <h2 className="text-base font-semibold text-white">
+                      {item.title}
+                    </h2>
+                    <p className="mt-0.5 text-sm leading-relaxed text-zinc-400">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
-          }
-        >
-          <AuthTabs />
-        </Suspense>
 
-        <div className="mt-6 text-center">
-          <Link
-            href="/analyze"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-white transition-colors"
-          >
-            Lanjutkan tanpa login ke Analisis Loker
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
+            <div className="mt-6">
+              <Link
+                href="/#analyzer"
+                className="inline-flex h-11 items-center rounded-lg border border-white/15 bg-white/[0.04] px-5 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                Lanjutkan tanpa login ke Analisis Loker
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Column: Auth Card */}
+          <div className="lg:col-span-6">
+            <Suspense
+              fallback={
+                <div className="w-full max-w-lg rounded-2xl border border-white/12 bg-[#141417] p-7 lg:ml-auto">
+                  <Skeleton className="mb-4 h-10 w-full" />
+                  <Skeleton className="mb-4 h-10 w-full" />
+                  <Skeleton className="h-10 w-full" />
+                </div>
+              }
+            >
+              <AuthTabs />
+            </Suspense>
+          </div>
         </div>
       </div>
     </div>

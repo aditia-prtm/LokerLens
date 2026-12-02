@@ -19,6 +19,15 @@
   --font-display: var(--font-bricolage), var(--font-dm-sans), system-ui, sans-serif;
 }
 
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

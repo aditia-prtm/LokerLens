@@ -150,7 +150,7 @@ export function GapList({ gaps, matched, dark = true }: GapListProps) {
               </div>
             </div>
             <span
-              className={`font-mono text-xs font-semibold ${
+              className={`tabular-nums text-xs font-semibold ${
                 dark ? "text-emerald-400" : "text-[#0f5132]"
               }`}
             >

@@ -32,7 +32,7 @@ export function HistoryCard({ item }: { item: AnalysisRecord }) {
             {item.job_title}
           </Link>
           <span
-            className={`rounded-md border px-2.5 py-0.5 font-mono text-xs font-semibold ${badgeTone}`}
+            className={`tabular-nums rounded-md border px-2.5 py-0.5 text-xs font-semibold ${badgeTone}`}
           >
             {item.score}% · {interp.label}
           </span>

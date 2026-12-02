@@ -63,7 +63,7 @@ export function ResultCard({
               dark ? TONE_RING_DARK[interp.tone] : TONE_RING[interp.tone]
             }`}
           >
-            <span className="text-3xl font-bold leading-none font-mono">
+            <span className="tabular-nums text-3xl font-bold leading-none">
               {result.score}%
             </span>
             <span className="mt-1 text-[11px] font-medium opacity-80">

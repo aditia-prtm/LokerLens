@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
+import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { ToastProvider } from "@/components/ui/Toast";
 import "./globals.css";
 
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${dmSans.variable} ${bricolageGrotesque.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#09090b] text-white">
+        <SmoothScroll />
         <LoadingScreen />
         <ToastProvider>
           <Suspense fallback={<div className="h-16 border-b border-white/[0.08] bg-[#09090b]" />}>
