@@ -1,6 +1,7 @@
 "use client";
 
 import type { User } from "@supabase/supabase-js";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   LogIn,
   LogOut,
@@ -27,6 +28,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [audioPlaying, setAudioPlaying] = useState(false);
+  const prefersReduced = useReducedMotion();
   const profileMenuRef = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
 
@@ -218,32 +220,48 @@ export function Navbar() {
                   {displayName || user.email?.split("@")[0] || "Akun"}
                 </span>
               </button>
-              {profileOpen && (
-                <div className="absolute right-0 mt-2 w-56 rounded-xl border border-white/12 bg-[#141417] p-1.5 text-white shadow-lg">
-                  <div className="border-b border-white/10 px-3 py-2">
-                    <p className="text-xs text-zinc-400">Masuk sebagai</p>
-                    <p className="truncate text-sm font-medium text-white">
-                      {user.email}
-                    </p>
-                  </div>
-                  <Link
-                    href="/profile"
-                    onClick={() => setProfileOpen(false)}
-                    className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-200 hover:bg-white/[0.07]"
+              <AnimatePresence>
+                {profileOpen && (
+                  <motion.div
+                    initial={
+                      prefersReduced
+                        ? { opacity: 0 }
+                        : { opacity: 0, y: -6, scale: 0.96, filter: "blur(4px)" }
+                    }
+                    animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                    exit={
+                      prefersReduced
+                        ? { opacity: 0 }
+                        : { opacity: 0, y: -4, scale: 0.97, filter: "blur(4px)" }
+                    }
+                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute right-0 mt-2 w-56 origin-top-right rounded-xl border border-white/12 bg-[#141417] p-1.5 text-white shadow-lg"
                   >
-                    <UserCircle2 className="h-4 w-4 text-zinc-400" aria-hidden="true" />
-                    Profil Saya
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-rose-400 hover:bg-rose-500/10"
-                  >
-                    <LogOut className="h-4 w-4" aria-hidden="true" />
-                    Keluar
-                  </button>
-                </div>
-              )}
+                    <div className="border-b border-white/10 px-3 py-2">
+                      <p className="text-xs text-zinc-400">Masuk sebagai</p>
+                      <p className="truncate text-sm font-medium text-white">
+                        {user.email}
+                      </p>
+                    </div>
+                    <Link
+                      href="/profile"
+                      onClick={() => setProfileOpen(false)}
+                      className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-200 hover:bg-white/[0.07]"
+                    >
+                      <UserCircle2 className="h-4 w-4 text-zinc-400" aria-hidden="true" />
+                      Profil Saya
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-rose-400 hover:bg-rose-500/10"
+                    >
+                      <LogOut className="h-4 w-4" aria-hidden="true" />
+                      Keluar
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           ) : (
             <Link
@@ -261,70 +279,104 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle navigasi"
+            aria-expanded={mobileOpen}
             className="md:hidden flex h-11 w-11 items-center justify-center rounded-lg text-zinc-300 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
           >
-            {mobileOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            )}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={mobileOpen ? "close" : "open"}
+                initial={prefersReduced ? { opacity: 0 } : { opacity: 0, rotate: -45, scale: 0.85 }}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={prefersReduced ? { opacity: 0 } : { opacity: 0, rotate: 45, scale: 0.85 }}
+                transition={{ duration: 0.14 }}
+                className="inline-flex"
+              >
+                {mobileOpen ? (
+                  <X className="h-5 w-5" aria-hidden="true" />
+                ) : (
+                  <Menu className="h-5 w-5" aria-hidden="true" />
+                )}
+              </motion.span>
+            </AnimatePresence>
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="md:hidden space-y-1 border-t border-white/10 bg-[#09090b] px-4 py-3 text-white">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className={`block rounded-lg px-3 py-2.5 text-sm font-medium ${
-                isActive(link.href)
-                  ? "bg-white/10 text-white font-semibold"
-                  : "text-zinc-400 hover:bg-white/[0.06] hover:text-white"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
-          {user && (
-            <Link
-              href="/profile"
-              onClick={() => setMobileOpen(false)}
-              className={`block rounded-lg px-3 py-2.5 text-sm font-medium ${
-                isActive("/profile")
-                  ? "bg-white/10 text-white font-semibold"
-                  : "text-zinc-400 hover:bg-white/[0.06] hover:text-white"
-              }`}
-            >
-              Profil Saya
-            </Link>
-          )}
-          <div className="border-t border-white/10 pt-2">
-            {user ? (
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-rose-400 hover:bg-rose-500/10"
-              >
-                <LogOut className="h-4 w-4" aria-hidden="true" />
-                Keluar ({displayName || user.email?.split("@")[0]})
-              </button>
-            ) : (
-              <Link
-                href="/login?next=/"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200"
-              >
-                <LogIn className="h-4 w-4" aria-hidden="true" />
-                Masuk / Daftar
-              </Link>
-            )}
-          </div>
-        </div>
-      )}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={
+              prefersReduced
+                ? { opacity: 0 }
+                : { opacity: 0, height: 0, filter: "blur(6px)" }
+            }
+            animate={
+              prefersReduced
+                ? { opacity: 1 }
+                : { opacity: 1, height: "auto", filter: "blur(0px)" }
+            }
+            exit={
+              prefersReduced
+                ? { opacity: 0 }
+                : { opacity: 0, height: 0, filter: "blur(6px)" }
+            }
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="md:hidden overflow-hidden border-t border-white/10 bg-[#09090b] text-white"
+          >
+            <div className="space-y-1 px-4 py-3">
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`block rounded-lg px-3 py-2.5 text-sm font-medium ${
+                    isActive(link.href)
+                      ? "bg-white/10 text-white font-semibold"
+                      : "text-zinc-400 hover:bg-white/[0.06] hover:text-white"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              {user && (
+                <Link
+                  href="/profile"
+                  onClick={() => setMobileOpen(false)}
+                  className={`block rounded-lg px-3 py-2.5 text-sm font-medium ${
+                    isActive("/profile")
+                      ? "bg-white/10 text-white font-semibold"
+                      : "text-zinc-400 hover:bg-white/[0.06] hover:text-white"
+                  }`}
+                >
+                  Profil Saya
+                </Link>
+              )}
+              <div className="border-t border-white/10 pt-2">
+                {user ? (
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-rose-400 hover:bg-rose-500/10"
+                  >
+                    <LogOut className="h-4 w-4" aria-hidden="true" />
+                    Keluar ({displayName || user.email?.split("@")[0]})
+                  </button>
+                ) : (
+                  <Link
+                    href="/login?next=/"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200"
+                  >
+                    <LogIn className="h-4 w-4" aria-hidden="true" />
+                    Masuk / Daftar
+                  </Link>
+                )}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

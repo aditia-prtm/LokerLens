@@ -1,5 +1,6 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   FileText,
@@ -56,6 +57,7 @@ export function JobInput({
   const [ocrProgress, setOcrProgress] = useState(0);
   const [ocrError, setOcrError] = useState<string | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const prefersReduced = useReducedMotion();
 
   useEffect(() => {
     return () => {
@@ -242,29 +244,53 @@ export function JobInput({
               role="tab"
               aria-selected={tab === "text"}
               onClick={() => setTab("text")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs transition-colors ${
+              className={`relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs transition-colors ${
                 tab === "text"
-                  ? "bg-white/15 font-semibold text-white"
+                  ? "font-semibold text-white"
                   : "font-medium text-zinc-400 hover:text-white"
               }`}
             >
-              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-              Teks
+              {tab === "text" && (
+                <motion.span
+                  layoutId="job-input-tab-pill"
+                  transition={
+                    prefersReduced
+                      ? { duration: 0.12 }
+                      : { type: "spring", stiffness: 400, damping: 32 }
+                  }
+                  className="absolute inset-0 rounded-full bg-white/15"
+                />
+              )}
+              <FileText className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
+              <span className="relative z-10">Teks</span>
             </button>
             <button
               type="button"
               role="tab"
               aria-selected={tab === "image"}
               onClick={() => setTab("image")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs transition-colors ${
+              className={`relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs transition-colors ${
                 tab === "image"
-                  ? "bg-white/15 font-semibold text-white"
+                  ? "font-semibold text-white"
                   : "font-medium text-zinc-400 hover:text-white"
               }`}
             >
-              <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
-              Gambar
-              {!isLoggedIn && <Lock className="h-3 w-3 opacity-70" aria-hidden="true" />}
+              {tab === "image" && (
+                <motion.span
+                  layoutId="job-input-tab-pill"
+                  transition={
+                    prefersReduced
+                      ? { duration: 0.12 }
+                      : { type: "spring", stiffness: 400, damping: 32 }
+                  }
+                  className="absolute inset-0 rounded-full bg-white/15"
+                />
+              )}
+              <ImageIcon className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
+              <span className="relative z-10">Gambar</span>
+              {!isLoggedIn && (
+                <Lock className="relative z-10 h-3 w-3 opacity-70" aria-hidden="true" />
+              )}
             </button>
           </div>
 

@@ -9,11 +9,15 @@ export function LoadingScreen() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
+    const finish = () => {
+      setVisible(false);
+      (window as unknown as { __stackmatchSplashDone?: boolean }).__stackmatchSplashDone = true;
+      window.dispatchEvent(new Event("stackmatch:splash-done"));
+    };
+
     const hideTimer = window.setTimeout(
-      () => {
-        setVisible(false);
-      },
-      prefersReduced ? 250 : 950,
+      finish,
+      prefersReduced ? 200 : 650,
     );
 
     return () => {

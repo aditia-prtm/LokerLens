@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/Card";
@@ -16,6 +17,7 @@ export function AuthTabs() {
       ? nextRaw
       : "/profile";
   const [tab, setTab] = useState<"login" | "register">("login");
+  const prefersReduced = useReducedMotion();
   const configured = isSupabaseConfigured();
 
   return (
@@ -53,39 +55,65 @@ export function AuthTabs() {
           role="tablist"
           className="mb-6 grid grid-cols-2 rounded-xl border border-white/10 bg-[#09090b] p-1"
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === "login"}
-            onClick={() => setTab("login")}
-            className={`h-10 rounded-lg text-sm font-semibold transition-colors ${
-              tab === "login"
-                ? "bg-white/15 text-white"
-                : "text-zinc-400 hover:text-white"
-            }`}
-          >
-            Masuk
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === "register"}
-            onClick={() => setTab("register")}
-            className={`h-10 rounded-lg text-sm font-semibold transition-colors ${
-              tab === "register"
-                ? "bg-white/15 text-white"
-                : "text-zinc-400 hover:text-white"
-            }`}
-          >
-            Daftar
-          </button>
+          {(["login", "register"] as const).map((item) => {
+            const active = tab === item;
+            return (
+              <button
+                key={item}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setTab(item)}
+                className={`relative h-10 rounded-lg text-sm font-semibold transition-colors ${
+                  active ? "text-white" : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="auth-tab-pill"
+                    transition={
+                      prefersReduced
+                        ? { duration: 0.12 }
+                        : { type: "spring", stiffness: 400, damping: 32 }
+                    }
+                    className="absolute inset-0 rounded-lg bg-white/15"
+                  />
+                )}
+                <span className="relative z-10">
+                  {item === "login" ? "Masuk" : "Daftar"}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
-        {tab === "login" ? (
-          <LoginForm nextPath={nextPath} />
-        ) : (
-          <RegisterForm nextPath={nextPath} />
-        )}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={tab}
+            initial={
+              prefersReduced
+                ? { opacity: 0 }
+                : { opacity: 0, y: 8, filter: "blur(6px)" }
+            }
+            animate={
+              prefersReduced
+                ? { opacity: 1 }
+                : { opacity: 1, y: 0, filter: "blur(0px)" }
+            }
+            exit={
+              prefersReduced
+                ? { opacity: 0 }
+                : { opacity: 0, y: -6, filter: "blur(4px)" }
+            }
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {tab === "login" ? (
+              <LoginForm nextPath={nextPath} />
+            ) : (
+              <RegisterForm nextPath={nextPath} />
+            )}
+          </motion.div>
+        </AnimatePresence>
       </CardContent>
     </Card>
   );

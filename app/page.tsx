@@ -2,6 +2,7 @@ import Link from "next/link";
 import { JobAnalyzerSection } from "@/components/analyze/JobAnalyzerSection";
 import { FeatureCarousel } from "@/components/landing/FeatureCarousel";
 import { Hero } from "@/components/landing/Hero";
+import { BlurFade } from "@/components/ui/BlurFade";
 import { skillSlug } from "@/lib/core/canonical-skills";
 import { getAllRoadmapSkills } from "@/lib/core/roadmaps";
 
@@ -32,26 +33,31 @@ export default function HomePage() {
   return (
     <div className="bg-[#09090b] text-white">
       <JobAnalyzerSection />
-      <Hero />
-      <FeatureCarousel />
+      <BlurFade>
+        <Hero />
+      </BlurFade>
+      <BlurFade delay={0.05}>
+        <FeatureCarousel />
+      </BlurFade>
 
       {/* Architectural Principles Split */}
       <section className="border-b border-white/[0.08] bg-[#09090b]">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
+            <BlurFade className="lg:col-span-5">
               <h2 className="text-3xl font-semibold tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
                 Dirancang untuk kejujuran skor dan kejelasan langkah belajar.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
                 StackMatch memisahkan ekstraksi skill dari perhitungan skor sehingga kamu tahu persis skill mana yang menahan kecocokanmu.
               </p>
-            </div>
+            </BlurFade>
 
             <div className="divide-y divide-white/10 border-t border-b border-white/10 lg:col-span-7">
-              {PRINCIPLES.map((item) => (
-                <div
+              {PRINCIPLES.map((item, idx) => (
+                <BlurFade
                   key={item.number}
+                  delay={idx * 0.08}
                   className="flex flex-col gap-3 py-7 sm:flex-row sm:items-start sm:gap-8"
                 >
                   <span className="tabular-nums text-sm font-semibold text-emerald-400 sm:pt-1">
@@ -65,7 +71,7 @@ export default function HomePage() {
                       {item.description}
                     </p>
                   </div>
-                </div>
+                </BlurFade>
               ))}
             </div>
           </div>
@@ -75,7 +81,7 @@ export default function HomePage() {
       {/* Structured Roadmap Directory */}
       <section className="border-b border-white/[0.08] bg-[#09090b]">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <BlurFade className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <h2 className="text-3xl font-semibold tracking-[-0.025em] text-white sm:text-4xl">
                 Jelajahi Roadmap Skill Populer
@@ -90,9 +96,9 @@ export default function HomePage() {
             >
               Lihat semua 30 roadmap
             </Link>
-          </div>
+          </BlurFade>
 
-          <div className="mt-10 grid border-t border-l border-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          <BlurFade delay={0.1} className="mt-10 grid border-t border-l border-white/10 sm:grid-cols-2 lg:grid-cols-4">
             {featuredRoadmaps.map((skill, idx) => (
               <Link
                 key={skill}
@@ -107,13 +113,13 @@ export default function HomePage() {
                 </span>
               </Link>
             ))}
-          </div>
+          </BlurFade>
         </div>
       </section>
 
       {/* Editorial Closing Band */}
       <section className="bg-[#09090b]">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+        <BlurFade className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <h2 className="text-3xl font-bold tracking-[-0.025em] text-white sm:text-5xl lg:leading-[1.08]">
@@ -130,7 +136,7 @@ export default function HomePage() {
               Tempel Teks Loker
             </a>
           </div>
-        </div>
+        </BlurFade>
       </section>
     </div>
   );
