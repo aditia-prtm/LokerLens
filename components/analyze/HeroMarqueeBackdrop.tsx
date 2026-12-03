@@ -8,30 +8,36 @@ interface MarqueeItem {
 }
 
 const ROW_1: MarqueeItem[] = [
-  { src: "/hero/lawyer.jpeg", alt: "Profesi hukum" },
-  { src: "/hero/teacher.jpg", alt: "Profesi pengajar" },
-  { src: "/hero/webdev.png", alt: "Web developer" },
-  { src: "/hero/cyber-security.png", alt: "Cyber security" },
-  { src: "/hero/manager.jpg", alt: "Project manager" },
-  { src: "/hero/entrepeneur.jpg", alt: "Entrepreneur" },
+  { src: "/hero/backend.jpg", alt: "Backend Developer" },
+  { src: "/hero/data-analyst.jpg", alt: "Data Analyst" },
+  { src: "/hero/webdev.png", alt: "Web Developer" },
+  { src: "/hero/it-technician.jpg", alt: "IT Technician" },
+  { src: "/hero/cyber-security.png", alt: "Cyber Security" },
+  { src: "/hero/frontend.jpg", alt: "Frontend Developer" },
+  { src: "/hero/gamedev.png", alt: "Game Developer" },
+  { src: "/hero/it-support.jpg", alt: "IT Support" },
 ];
 
 const ROW_2: MarqueeItem[] = [
-  { src: "/hero/manager.jpg", alt: "Project manager" },
-  { src: "/hero/entrepeneur.jpg", alt: "Entrepreneur" },
-  { src: "/hero/cyber-security.png", alt: "Cyber security" },
-  { src: "/hero/lawyer.jpeg", alt: "Profesi hukum" },
-  { src: "/hero/webdev.png", alt: "Web developer" },
-  { src: "/hero/teacher.jpg", alt: "Profesi pengajar" },
+  { src: "/hero/it-support.jpg", alt: "IT Support" },
+  { src: "/hero/backend.jpg", alt: "Backend Developer" },
+  { src: "/hero/data-analyst.jpg", alt: "Data Analyst" },
+  { src: "/hero/webdev.png", alt: "Web Developer" },
+  { src: "/hero/it-technician.jpg", alt: "IT Technician" },
+  { src: "/hero/cyber-security.png", alt: "Cyber Security" },
+  { src: "/hero/frontend.jpg", alt: "Frontend Developer" },
+  { src: "/hero/gamedev.png", alt: "Game Developer" },
 ];
 
 const ROW_3: MarqueeItem[] = [
-  { src: "/hero/webdev.png", alt: "Web developer" },
-  { src: "/hero/lawyer.jpeg", alt: "Profesi hukum" },
-  { src: "/hero/manager.jpg", alt: "Project manager" },
-  { src: "/hero/teacher.jpg", alt: "Profesi pengajar" },
-  { src: "/hero/entrepeneur.jpg", alt: "Entrepreneur" },
-  { src: "/hero/cyber-security.png", alt: "Cyber security" },
+  { src: "/hero/backend.jpg", alt: "Backend Developer" },
+  { src: "/hero/data-analyst.jpg", alt: "Data Analyst" },
+  { src: "/hero/webdev.png", alt: "Web Developer" },
+  { src: "/hero/it-technician.jpg", alt: "IT Technician" },
+  { src: "/hero/cyber-security.png", alt: "Cyber Security" },
+  { src: "/hero/frontend.jpg", alt: "Frontend Developer" },
+  { src: "/hero/gamedev.png", alt: "Game Developer" },
+  { src: "/hero/it-support.jpg", alt: "IT Support" },
 ];
 
 function MarqueeRow({

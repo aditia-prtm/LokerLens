@@ -2,7 +2,7 @@ import { ArrowRight, CheckCircle2, Lightbulb, Map } from "lucide-react";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { findCanonicalSkill, skillSlug } from "@/lib/core/canonical-skills";
-import { IMPORTANCE_LABELS, LEVEL_LABELS } from "@/lib/core/constants";
+import { CATEGORY_LABELS, IMPORTANCE_LABELS, LEVEL_LABELS } from "@/lib/core/constants";
 import type { SkillMatchItem } from "@/lib/core/types";
 
 interface GapListProps {
@@ -162,21 +162,76 @@ export function GapList({ gaps, matched, dark = true }: GapListProps) {
     </div>
   );
 
+  const allItems = [...gaps, ...matched];
+
   if (dark) {
     return (
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-7 rounded-3xl border border-white/12 bg-[#141417]/95 p-5 sm:p-6 text-white shadow-xl">
-          <h3 className="mb-4 text-base font-semibold text-white">
-            Skill yang Perlu Dikejar ({gaps.length})
-          </h3>
-          {gapsContent}
+      <div className="space-y-6">
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7 rounded-3xl border border-white/12 bg-[#141417]/95 p-5 sm:p-6 text-white shadow-xl">
+            <h3 className="mb-4 text-base font-semibold text-white">
+              Skill yang Perlu Dikejar ({gaps.length})
+            </h3>
+            {gapsContent}
+          </div>
+          <div className="lg:col-span-5 rounded-3xl border border-white/12 bg-[#141417]/95 p-5 sm:p-6 text-white shadow-xl">
+            <h3 className="mb-4 text-base font-semibold text-white">
+              Skill yang Sudah Cocok ({matched.length})
+            </h3>
+            {matchedContent}
+          </div>
         </div>
-        <div className="lg:col-span-5 rounded-3xl border border-white/12 bg-[#141417]/95 p-5 sm:p-6 text-white shadow-xl">
+
+        <section className="rounded-3xl border border-white/12 bg-[#141417]/95 p-5 sm:p-6">
           <h3 className="mb-4 text-base font-semibold text-white">
-            Skill yang Sudah Cocok ({matched.length})
+            Ringkasan Tabel Penilaian Skill
           </h3>
-          {matchedContent}
-        </div>
+          <div className="overflow-x-auto rounded-2xl border border-white/10">
+            <table className="w-full border-collapse text-left text-xs sm:text-sm">
+              <thead className="border-b border-white/10 bg-[#0c0c0e] text-zinc-400">
+                <tr>
+                  <th className="px-4 py-3 font-semibold">Skill</th>
+                  <th className="px-4 py-3 font-semibold">Kategori</th>
+                  <th className="px-4 py-3 font-semibold">Prioritas</th>
+                  <th className="px-4 py-3 font-semibold">Level Kamu</th>
+                  <th className="px-4 py-3 font-semibold">Target</th>
+                  <th className="px-4 py-3 font-semibold">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/[0.08] text-zinc-200">
+                {allItems.map((item) => {
+                  const isMatched = item.ratio >= 1;
+                  return (
+                    <tr key={item.name} className="hover:bg-white/[0.02]">
+                      <td className="px-4 py-3 font-semibold text-white">{item.name}</td>
+                      <td className="px-4 py-3 text-zinc-400">
+                        {CATEGORY_LABELS[item.category]}
+                      </td>
+                      <td className="px-4 py-3">{IMPORTANCE_LABELS[item.importance]}</td>
+                      <td className="px-4 py-3 tabular-nums">
+                        {item.userLevel} ({LEVEL_LABELS[item.userLevel]})
+                      </td>
+                      <td className="px-4 py-3 tabular-nums">
+                        {item.minLevel} ({LEVEL_LABELS[item.minLevel]})
+                      </td>
+                      <td className="px-4 py-3">
+                        <span
+                          className={`rounded-md border px-2 py-0.5 text-xs font-medium ${
+                            isMatched
+                              ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-300"
+                              : "border-rose-500/30 bg-rose-500/15 text-rose-300"
+                          }`}
+                        >
+                          {isMatched ? "Terpenuhi" : "Gap"}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
     );
   }

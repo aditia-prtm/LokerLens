@@ -44,7 +44,7 @@ export default function HomePage() {
                 Dirancang untuk kejujuran skor dan kejelasan langkah belajar.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
-                LokerLens memisahkan ekstraksi skill dari perhitungan skor sehingga kamu tahu persis skill mana yang menahan kecocokanmu.
+                StackMatch memisahkan ekstraksi skill dari perhitungan skor sehingga kamu tahu persis skill mana yang menahan kecocokanmu.
               </p>
             </div>
 

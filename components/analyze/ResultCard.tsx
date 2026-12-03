@@ -1,4 +1,6 @@
-import { MessageSquareText, RotateCcw, SlidersHorizontal } from "lucide-react";
+"use client";
+
+import { Copy, MessageSquareText, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -54,6 +56,16 @@ export function ResultCard({
 }: ResultCardProps) {
   const interp = getScoreInterpretation(result.score);
 
+  async function handleCopySummary() {
+    const text = `StackMatch - ${jobTitle}\nSkor Kecocokan: ${result.score}% (${interp.label})\nSkill Terpenuhi: ${result.matched.length} | Gap: ${result.gaps.length}\n\n${explanation ?? interp.summary}`;
+    try {
+      await navigator.clipboard?.writeText(text);
+    } catch {
+      // Ignore clipboard fallback
+    }
+    window.alert("Ringkasan hasil analisis berhasil disalin!");
+  }
+
   const inner = (
     <>
       <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
@@ -101,42 +113,55 @@ export function ResultCard({
           </div>
         </div>
 
-        {(onEditLevels || onReset) && (
-          <div className="flex flex-wrap gap-2">
-            {onEditLevels &&
-              (dark ? (
-                <button
-                  type="button"
-                  onClick={onEditLevels}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-medium text-white hover:bg-white/10 transition-colors"
-                >
-                  <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-                  Ubah Level
-                </button>
-              ) : (
-                <Button variant="secondary" size="sm" onClick={onEditLevels}>
-                  <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-                  Ubah Level
-                </Button>
-              ))}
-            {onReset &&
-              (dark ? (
-                <button
-                  type="button"
-                  onClick={onReset}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                  Analisis Loker Lain
-                </button>
-              ) : (
-                <Button variant="ghost" size="sm" onClick={onReset}>
-                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                  Analisis Loker Lain
-                </Button>
-              ))}
-          </div>
-        )}
+        <div className="flex flex-wrap gap-2">
+          {dark ? (
+            <button
+              type="button"
+              onClick={handleCopySummary}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-medium text-white hover:bg-white/10 transition-colors"
+            >
+              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+              Salin Ringkasan
+            </button>
+          ) : (
+            <Button variant="secondary" size="sm" onClick={handleCopySummary}>
+              <Copy className="h-4 w-4" aria-hidden="true" />
+              Salin Ringkasan
+            </Button>
+          )}
+          {onEditLevels &&
+            (dark ? (
+              <button
+                type="button"
+                onClick={onEditLevels}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-medium text-white hover:bg-white/10 transition-colors"
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                Ubah Level
+              </button>
+            ) : (
+              <Button variant="secondary" size="sm" onClick={onEditLevels}>
+                <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+                Ubah Level
+              </Button>
+            ))}
+          {onReset &&
+            (dark ? (
+              <button
+                type="button"
+                onClick={onReset}
+                className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                Analisis Loker Lain
+              </button>
+            ) : (
+              <Button variant="ghost" size="sm" onClick={onReset}>
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                Analisis Loker Lain
+              </Button>
+            ))}
+        </div>
       </div>
 
       <div

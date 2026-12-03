@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { RoadmapSearchButton } from "@/components/roadmap/RoadmapSearchButton";
 import { RoadmapSteps } from "@/components/roadmap/RoadmapSteps";
 import { Skeleton } from "@/components/ui/Skeleton";
 import {
@@ -43,13 +44,16 @@ async function RoadmapContent({
       <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
         <aside aria-label="Daftar 30 roadmap skill" className="lg:col-span-4">
           <div className="rounded-2xl border border-white/12 bg-[#121215] p-5">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
-              <h2 className="text-base font-semibold text-white">
-                30 Roadmap Skill
-              </h2>
-              <span className="text-sm font-medium text-emerald-400">
-                {canonical.name}
-              </span>
+            <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+              <div>
+                <h2 className="text-base font-semibold text-white">
+                  30 Roadmap Skill
+                </h2>
+                <span className="text-xs font-medium text-emerald-400">
+                  {canonical.name}
+                </span>
+              </div>
+              <RoadmapSearchButton allSkills={allSkills} />
             </div>
 
             <div className="mt-3 grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-2">

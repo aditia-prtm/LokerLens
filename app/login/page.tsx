@@ -24,7 +24,7 @@ export default function LoginPage() {
       <div className="mx-auto w-full max-w-7xl px-4 pt-24 pb-16 sm:px-6 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           {/* Left Column: Editorial Narrative */}
-          <div className="lg:col-span-6">
+          <div className="hidden lg:block lg:col-span-6">
             <h1 className="text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.06]">
               Selamat datang.
             </h1>
