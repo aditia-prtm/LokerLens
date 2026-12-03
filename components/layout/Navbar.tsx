@@ -28,7 +28,15 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [audioPlaying, setAudioPlaying] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const profileMenuRef = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
 
@@ -157,8 +165,15 @@ export function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/[0.08] bg-[#09090b]/80 text-white backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
+      <div
+        className={`pointer-events-auto mx-auto max-w-5xl rounded-2xl border text-white backdrop-blur-xl transition-all duration-300 ${
+          scrolled
+            ? "border-white/15 bg-[#121216]/90 shadow-2xl shadow-black/60"
+            : "border-white/10 bg-[#09090b]/70 shadow-lg shadow-black/30"
+        }`}
+      >
+      <div className="flex h-14 sm:h-15 items-center justify-between px-4 sm:px-5">
         <Link
           href="/"
           className="flex items-center gap-2.5 rounded-lg text-lg font-bold tracking-tight text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
@@ -322,7 +337,7 @@ export function Navbar() {
                 : { opacity: 0, height: 0, filter: "blur(6px)" }
             }
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden overflow-hidden border-t border-white/10 bg-[#09090b] text-white"
+            className="md:hidden overflow-hidden rounded-b-2xl border-t border-white/10 bg-[#0c0c0f]/95 text-white"
           >
             <div className="space-y-1 px-4 py-3">
               {NAV_LINKS.map((link) => (
@@ -377,6 +392,7 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </header>
   );
 }
