@@ -1,6 +1,6 @@
-# LokerLens — API Specification
+# StackMatch — API Specification
 
-**Status:** Draft v1 · **Base URL:** `/api` (same-origin, Next.js API route)
+**Status:** Aktif · **Base URL:** `/api` (same-origin, Next.js API route)
 
 ---
 
@@ -118,7 +118,7 @@ Menulis deskripsi singkat dari hasil skor. **Akses:** publik.
 
 ---
 
-### 2.3 `POST /api/extract-cv` *(Tahap 4)*
+### 2.3 `POST /api/extract-cv`
 Mengekstrak skill dan perkiraan level dari teks CV. **Akses:** login.
 
 **Request**
@@ -147,45 +147,9 @@ Mengekstrak skill dan perkiraan level dari teks CV. **Akses:** login.
 
 ---
 
-### 2.4 `POST /api/extract-image` *(Tahap 5, opsional)*
-Hanya dibuat jika memilih model vision Groq. Jika memakai OCR di browser (Tesseract.js), endpoint ini **tidak diperlukan**. **Akses:** login.
-
-**Request**
-```json
-{ "imageBase64": "data:image/png;base64,...." }
-```
-
-**Response 200**
-```json
-{ "text": "Teks lowongan hasil bacaan gambar..." }
-```
-
-Hasil ditampilkan di textarea agar bisa dikoreksi sebelum masuk ke `/api/extract-skills`.
-
-**Error:** `400`, `401`, `429`, `502`, `500`
-
----
-
-### 2.5 `POST /api/roadmap` *(Opsional, Tahap 6)*
-Membuat roadmap dengan AI untuk skill yang tidak punya roadmap manual tetapi `has_roadmap = true`. Hasil diberi label "AI-generated" di UI. **Akses:** publik.
-
-**Request**
-```json
-{ "skill": "Docker" }
-```
-
-**Response 200**
-```json
-{
-  "skill": "Docker",
-  "generated": true,
-  "steps": [
-    { "id": "s1", "title": "Pahami konsep container", "description": "...", "resources": [] }
-  ]
-}
-```
-
-Link resource dari AI cenderung tidak akurat, jadi sebaiknya langkah saja tanpa URL, atau tampilkan peringatan.
+### 2.4 Catatan OCR Gambar & Roadmap Statis
+- **OCR Gambar Loker:** Pembacaan poster/screenshot lowongan dilakukan langsung di browser menggunakan `tesseract.js` (`ind+eng`), sehingga tidak memerlukan endpoint server tambahan (`/api/extract-image`).
+- **Roadmap Belajar:** 30 roadmap belajar disimpan secara statis di `lib/core/roadmaps.json` dan dibaca langsung oleh halaman `/roadmap/[skill]`, dilengkapi video pengenalan YouTube pada `components/roadmap/RoadmapSteps.tsx` untuk 15 skill utama.
 
 ## 3. Akses Langsung ke Supabase (tanpa API route)
 
@@ -194,10 +158,10 @@ Data berikut dibaca/ditulis client lewat `supabase-js` dan diamankan RLS (strukt
 | Operasi | Tabel | Kapan |
 |---|---|---|
 | Insert | `analyses`, `analysis_skills` | Setelah hasil analisis jadi (login) |
-| Select | `analyses`, `analysis_skills` | Dashboard dan detail analisis |
-| Delete | `analyses` | Hapus riwayat |
-| Select / upsert | `roadmap_progress` | Centang langkah roadmap |
-| Select / upsert | `user_skills` | Simpan profil skill (Tahap 6) |
+| Select | `analyses`, `analysis_skills` | Halaman `/profile`, `/profile/riwayat`, dan detail analisis |
+| Delete | `analyses` | Hapus riwayat di `/profile/riwayat` |
+| Select / upsert / delete | `roadmap_progress` | Centang langkah roadmap |
+| Select / upsert / delete | `user_skills` | Simpan & kelola profil skill di `/profile` serta auto-prefill checklist |
 | Auth | `supabase.auth.*` | Daftar, masuk, keluar, ambil sesi |
 
 ## 4. Data Roadmap (statis)

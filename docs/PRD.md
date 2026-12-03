@@ -1,6 +1,6 @@
-# LokerLens — Product Requirements Document
+# StackMatch — Product Requirements Document
 
-**Status:** Draft v1 · **Tanggal:** 29 November 2026
+**Status:** Aktif · **Tanggal:** 3 Desember 2026
 **Konteks:** Proyek mata kuliah Pemrograman Web
 **Tagline:** *Lihat skill yang dicari loker, tahu skill mana yang perlu kamu kejar.*
 
@@ -8,7 +8,7 @@
 
 ## 1. Ringkasan
 
-LokerLens adalah aplikasi web yang membantu pencari kerja menilai seberapa cocok dirinya dengan sebuah lowongan. User menempelkan teks lowongan, sistem mengekstrak skill yang dibutuhkan, user menandai skill yang dikuasai beserta tingkatnya, lalu sistem menampilkan skor kecocokan, penjelasan, dan roadmap belajar untuk skill yang masih kurang.
+StackMatch adalah aplikasi web yang membantu pencari kerja menilai seberapa cocok dirinya dengan sebuah lowongan. User menempelkan teks (atau mengunggah poster) lowongan, sistem mengekstrak skill yang dibutuhkan, user menandai skill yang dikuasai beserta tingkatnya, lalu sistem menampilkan skor kecocokan, tabel ringkasan penilaian, penjelasan AI, dan roadmap belajar untuk skill yang masih kurang.
 
 ## 2. Masalah dan Tujuan
 
@@ -35,23 +35,22 @@ LokerLens adalah aplikasi web yang membantu pencari kerja menilai seberapa cocok
 
 ## 4. Ruang Lingkup
 
-### Must have (Tahap 1–3)
-- Input teks lowongan → ekstraksi skill (Groq)
-- Penilaian skill: checkbox + 4 tingkat penguasaan
-- Skor kecocokan (rumus deterministik) + deskripsi dari AI
-- Roadmap untuk skill yang punya roadmap
+### Must have (Terimplementasi)
+- Input teks lowongan → ekstraksi skill ke 58 skill kanonik (Groq)
+- Penilaian skill: checkbox + 4 tingkat penguasaan (`/analyze/skills`)
+- Skor kecocokan (rumus deterministik) + tabel ringkasan penilaian + deskripsi AI + salin ringkasan (`/analyze/result`)
+- 30 roadmap belajar terkurasi + pencarian cepat skill (`Cari Skill`) + video pengenalan YouTube (15 skill utama)
 - Auth (Supabase): daftar, masuk, keluar
-- Riwayat analisis di dashboard (khusus login)
-- Progres roadmap tersimpan (khusus login)
+- Profil, skill tersimpan (`user_skills`), riwayat analisis (`/profile`, `/profile/riwayat`), dan progres roadmap tersimpan (khusus login)
+- Audio fokus belajar di Navbar (otomatis dijeda saat video YouTube diputar)
 
-### Should have (Tahap 4–5)
-- Upload CV (PDF/Word) untuk mengisi skill otomatis (khusus login)
-- Upload gambar lowongan (khusus login)
+### Should have (Terimplementasi)
+- Upload CV (PDF/Word `.docx`) di browser untuk mengisi skill otomatis (khusus login)
+- Upload & OCR gambar poster lowongan di browser via Tesseract.js (khusus login)
 
-### Could have (Tahap 6)
+### Could have (Rencana Lanjutan)
 - Grafik radar/bar: profil skill vs kebutuhan loker
 - Bandingkan beberapa loker
-- Simpan profil skill supaya tidak mengisi ulang
 - Roadmap yang digenerate AI untuk skill di luar daftar manual
 - Saran perbaikan CV
 
@@ -64,29 +63,28 @@ LokerLens adalah aplikasi web yang membantu pencari kerja menilai seberapa cocok
 ## 5. Alur Pengguna
 
 ### A. Alur utama (guest dan login)
-1. Landing → klik "Mulai Analisis" → `/analyze` (Step 1).
-2. **Step 1 — Input loker.** User menempel teks lalu klik "Analisis".
+1. Landing (`/`) atau `/analyze` → **Step 1 — Input loker.** User menempel teks lalu klik "Analisis".
    - Teks kosong/terlalu pendek → pesan error, tetap di Step 1.
    - Groq gagal/rate limit → toast error + tombol "Coba lagi", teks tidak hilang.
    - Tidak ada skill terdeteksi → pesan "Skill tidak terdeteksi, coba teks yang lebih lengkap".
-   - Berhasil → otomatis ke Step 2.
-3. **Step 2 — Penilaian skill.** User mencentang skill dan memilih level. Tombol "Kembali" mempertahankan teks loker. Tombol "Lihat Hasil" aktif jika minimal satu skill dicentang. Skill yang tidak dicentang dihitung level 0.
-4. **Step 3 — Hasil.** Skor tampil lebih dulu, deskripsi AI menyusul (skeleton). Jika deskripsi gagal, skor tetap tampil dengan teks cadangan.
-5. Dari hasil: klik skill kurang → roadmap, "Ubah level" → Step 2, atau "Analisis loker lain" → reset ke Step 1.
+   - Berhasil → otomatis ke `/analyze/skills` (Step 2).
+2. **Step 2 — Penilaian skill (`/analyze/skills`).** User mencentang skill dan memilih level (otomatis terisi dari profil skill tersimpan jika login). Tombol "Kembali" mempertahankan teks loker. Tombol "Lihat Hasil" aktif jika minimal satu skill dicentang. Skill yang tidak dicentang dihitung level 0.
+3. **Step 3 — Hasil (`/analyze/result`).** Skor dan tabel ringkasan penilaian tampil lebih dulu, deskripsi AI menyusul (skeleton). Jika deskripsi gagal, skor tetap tampil dengan teks cadangan.
+4. Dari hasil: klik skill kurang → `/roadmap/[skill]`, "Salin Ringkasan" → salin ke clipboard, "Ubah Level" → Step 2, atau "Analisis Loker Lain" → reset ke Step 1.
 
 ### B. Alur auth
 1. Guest menekan fitur terkunci atau tombol Login → `/login` (tab Masuk / Daftar).
 2. Daftar dengan email dan password (jika konfirmasi email aktif: layar "cek emailmu").
 3. Setelah login, user dikembalikan ke halaman asal.
-4. Navbar berubah: tombol Login diganti menu profil (Dashboard, Logout).
+4. Navbar berubah: tombol Login diganti menu profil (`/profile`, Riwayat Analisis, Logout).
 5. Logout kembali ke landing.
-6. `/dashboard` tanpa login diarahkan ke `/login`.
+6. `/profile` dan `/profile/riwayat` tanpa login diarahkan ke `/login`.
 
 ### C. Fitur khusus login
-- **Gambar loker:** tab "Teks | Gambar" di Step 1 → upload → teks dibaca → tampil di textarea untuk dikoreksi → lanjut alur A.
+- **Gambar loker:** tab "Teks | Gambar" di Step 1 → upload → teks dibaca OCR di browser → tampil di textarea untuk dikoreksi → lanjut alur A.
 - **CV:** tombol "Isi dari CV" di Step 2 → upload → skill diekstrak → checkbox dan level terisi otomatis → user koreksi.
-- **Riwayat:** analisis yang selesai tersimpan otomatis dan bisa dibuka lagi dari dashboard.
-- **Progres roadmap:** langkah yang dicentang tersimpan, tampil sebagai persentase di dashboard.
+- **Riwayat & Profil Skill:** analisis yang selesai tersimpan otomatis dan bisa dibuka lagi dari `/profile/riwayat`, serta skill pribadi dapat disimpan di `/profile` untuk *auto-prefill*.
+- **Progres roadmap:** langkah yang dicentang tersimpan, tampil sebagai persentase di halaman roadmap dan `/profile`.
 
 ### Perbedaan guest dan login
 
@@ -129,7 +127,7 @@ Interpretasi skor (usulan, bisa diubah):
 | < 40 | Belum cocok |
 
 ### 6.3 Normalisasi skill
-- Ada daftar skill kanonik (~40–100 skill). Tiap entri punya `name`, `category` (`technical`/`soft`), dan `has_roadmap`.
+- Ada daftar **58 skill kanonik** (`lib/core/canonical-skills.ts`). Tiap entri punya `name`, `category` (`technical`/`soft`), dan `has_roadmap` (30 skill teknis memiliki roadmap lengkap di `roadmaps.json`).
 - AI hanya boleh memilih nama dari daftar itu. Hasil yang namanya tidak ada di daftar dibuang saat validasi.
 - Skill dengan `has_roadmap = false` (misalnya Komunikasi) hanya menampilkan tips singkat, tanpa roadmap.
 

@@ -1,6 +1,6 @@
-# LokerLens — Database (Supabase / Postgres)
+# StackMatch — Database (Supabase / Postgres)
 
-**Status:** Draft v1 · Skema ini dipakai mulai Tahap 2 (auth + riwayat).
+**Status:** Aktif · Skema tersimpan di `supabase/schema.sql`.
 
 ---
 
@@ -65,7 +65,8 @@ Snapshot skill dan level user pada saat analisis. Disimpan sebagai salinan agar 
 
 **Unique:** (`user_id`, `skill_name`, `step_id`). Langkah dianggap selesai jika barisnya ada. Un-centang berarti baris dihapus.
 
-### 2.5 `user_skills` *(Tahap 6, opsional)*
+### 2.5 `user_skills`
+Menyimpan daftar skill pribadi user untuk *auto-prefill* saat analisis baru.
 | Kolom | Tipe | Keterangan |
 |---|---|---|
 | `id` | uuid, PK | |
@@ -98,10 +99,10 @@ Profil bisa dibuat otomatis saat user mendaftar memakai trigger di `auth.users`,
 
 | Kebutuhan | Cara |
 |---|---|
-| Daftar riwayat di dashboard | Ambil `analyses` milik user, urut `created_at` menurun |
-| Detail satu analisis | Ambil `analyses` + `analysis_skills` berdasarkan `id` |
+| Daftar riwayat di profil | Ambil `analyses` milik user di `/profile` & `/profile/riwayat`, urut `created_at` menurun |
+| Detail satu analisis | Ambil `analyses` + `analysis_skills` berdasarkan `id` di `/profile/riwayat/[id]` |
 | Persentase progres roadmap skill X | Hitung baris `roadmap_progress` untuk skill X dibagi jumlah langkah di `roadmaps.json` |
-| Persentase progres di dashboard | Sama, per skill yang pernah menjadi gap |
+| Persentase progres di halaman profil | Sama, ditampilkan untuk setiap skill yang memiliki progres tersimpan |
 
 Persentase progres dihitung di aplikasi karena jumlah langkah ada di file JSON, bukan di database.
 
