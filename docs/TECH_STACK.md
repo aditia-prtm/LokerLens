@@ -1,7 +1,7 @@
-# LokerLens — Tech Stack & Peta Penggunaan
+# StackMatch — Tech Stack & Peta Penggunaan
 
-**Status:** Aktif · **Tanggal:** 29 November 2026
-Dokumen ini mencatat seluruh teknologi, library, dan layanan eksternal yang dipakai di **LokerLens** beserta lokasi penggunaannya. Perbarui dokumen ini setiap kali menambah atau mengganti stack.
+**Status:** Aktif · **Tanggal:** 3 Desember 2026
+Dokumen ini mencatat seluruh teknologi, library, dan layanan eksternal yang dipakai di **StackMatch** beserta lokasi penggunaannya. Perbarui dokumen ini setiap kali menambah atau mengganti stack.
 
 ---
 
@@ -13,6 +13,7 @@ Dokumen ini mencatat seluruh teknologi, library, dan layanan eksternal yang dipa
 | UI Library | React & React DOM | `19.3.0` | Komponen antarmuka dan state interaktif |
 | Bahasa | TypeScript | `^5` | Type safety di domain logic, API, dan komponen |
 | Styling | Tailwind CSS + `@tailwindcss/turbopack` | `4.3.3` | Utility-first styling dan desain responsif |
+| Animasi & Scroll | `framer-motion`, `lenis` | `^14.14.0`, `^1.3.30` | Animasi transisi UI & smooth scrolling |
 | Ikon | `lucide-react` | `^1.84.0` | Ikon UI yang konsisten dan ringan |
 | Auth & Database | Supabase (`@supabase/supabase-js`, `@supabase/ssr`) | `^2.119.2`, `^0.12.7` | Autentikasi email/password, sesi cookie SSR, Postgres + RLS |
 | AI / LLM | Groq API (`openai/gpt-oss-20b`) | REST API | Ekstraksi skill loker, ekstraksi CV, dan ringkasan hasil |
@@ -28,12 +29,13 @@ Dokumen ini mencatat seluruh teknologi, library, dan layanan eksternal yang dipa
 ### 2.1 Next.js (`16.4.6`) & React (`19.3.0`)
 - **Konfigurasi:** `next.config.ts` mengaktifkan `cacheComponents: true`, `partialPrefetching: true`, dan loader `@tailwindcss/turbopack`.
 - **Halaman App Router:**
-  - `app/layout.tsx`: Root layout (`Geist` & `Geist_Mono` fonts, `ToastProvider`, `Navbar` dalam `<Suspense>`, `Footer`).
-  - `app/page.tsx`: Landing page statis (`Hero` + `FeatureCarousel`).
-  - `app/analyze/page.tsx`: Wizard 3 langkah (`"use client"`) untuk input loker, checklist skill, hasil skor, dan auto-save ke Supabase.
-  - `app/roadmap/[skill]/page.tsx`: Halaman roadmap per skill (Server Component dengan `<Suspense>`).
+  - `app/layout.tsx`: Root layout (`DM_Sans` & `Bricolage_Grotesque` fonts, `ToastProvider`, `LoadingScreen`, `SmoothScroll`, `Navbar` dalam `<Suspense>`, `Footer`).
+  - `app/page.tsx`: Landing page (`JobAnalyzerSection` + `FeatureCarousel`).
+  - `app/analyze/page.tsx`, `app/analyze/skills/page.tsx`, `app/analyze/result/page.tsx`: Alur 3 langkah analisis (input loker, checklist skill & upload CV, serta hasil skor, tabel ringkasan, dan penjelasan AI).
+  - `app/roadmap/[skill]/page.tsx`: Halaman roadmap per skill (Server Component dengan `<Suspense>`, pencarian cepat skill, dan embed video pengenalan YouTube).
   - `app/login/page.tsx`: Halaman Masuk & Daftar (`AuthTabs` dalam `<Suspense>`).
-  - `app/dashboard/page.tsx` & `app/dashboard/[id]/page.tsx`: Halaman riwayat analisis & progres roadmap (Server Component dengan `await connection()` dari `next/server` di dalam `<Suspense>`).
+  - `app/profile/page.tsx`, `app/profile/riwayat/page.tsx`, `app/profile/riwayat/[id]/page.tsx`: Halaman profil akun, skill tersimpan, progres roadmap, dan riwayat analisis (Server Component dengan `await connection()` dari `next/server` di dalam `<Suspense>`).
+  - `app/not-found.tsx`: Halaman 404 kustom.
 - **Route Handlers (Backend):**
   - `app/api/extract-skills/route.ts` — `POST /api/extract-skills`
   - `app/api/explain/route.ts` — `POST /api/explain`
@@ -44,7 +46,8 @@ Dokumen ini mencatat seluruh teknologi, library, dan layanan eksternal yang dipa
 Folder `lib/core/` sengaja dibuat **tanpa import React maupun Next.js** agar murni TypeScript dan bisa dipakai ulang:
 - `lib/core/types.ts`: Kontrak tipe (`ExtractedSkill`, `MatchResult`, `RoadmapData`, `AnalysisRecord`, `ApiErrorCode`, dll.).
 - `lib/core/constants.ts`: Skala level `0–4`, bobot `required` (`1`) & `nice_to_have` (`0.5`), batas panjang teks, dan `getScoreInterpretation()`.
-- `lib/core/canonical-skills.ts`: Daftar skill kanonik + flag `has_roadmap` + helper slug (`skillSlug`, `findCanonicalSkillBySlug`).
+- `lib/core/canonical-skills.ts`: Daftar 58 skill kanonik + flag `has_roadmap` + helper slug (`skillSlug`, `findCanonicalSkillBySlug`).
+- `lib/core/analyze-session.ts`: Helper penyimpanan state sementara antar rute `/analyze` → `/analyze/skills` → `/analyze/result` di `sessionStorage`.
 - `lib/core/scoring.ts`: Rumus deterministik `calcMatch()`.
 - `lib/core/validate.ts`: Validasi & normalisasi output JSON AI (`validateExtraction`, `validateCvExtraction`).
 - `lib/core/prompts.ts`: System & user prompt untuk Groq.
@@ -53,13 +56,14 @@ Folder `lib/core/` sengaja dibuat **tanpa import React maupun Next.js** agar mur
 ### 2.3 Tailwind CSS (`4.3.3`) & `lucide-react` (`^1.84.0`)
 - **Konfigurasi styling:** `app/globals.css` (`@import "tailwindcss";`, `@theme inline`).
 - **Komponen UI reusable (`components/ui/`):**
-  - `Button.tsx`, `Card.tsx`, `Modal.tsx`, `Skeleton.tsx`, `Toast.tsx`.
+  - `Button.tsx`, `Card.tsx`, `LoadingScreen.tsx`, `Logo.tsx`, `Modal.tsx`, `Skeleton.tsx`, `SmoothScroll.tsx`, `Toast.tsx`.
 - **Komponen fitur (`components/`):**
-  - `components/layout/`: `Navbar.tsx`, `Footer.tsx`
+  - `components/layout/`: `Navbar.tsx` (dilengkapi pemutar audio fokus `public/media/focus-loop.wav` dengan auto-pause saat video YouTube diputar), `Footer.tsx`
   - `components/landing/`: `Hero.tsx`, `FeatureCarousel.tsx`
-  - `components/analyze/`: `Stepper.tsx`, `JobInput.tsx`, `SkillChecklist.tsx`, `SkillCard.tsx`, `LevelPicker.tsx`, `CvUploader.tsx`, `ResultCard.tsx`, `GapList.tsx`
-  - `components/roadmap/`: `RoadmapSteps.tsx`
-  - `components/dashboard/`: `HistoryCard.tsx`, `ProgressBar.tsx`, `DeleteAnalysisButton.tsx`
+  - `components/analyze/`: `HeroMarqueeBackdrop.tsx` (`public/hero/*`), `JobAnalyzerSection.tsx`, `Stepper.tsx`, `JobInput.tsx`, `SkillChecklist.tsx`, `SkillCard.tsx`, `LevelPicker.tsx`, `CvUploader.tsx`, `ResultCard.tsx` (termasuk tombol Salin Ringkasan), `GapList.tsx` (termasuk tabel ringkasan penilaian skill)
+  - `components/roadmap/`: `RoadmapSteps.tsx` (termasuk embed video pengenalan YouTube untuk 15 skill utama), `RoadmapSearchButton.tsx`
+  - `components/dashboard/`: `ProfileCard.tsx`, `HistoryCard.tsx`, `ProgressBar.tsx`, `DeleteAnalysisButton.tsx`
+  - `components/profile/`: `SavedSkillsCard.tsx`
   - `components/auth/`: `AuthTabs.tsx`, `LoginForm.tsx`, `RegisterForm.tsx`
 
 ### 2.4 Supabase (`@supabase/supabase-js` + `@supabase/ssr`)
@@ -68,7 +72,7 @@ Folder `lib/core/` sengaja dibuat **tanpa import React maupun Next.js** agar mur
   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (dengan fallback `NEXT_PUBLIC_SUPABASE_ANON_KEY`)
 - **Inisialisasi:**
   - `lib/supabase/client.ts`: `createBrowserClient` untuk komponen client (`Navbar`, `LoginForm`, `RegisterForm`, `AnalyzePage`, `RoadmapSteps`, `DeleteAnalysisButton`).
-  - `lib/supabase/server.ts`: `createServerClient` dengan `await cookies()` untuk Server Component & Route Handler (`/dashboard`, `/dashboard/[id]`, `/api/extract-cv`, `/auth/callback`).
+  - `lib/supabase/server.ts`: `createServerClient` dengan `await cookies()` untuk Server Component & Route Handler (`/profile`, `/profile/riwayat`, `/profile/riwayat/[id]`, `/api/extract-cv`, `/auth/callback`).
 - **Database & RLS (`supabase/schema.sql`):**
   - Tabel `profiles`, `analyses`, `analysis_skills`, `roadmap_progress`, `user_skills` — seluruhnya diamankan dengan Row Level Security (`auth.uid()`).
 

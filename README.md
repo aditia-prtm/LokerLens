@@ -1,8 +1,8 @@
-# LokerLens
+# StackMatch
 
 > **Lihat skill yang dicari loker, tahu skill mana yang perlu kamu kejar.**
 
-LokerLens adalah aplikasi web analisis kecocokan skill berbasis AI dan penilaian deterministik untuk membantu pencari kerja, mahasiswa, dan *career switcher* memetakan kesiapan mereka terhadap sebuah lowongan kerja—lengkap dengan daftar *skill gap* serta **30 roadmap belajar terkurasi**.
+StackMatch adalah aplikasi web analisis kecocokan skill berbasis AI dan penilaian deterministik untuk membantu pencari kerja, mahasiswa, dan *career switcher* memetakan kesiapan mereka terhadap sebuah lowongan kerja—lengkap dengan daftar *skill gap*, tabel ringkasan penilaian, serta **30 roadmap belajar terkurasi**.
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.4.6-000000?style=flat-square&logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.3.0-149eca?style=flat-square&logo=react)](https://react.dev/)
@@ -30,8 +30,9 @@ LokerLens adalah aplikasi web analisis kecocokan skill berbasis AI dan penilaian
 
 - **Ekstraksi Skill Lowongan Berbasis AI** — Tempel teks lowongan kerja dan sistem akan mengekstrak posisi serta daftar skill terstruktur ke dalam **58 skill kanonik** (teknis & *soft skill*) lengkap dengan kategori (`Wajib` / `Nilai Tambah`) dan target level minimal (`1–4`).
 - **Skor Kecocokan Deterministik & Objektif** — Perhitungan skor dilakukan murni di kode (`lib/core/scoring.ts`), bukan tebakan AI, sehingga hasilnya konsisten, terukur, dan dapat dijelaskan.
-- **Ringkasan Mentor AI** — Setelah skor dihitung, AI menyusun ringkasan objektif berisi kekuatan kandidat dan prioritas *gap* yang perlu segera ditutup.
-- **30 Roadmap Belajar Terkurasi** — Setiap *gap* skill teknis langsung terhubung ke panduan belajar bertahap dan referensi dokumentasi resmi (`lib/core/roadmaps.json`).
+- **Ringkasan Mentor AI & Salin Hasil** — Setelah skor dihitung, AI menyusun ringkasan objektif berisi kekuatan kandidat dan prioritas *gap* yang perlu segera ditutup, dilengkapi tabel ringkasan penilaian skill serta tombol **Salin Ringkasan** untuk berbagi hasil secara instan.
+- **30 Roadmap Belajar Terkurasi & Video Pengenalan** — Setiap *gap* skill teknis langsung terhubung ke panduan belajar bertahap, referensi dokumentasi resmi (`lib/core/roadmaps.json`), pencarian cepat skill (`Cari Skill`), serta video pengenalan YouTube tersemat untuk 15 skill utama.
+- **Audio Fokus Belajar** — Pemutar audio latar (*focus loop*) terintegrasi di bilah navigasi untuk menemani sesi belajar, yang otomatis dijeda saat pengguna memutar video YouTube di halaman roadmap.
 - **OCR Poster Loker & Ekstraksi CV di Browser** — Pembacaan gambar poster loker (`Tesseract.js`) serta parsing CV PDF (`pdfjs-dist`) dan Word `.docx` (`mammoth`) berjalan sepenuhnya di browser sehingga file asli pengguna tidak pernah disimpan di server.
 - **Profil, Skill Tersimpan, & Riwayat Analisis** — Pengguna terdaftar dapat menyimpan riwayat analisis, mengelola daftar skill pribadi untuk *auto-prefill* checklist, dan melacak progres checklist roadmap dengan isolasi data berbasis **Row Level Security (RLS)**.
 
@@ -127,6 +128,9 @@ loker-lens/
 │  ├─ file/                         # Parser PDF, DOCX, & OCR di browser
 │  ├─ server/                       # Klien Groq & helper response API
 │  └─ supabase/                     # Browser & Server Supabase client
+├─ public/
+│  ├─ hero/                         # Aset gambar marquee halaman utama
+│  └─ media/focus-loop.wav          # Audio latar mode fokus belajar
 ├─ supabase/schema.sql              # Skema tabel Postgres & kebijakan RLS
 └─ docs/                            # PRD, Architecture, API, Database, Tech Stack
 ```
@@ -170,10 +174,10 @@ GROQ_API_KEY=your_groq_api_key_here
 
 # Supabase (kunci publik, diamankan oleh Row Level Security)
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key_here
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_anon_key_here
 ```
 
-*(Opsional: aplikasi juga mendukung `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` sebagai pengganti `NEXT_PUBLIC_SUPABASE_ANON_KEY`, serta `GROQ_MODEL` untuk mengganti model default `openai/gpt-oss-20b`.)*
+*(Opsional: aplikasi juga mendukung `NEXT_PUBLIC_SUPABASE_ANON_KEY` sebagai alternatif `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, serta `GROQ_MODEL` untuk mengganti model default `openai/gpt-oss-20b`.)*
 
 ### 4. Jalankan Server Development
 

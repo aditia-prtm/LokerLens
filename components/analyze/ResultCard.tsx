@@ -1,5 +1,6 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
 import { Copy, MessageSquareText, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
@@ -55,6 +56,7 @@ export function ResultCard({
   dark = true,
 }: ResultCardProps) {
   const interp = getScoreInterpretation(result.score);
+  const prefersReduced = useReducedMotion();
 
   async function handleCopySummary() {
     const text = `StackMatch - ${jobTitle}\nSkor Kecocokan: ${result.score}% (${interp.label})\nSkill Terpenuhi: ${result.matched.length} | Gap: ${result.gaps.length}\n\n${explanation ?? interp.summary}`;
@@ -70,7 +72,10 @@ export function ResultCard({
     <>
       <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-5">
-          <div
+          <motion.div
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.9, filter: "blur(4px)" }}
+            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+            transition={{ type: "spring", stiffness: 320, damping: 24 }}
             className={`flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-2xl border-2 ${
               dark ? TONE_RING_DARK[interp.tone] : TONE_RING[interp.tone]
             }`}
@@ -81,7 +86,7 @@ export function ResultCard({
             <span className="mt-1 text-[11px] font-medium opacity-80">
               Kecocokan
             </span>
-          </div>
+          </motion.div>
 
           <div>
             <p

@@ -1,39 +1,26 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 
-const SESSION_KEY = "lokerlens_splash_seen";
-
 export function LoadingScreen() {
   const prefersReduced = useReducedMotion();
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem(SESSION_KEY) === "1") {
-        return;
-      }
-      sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      // Ignore storage errors in private mode
-    }
-
-    const showTimer = window.setTimeout(() => {
-      setVisible(true);
-    }, 0);
+    const finish = () => {
+      setVisible(false);
+      (window as unknown as { __stackmatchSplashDone?: boolean }).__stackmatchSplashDone = true;
+      window.dispatchEvent(new Event("stackmatch:splash-done"));
+    };
 
     const hideTimer = window.setTimeout(
-      () => {
-        setVisible(false);
-      },
-      prefersReduced ? 250 : 950,
+      finish,
+      prefersReduced ? 200 : 650,
     );
 
     return () => {
-      window.clearTimeout(showTimer);
       window.clearTimeout(hideTimer);
     };
   }, [prefersReduced]);
@@ -43,7 +30,7 @@ export function LoadingScreen() {
       {visible && (
         <motion.div
           role="status"
-          aria-label="Memuat LokerLens"
+          aria-label="Memuat StackMatch"
           initial={{ y: 0, opacity: 1 }}
           animate={{ y: 0, opacity: 1 }}
           exit={
@@ -59,17 +46,6 @@ export function LoadingScreen() {
           }
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#09090b] px-6 text-white"
         >
-          {/* Close button to dismiss early */}
-          <button
-            type="button"
-            onClick={() => setVisible(false)}
-            aria-label="Tutup layar pemuatan"
-            className="absolute right-5 top-5 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-zinc-300 hover:bg-white/10 hover:text-white transition-colors"
-          >
-            <X className="h-3.5 w-3.5" aria-hidden="true" />
-            Lewati
-          </button>
-
           <motion.div
             initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -79,7 +55,7 @@ export function LoadingScreen() {
             <div className="flex items-center gap-3">
               <Logo size={40} mono className="text-white" />
               <span className="font-display text-2xl font-bold tracking-tight text-white">
-                LokerLens
+                StackMatch
               </span>
             </div>
             <p className="mt-2 text-xs text-zinc-400">

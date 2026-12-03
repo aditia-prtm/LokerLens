@@ -1,6 +1,7 @@
 "use client";
 
 import type { User } from "@supabase/supabase-js";
+import { motion, useReducedMotion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { HeroMarqueeBackdrop } from "@/components/analyze/HeroMarqueeBackdrop";
@@ -25,6 +26,23 @@ export function JobAnalyzerSection() {
 
   const [jobText, setJobText] = useState("");
   const [inputError, setInputError] = useState<string | null>(null);
+  const [heroVisible, setHeroVisible] = useState(() =>
+    typeof window !== "undefined"
+      ? Boolean((window as unknown as { __stackmatchSplashDone?: boolean }).__stackmatchSplashDone)
+      : false,
+  );
+  const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    if (heroVisible) return;
+    const onDone = () => setHeroVisible(true);
+    window.addEventListener("stackmatch:splash-done", onDone);
+    const fallback = window.setTimeout(onDone, 900);
+    return () => {
+      window.removeEventListener("stackmatch:splash-done", onDone);
+      window.clearTimeout(fallback);
+    };
+  }, [heroVisible]);
   const [extractLoading, setExtractLoading] = useState(false);
 
   useEffect(() => {
@@ -159,26 +177,57 @@ export function JobAnalyzerSection() {
       <HeroMarqueeBackdrop />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 pt-28 pb-16 sm:px-6 sm:pt-32 lg:px-10 lg:pt-36 lg:pb-24">
-        <div className="mx-auto mb-10 max-w-4xl text-center">
+        <motion.div
+          initial={
+            prefersReduced
+              ? { opacity: 0 }
+              : { opacity: 0, y: 18, filter: "blur(10px)" }
+          }
+          animate={
+            heroVisible
+              ? { opacity: 1, y: 0, filter: "blur(0px)" }
+              : prefersReduced
+                ? { opacity: 0 }
+                : { opacity: 0, y: 18, filter: "blur(10px)" }
+          }
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto mb-10 max-w-4xl text-center"
+        >
           <h1 className="text-4xl font-bold tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.25rem] lg:leading-[1.04]">
             StackMatch
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
             Tempel teks atau unggah poster lowongan kerja. Lihat skill yang kurang, hitung skor objektif, dan buka roadmap belajarnya.
           </p>
-        </div>
+        </motion.div>
 
-        <JobInput
-          jobText={jobText}
-          isLoggedIn={Boolean(user)}
-          onChange={(val) => {
-            setJobText(val);
-            if (inputError) setInputError(null);
-          }}
-          onSubmit={handleExtractSkills}
-          loading={extractLoading}
-          errorMessage={inputError}
-        />
+        <motion.div
+          initial={
+            prefersReduced
+              ? { opacity: 0 }
+              : { opacity: 0, y: 22, filter: "blur(10px)" }
+          }
+          animate={
+            heroVisible
+              ? { opacity: 1, y: 0, filter: "blur(0px)" }
+              : prefersReduced
+                ? { opacity: 0 }
+                : { opacity: 0, y: 22, filter: "blur(10px)" }
+          }
+          transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <JobInput
+            jobText={jobText}
+            isLoggedIn={Boolean(user)}
+            onChange={(val) => {
+              setJobText(val);
+              if (inputError) setInputError(null);
+            }}
+            onSubmit={handleExtractSkills}
+            loading={extractLoading}
+            errorMessage={inputError}
+          />
+        </motion.div>
       </div>
     </section>
   );
