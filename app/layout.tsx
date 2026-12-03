@@ -24,6 +24,10 @@ export const metadata: Metadata = {
   title: "StackMatch | Analisis Kecocokan Skill & Roadmap Belajar",
   description:
     "Tempel teks lowongan kerja, ukur kecocokan skill kamu, dan dapatkan roadmap belajar terarah untuk menutup gap skill.",
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

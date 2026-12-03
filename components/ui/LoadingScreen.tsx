@@ -79,7 +79,7 @@ export function LoadingScreen() {
             <div className="flex items-center gap-3">
               <Logo size={40} mono className="text-white" />
               <span className="font-display text-2xl font-bold tracking-tight text-white">
-                LokerLens
+                StackMatch
               </span>
             </div>
             <p className="mt-2 text-xs text-zinc-400">
