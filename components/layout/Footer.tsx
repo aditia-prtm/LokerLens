@@ -8,7 +8,7 @@ export function Footer() {
         <div className="flex items-center gap-3">
           <Logo size={28} mono className="text-white" />
           <div>
-            <p className="text-sm font-semibold text-white">LokerLens</p>
+            <p className="text-sm font-semibold text-white">StackMatch</p>
             <p className="text-xs text-zinc-400">
               Lihat skill yang dicari loker, tahu skill mana yang perlu kamu kejar.
             </p>

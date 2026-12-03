@@ -59,6 +59,7 @@ export function SavedSkillsCard({
   }
 
   async function handleDelete(skillName: string) {
+    if (!window.confirm(`Hapus skill "${skillName}" dari profil?`)) return;
     const supabase = createClient();
     if (!supabase) return;
 

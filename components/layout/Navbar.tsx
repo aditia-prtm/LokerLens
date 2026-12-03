@@ -5,6 +5,8 @@ import {
   LogIn,
   LogOut,
   Menu,
+  Pause,
+  Play,
   UserCircle2,
   X,
 } from "lucide-react";
@@ -24,7 +26,57 @@ export function Navbar() {
   const [authReady, setAuthReady] = useState(() => !isSupabaseConfigured());
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [audioPlaying, setAudioPlaying] = useState(false);
   const profileMenuRef = useRef<HTMLDivElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  useEffect(() => {
+    const pauseBg = () => {
+      const el = audioRef.current;
+      if (el && !el.paused) {
+        el.pause();
+        setAudioPlaying(false);
+      }
+    };
+    const handleBlur = () => {
+      if (document.activeElement?.tagName === "IFRAME") {
+        pauseBg();
+      }
+    };
+    const handleMessage = (event: MessageEvent) => {
+      if (typeof event.origin !== "string" || !event.origin.includes("youtube.com")) return;
+      try {
+        const data = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+        if (data?.event === "onStateChange" && data?.info === 1) {
+          pauseBg();
+        }
+      } catch {
+        // Ignore non-JSON postMessage
+      }
+    };
+    window.addEventListener("blur", handleBlur);
+    window.addEventListener("message", handleMessage);
+    return () => {
+      window.removeEventListener("blur", handleBlur);
+      window.removeEventListener("message", handleMessage);
+    };
+  }, []);
+
+  async function toggleBgAudio() {
+    const el = audioRef.current;
+    if (!el) return;
+    if (el.paused) {
+      try {
+        await el.play();
+        setAudioPlaying(true);
+      } catch {
+        setAudioPlaying(false);
+      }
+    } else {
+      el.pause();
+      setAudioPlaying(false);
+    }
+  }
 
   useEffect(() => {
     if (!profileOpen) return;
@@ -110,11 +162,33 @@ export function Navbar() {
           className="flex items-center gap-2.5 rounded-lg text-lg font-bold tracking-tight text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
         >
           <Logo size={28} mono className="text-white" />
-          <span>LokerLens</span>
+          <span>StackMatch</span>
         </Link>
 
-        {/* Desktop Nav & Auth */}
-        <div className="hidden md:flex items-center gap-2.5">
+        <audio ref={audioRef} src="/media/focus-loop.wav" loop preload="none" />
+
+        {/* Right Actions: Audio Button + Desktop Nav/Auth + Mobile Toggle */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleBgAudio}
+            aria-label={audioPlaying ? "Jeda audio fokus" : "Putar audio fokus"}
+            title="Putar / Jeda Audio Fokus"
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${
+              audioPlaying
+                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-400"
+                : "border-white/12 bg-white/[0.04] text-zinc-300 hover:bg-white/10 hover:text-white"
+            }`}
+          >
+            {audioPlaying ? (
+              <Pause className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Play className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+
+          {/* Desktop Nav & Auth */}
+          <div className="hidden md:flex items-center gap-2.5">
           <nav aria-label="Navigasi utama" className="flex items-center gap-1">
             {NAV_LINKS.map((link) => (
               <Link
@@ -182,19 +256,20 @@ export function Navbar() {
           )}
         </div>
 
-        {/* Mobile Menu Toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((v) => !v)}
-          aria-label="Toggle navigasi"
-          className="md:hidden flex h-11 w-11 items-center justify-center rounded-lg text-zinc-300 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-        >
-          {mobileOpen ? (
-            <X className="h-5 w-5" aria-hidden="true" />
-          ) : (
-            <Menu className="h-5 w-5" aria-hidden="true" />
-          )}
-        </button>
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label="Toggle navigasi"
+            className="md:hidden flex h-11 w-11 items-center justify-center rounded-lg text-zinc-300 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}

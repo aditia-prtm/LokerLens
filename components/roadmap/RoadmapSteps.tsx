@@ -8,6 +8,24 @@ import { useToast } from "@/components/ui/Toast";
 import type { RoadmapStep } from "@/lib/core/types";
 import { createClient } from "@/lib/supabase/client";
 
+const SKILL_VIDEOS: Record<string, { id: string; title: string }> = {
+  HTML: { id: "UB1O30fR-EE", title: "HTML Crash Course For Absolute Beginners" },
+  CSS: { id: "yfoY53QXEnI", title: "CSS Crash Course For Absolute Beginners" },
+  "Responsive Design": { id: "yfoY53QXEnI", title: "CSS & Responsive Layout Fundamentals" },
+  JavaScript: { id: "hdI2bqOjy3c", title: "JavaScript Crash Course For Beginners" },
+  TypeScript: { id: "gp5H0Vw39k8", title: "TypeScript Tutorial for Beginners" },
+  React: { id: "LDB4uaJ87e0", title: "React JS Crash Course" },
+  "Next.js": { id: "wm5gMKuwSYk", title: "Next.js Crash Course" },
+  "Tailwind CSS": { id: "dFgzHOX84xQ", title: "Tailwind CSS Crash Course" },
+  "Node.js": { id: "fBNz5xF-Kx4", title: "Node.js Crash Course" },
+  "Express.js": { id: "fBNz5xF-Kx4", title: "Node.js & Express Backend Basics" },
+  Python: { id: "_uQrJ0TkZlc", title: "Python Full Course for Beginners" },
+  SQL: { id: "7S_tz1z_5bA", title: "SQL Course for Beginners" },
+  PostgreSQL: { id: "7S_tz1z_5bA", title: "SQL & Relational Database Basics" },
+  MySQL: { id: "7S_tz1z_5bA", title: "SQL & MySQL Database Basics" },
+  Git: { id: "8JJ101D3knE", title: "Git Tutorial for Beginners" },
+};
+
 interface RoadmapStepsProps {
   skillName: string;
   steps: RoadmapStep[];
@@ -100,6 +118,7 @@ export function RoadmapSteps({ skillName, steps }: RoadmapStepsProps) {
   const completedCount = steps.filter((s) => completedIds.has(s.id)).length;
   const pct =
     steps.length > 0 ? Math.round((completedCount / steps.length) * 100) : 0;
+  const videoInfo = SKILL_VIDEOS[skillName] ?? null;
 
   return (
     <div className="space-y-6">
@@ -131,6 +150,37 @@ export function RoadmapSteps({ skillName, steps }: RoadmapStepsProps) {
           />
         </div>
       </div>
+
+      {videoInfo && (
+        <div className="rounded-2xl border border-white/12 bg-[#121215] p-5 sm:p-6">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-emerald-400">
+                Video Pengenalan Skill
+              </p>
+              <h3 className="text-base font-semibold text-white">{videoInfo.title}</h3>
+            </div>
+            <a
+              href={`https://www.youtube.com/watch?v=${videoInfo.id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-medium text-zinc-400 transition-colors hover:text-white"
+            >
+              Buka di YouTube ↗
+            </a>
+          </div>
+          <div className="aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-[#09090b]">
+            <iframe
+              className="h-full w-full"
+              src={`https://www.youtube.com/embed/${videoInfo.id}?enablejsapi=1`}
+              title={videoInfo.title}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      )}
 
       <div className="divide-y divide-white/10 rounded-2xl border border-white/12 bg-[#121215]">
         {steps.map((step, idx) => {

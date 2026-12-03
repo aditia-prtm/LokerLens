@@ -12,6 +12,7 @@ export function DeleteAnalysisButton({ id }: { id: string }) {
   const [loading, setLoading] = useState(false);
 
   async function handleDelete() {
+    if (!window.confirm("Yakin ingin menghapus riwayat analisis ini?")) return;
     const supabase = createClient();
     if (!supabase) return;
 

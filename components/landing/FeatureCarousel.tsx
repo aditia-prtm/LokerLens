@@ -95,7 +95,7 @@ export function FeatureCarousel() {
           {/* Left: Interactive Editorial Index */}
           <div
             role="tablist"
-            aria-label="Tahapan alur kerja LokerLens"
+            aria-label="Tahapan alur kerja StackMatch"
             className="divide-y divide-white/10 border-t border-b border-white/10 lg:col-span-6"
           >
             {WORKFLOW_STEPS.map((item) => {

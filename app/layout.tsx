@@ -21,7 +21,7 @@ const bricolageGrotesque = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "LokerLens | Analisis Kecocokan Skill & Roadmap Belajar",
+  title: "StackMatch | Analisis Kecocokan Skill & Roadmap Belajar",
   description:
     "Tempel teks lowongan kerja, ukur kecocokan skill kamu, dan dapatkan roadmap belajar terarah untuk menutup gap skill.",
 };

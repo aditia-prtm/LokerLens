@@ -24,7 +24,7 @@ export function AuthTabs() {
         <div className="mb-5 flex justify-center items-center gap-2.5">
           <Logo size={28} mono className="text-white" />
           <span className="text-lg font-bold tracking-tight text-white">
-            LokerLens
+            StackMatch
           </span>
         </div>
 
