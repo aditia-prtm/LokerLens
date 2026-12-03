@@ -102,7 +102,7 @@ export function HeroMarqueeBackdrop() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-x-0 top-0 h-[640px] overflow-hidden select-none"
     >
-      <div className="flex flex-col gap-3 pt-16">
+      <div className="flex flex-col gap-3">
         <MarqueeRow items={ROW_1} direction="left" duration={92} />
         <MarqueeRow items={ROW_2} direction="right" duration={98} />
         <MarqueeRow items={ROW_3} direction="left" duration={95} />
